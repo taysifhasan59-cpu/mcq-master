@@ -1,0 +1,1134 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCQ Master - শিক্ষামূলক কুইজ গেম</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b1020;
+    --card: #151d32;
+    --card2: #1c2841;
+    --gold: #ffc83d;
+    --green: #25d995;
+    --text: #f4f6ff;
+    --muted: #98a6c4;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: #111a2d;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid #26334e;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--gold);
+}
+
+.balance {
+    background: #26334e;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 30px auto;
+}
+
+.profile {
+    background: linear-gradient(120deg,#1d3154,#17223b);
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.profile-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.level {
+    color: var(--gold);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.vip-tag {
+    color: var(--gold);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.progress-bg {
+    width: 100%;
+    height: 12px;
+    background: #080f20;
+    border-radius: 20px;
+    margin-top: 18px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg,#ffc83d,#ff8b35);
+    transition: .4s;
+}
+
+.xp-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+}
+
+.tab {
+    border: 0;
+    background: var(--card);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: bold;
+    transition: .25s;
+}
+
+.tab:hover, .tab.active {
+    background: var(--gold);
+    color: #151515;
+    transform: translateY(-2px);
+}
+
+.section {
+    display: none;
+    animation: fade .3s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {opacity:0; transform:translateY(8px)}
+    to {opacity:1; transform:translateY(0)}
+}
+
+.panel {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #26334e;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: -12px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.question-number {
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.question {
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.answer {
+    background: var(--card2);
+    border: 2px solid transparent;
+    padding: 17px;
+    color: white;
+    text-align: left;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.answer:hover:not(:disabled) {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.answer.correct {
+    background: #14553f;
+    border-color: var(--green);
+}
+
+.answer.wrong {
+    background: #632d39;
+    border-color: #ff6175;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+button {
+    font-family: inherit;
+}
+
+.main-btn {
+    background: linear-gradient(120deg,#ffc83d,#ff9e32);
+    color: #181818;
+    border: 0;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .2s;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.main-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.feedback {
+    margin-top: 20px;
+    font-weight: bold;
+    line-height: 1.6;
+    min-height: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 18px;
+}
+
+.item {
+    background: var(--card2);
+    padding: 23px;
+    border-radius: 15px;
+    border: 1px solid #2c3a57;
+    transition: .25s;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.item-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.item h3 {
+    margin-bottom: 10px;
+}
+
+.item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.item .main-btn {
+    width: 100%;
+}
+
+.history {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5px;
+    border-bottom: 1px solid #293550;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.positive {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.negative {
+    color: #ff7180;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: var(--card2);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+    font-size: 12px;
+}
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%,100px);
+    background: #263650;
+    color: white;
+    padding: 15px 23px;
+    border-radius: 12px;
+    z-index: 10;
+    transition: .3s;
+    box-shadow: 0 5px 25px #0006;
+    text-align: center;
+    max-width: 90%;
+}
+
+#toast.show {
+    transform: translate(-50%,0);
+}
+
+@media(max-width:600px) {
+    header {padding: 16px 4%}
+    .container {width:94%; margin-top:20px}
+    .answers {grid-template-columns:1fr}
+    .question {font-size:19px}
+    .panel {padding:19px}
+    .stats {grid-template-columns:1fr 1fr}
+    .tab {padding:12px 15px}
+}
+.class-gate{position:fixed;inset:0;background:#080d20ee;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{width:min(520px,100%);background:var(--card);border:1px solid #344563;border-radius:18px;padding:28px;text-align:center;box-shadow:0 20px 60px #0008}
+.gate-card select{width:100%;padding:14px;border-radius:10px;background:var(--card2);color:white;border:1px solid #52617d;font-size:16px;margin:16px 0}
+.gate-card .main-btn{width:100%}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 MCQ MASTER</div>
+    <div class="balance">🪙 <span id="coins">180</span> কয়েন</div>
+</header>
+
+<div class="container">
+
+    <div class="profile">
+        <div id="profileClassName" style="font-weight:bold;color:var(--gold);margin-bottom:12px">📚 শ্রেণি প্রোফাইল</div>
+        <div class="profile-top">
+            <div>
+                <div class="level">⭐ লেভেল <span id="level">1</span></div>
+                <div class="vip-tag" id="vipStatus">ফ্রি সদস্য</div>
+            </div>
+            <div style="text-align:right;color:var(--muted)">
+                <div>⚡ এক্সপি: <b id="xp">0</b></div>
+                <div>🎯 সঠিক উত্তর: <b id="correctCount">0</b></div>
+            </div>
+        </div>
+        <div class="progress-bg">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="xp-info">
+            <span>লেভেলের অগ্রগতি</span>
+            <span id="xpText">0 / 100 XP</span>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="quiz">🎯 কুইজ</button>
+        <button class="tab" data-tab="shop">🛒 কয়েন শপ</button>
+        <button class="tab" data-tab="vip">👑 ভিআইপি</button>
+        <button class="tab" data-tab="gifts">🎁 উপহার</button>
+        <button class="tab" data-tab="history">📜 ইতিহাস</button>
+    </div>
+
+    <!-- QUIZ -->
+
+    <div id="classGate" class="class-gate"><div class="gate-card">
+        <h2>📚 প্রথমে তোমার শ্রেণি নির্বাচন করো</h2><p class="subtitle">শ্রেণি নির্বাচন করে কুইজ শুরু করো।</p>
+        <select id="startClassSelect"><option value="1">প্রথম শ্রেণি</option><option value="2">দ্বিতীয় শ্রেণি</option><option value="3">তৃতীয় শ্রেণি</option><option value="4">চতুর্থ শ্রেণি</option><option value="5">পঞ্চম শ্রেণি</option><option value="6">ষষ্ঠ শ্রেণি</option><option value="7">সপ্তম শ্রেণি</option><option value="8">অষ্টম শ্রেণি</option></select>
+        <button class="main-btn" onclick="startQuiz()">কুইজ শুরু করো</button></div></div>
+
+    <section class="section active" id="quiz">
+        <div class="panel">
+            <h2>🎯 দৈনিক কুইজ চ্যালেঞ্জ</h2>
+            <p class="subtitle">নিজের শ্রেণির MCQ প্রশ্নের উত্তর দিয়ে কয়েন ও এক্সপি জিতুন!</p>
+
+            <label for="classSelect" style="display:block;margin:0 0 10px;color:var(--gold);font-weight:bold">📚 শ্রেণি নির্বাচন করুন</label>
+            <select id="classSelect" onchange="changeClass(this.value)" style="background:var(--card2);color:white;border:1px solid #445477;border-radius:9px;padding:12px;margin-bottom:18px;width:100%;font-size:16px">
+                <option value="1">প্রথম শ্রেণি</option><option value="2">দ্বিতীয় শ্রেণি</option><option value="3">তৃতীয় শ্রেণি</option><option value="4">চতুর্থ শ্রেণি</option><option value="5">পঞ্চম শ্রেণি</option><option value="6">ষষ্ঠ শ্রেণি</option><option value="7">সপ্তম শ্রেণি</option><option value="8">অষ্টম শ্রেণি</option>
+            </select>
+            <div class="question-number" id="qNumber">প্রশ্ন ১</div>
+            <div class="question" id="question">প্রশ্ন লোড হচ্ছে...</div>
+
+            <div class="answers" id="answers"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="main-btn" id="nextBtn" onclick="nextQuestion()" disabled>
+                পরের প্রশ্ন →
+            </button>
+        </div>
+    </section>
+
+    <!-- SHOP -->
+
+    <section class="section" id="shop">
+        <div class="panel">
+            <h2>🛒 কয়েন শপ</h2>
+            <p class="subtitle">স্টার্টার ও গোল্ড বক্স প্রতিদিন সর্বোচ্চ ৩ বার করে কিনতে পারবেন।</p>
+            <div class="grid" id="shopItems"></div>
+        </div>
+    </section>
+
+    <!-- VIP -->
+
+    <section class="section" id="vip">
+        <div class="panel">
+            <h2>👑 ভিআইপি সদস্যতা</h2>
+            <p class="subtitle">বিশেষ সুবিধা ও প্রিমিয়াম পুরস্কার আনলক করুন।</p>
+            <div class="grid">
+                <div class="item">
+                    <div class="item-icon">👑</div>
+                    <h3>ভিআইপি সদস্যতা</h3>
+                    <p>৩০ দিনের ভিআইপি সুবিধা, বিশেষ ব্যাজ ও অতিরিক্ত এক্সপি।</p>
+                    <div class="price">🪙 ৩০০ কয়েন</div>
+                    <button class="main-btn" onclick="purchase('vip')">ভিআইপি হোন</button>
+                </div>
+
+                <div class="item">
+                    <div class="item-icon">⚡</div>
+                    <h3>দ্বিগুণ এক্সপি</h3>
+                    <p>২৪ ঘণ্টা কুইজের সঠিক উত্তরে দ্বিগুণ এক্সপি পাবেন।</p>
+                    <div class="price">🪙 ৫০০ কয়েন</div>
+                    <button class="main-btn" onclick="purchase('double')">চালু করুন</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GIFTS -->
+
+    <section class="section" id="gifts">
+        <div class="panel">
+            <h2>🎁 বিশেষ উপহার</h2>
+            <p class="subtitle">প্রতিদিনের পুরস্কার ও বিশেষ উপহার সংগ্রহ করুন।</p>
+            <div class="grid">
+                <div class="item">
+                    <div class="item-icon">🎁</div>
+                    <h3>দৈনিক উপহার</h3>
+                    <p>প্রতিদিন ৫০ কয়েন ও ৩০ এক্সপি সংগ্রহ করুন।</p>
+                    <div class="price">বিনামূল্যে</div>
+                    <button class="main-btn" id="dailyBtn" onclick="claimDaily()">উপহার নিন</button>
+                </div>
+
+                <div class="item">
+                    <div class="item-icon">🎁</div>
+                    <h3>মিস্ট্রি বক্স</h3>
+                    <p>প্রতি বক্সের দাম ১০০ কয়েন। প্রতিদিন সর্বোচ্চ ২টি বক্স কিনতে পারবেন। পুরস্কার ৯০–১৫০ কয়েন।</p>
+                    <div class="price" id="mysteryCount">আজ বাকি: ২ বার</div>
+                    <button class="main-btn" id="mysteryBtn" onclick="openMysteryBox()">বক্স খুলুন</button>
+                </div>
+                <div class="item">
+                    <div class="item-icon">💎</div>
+                    <h3>লেভেল উপহার</h3>
+                    <p>লেভেল ৫-এ পৌঁছে ১০০ কয়েনের বিশেষ পুরস্কার নিন।</p>
+                    <div class="price">১০০ কয়েন</div>
+                    <button class="main-btn" id="levelGiftBtn" onclick="claimLevelGift()">পুরস্কার নিন</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORY -->
+
+    <section class="section" id="history">
+        <div class="panel">
+            <h2>📜 লেনদেনের ইতিহাস</h2>
+            <div class="stats">
+                <div class="stat">
+                    <strong id="earned">0</strong>
+                    <span>মোট আয়</span>
+                </div>
+                <div class="stat">
+                    <strong id="spent">0</strong>
+                    <span>মোট খরচ</span>
+                </div>
+                <div class="stat">
+                    <strong id="totalQuiz">0</strong>
+                    <span>উত্তর দেওয়া প্রশ্ন</span>
+                </div>
+            </div>
+            <div id="historyList"></div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    MCQ Master © ২০২৬ | আপনার অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।
+</footer>
+
+<div id="toast"></div>
+
+<script>
+
+// ===========================
+// GAME DATA
+// ===========================
+
+const defaultData = {
+    coins: 0,
+    xp: 0,
+    level: 1,
+    correct: 0,
+    answered: 0,
+    earned: 0,
+    spent: 0,
+    vipUntil: 0,
+    doubleUntil: 0,
+    dailyDate: "",
+    mysteryDate: "",
+    mysteryCount: 0,
+    shopDate: "",
+    shopPurchases: {starter: 0, gold: 0},
+    selectedClass: 1,
+    levelGift: false,
+    history: []
+};
+
+let allProfiles = {};
+let data = loadData();
+
+function cleanProfile(profile, classNumber) {
+    const merged = {...defaultData, ...(profile || {}), selectedClass: classNumber};
+    merged.history = Array.isArray(merged.history) ? merged.history : [];
+    merged.shopPurchases = merged.shopPurchases || {starter: 0, gold: 0};
+    return merged;
+}
+
+function loadData() {
+    try {
+        const saved = localStorage.getItem("coinQuestSave");
+        if (!saved) return cleanProfile(defaultData, 1);
+        const parsed = JSON.parse(saved);
+        const activeClass = Math.min(8, Math.max(1, Number(parsed.selectedClass || parsed.selectedClassNumber || 1)));
+        if (parsed.profiles && typeof parsed.profiles === "object") {
+            allProfiles = parsed.profiles;
+            delete allProfiles["9"];
+            delete allProfiles["10"];
+            // নতুন নিয়ম: প্রতিটি শ্রেণির প্রোফাইল একবার ০ কয়েন দিয়ে শুরু হবে;
+            // পরেরবার থেকে ওই শ্রেণির অর্জিত কয়েন স্বাভাবিকভাবে সেভ থাকবে।
+            if (!parsed.coinsResetToZero) {
+                Object.keys(allProfiles).forEach(classKey => {
+                    allProfiles[classKey] = {...allProfiles[classKey], coins: 0};
+                });
+                parsed.coinsResetToZero = true;
+                localStorage.setItem("coinQuestSave", JSON.stringify({...parsed, profiles: allProfiles}));
+            }
+        } else {
+            // আগের একক প্রোফাইলের পুরোনো কয়েন বাদ দিয়ে নির্বাচিত শ্রেণির নতুন প্রোফাইল ০ থেকে শুরু।
+            allProfiles[String(activeClass)] = {...parsed, coins: 0};
+        }
+        return cleanProfile(allProfiles[String(activeClass)], activeClass);
+    } catch {
+        allProfiles = {};
+        return cleanProfile(defaultData, 1);
+    }
+}
+
+function save() {
+    const classNumber = Math.min(8, Math.max(1, Number(data.selectedClass || 1)));
+    allProfiles[String(classNumber)] = {...data};
+    localStorage.setItem("coinQuestSave", JSON.stringify({
+        selectedClass: classNumber,
+        coinsResetToZero: true,
+        profiles: allProfiles
+    }));
+}
+
+function addHistory(name, amount) {
+    data.history.unshift({
+        name,
+        amount,
+        date: new Date().toLocaleString()
+    });
+
+    data.history = data.history.slice(0, 100);
+}
+
+function toast(message) {
+    const el = document.getElementById("toast");
+    el.textContent = message;
+    el.classList.add("show");
+
+    setTimeout(() => el.classList.remove("show"), 2500);
+}
+
+// ===========================
+// BALANCE & XP
+// ===========================
+
+function updateUI() {
+    const classNames = ["", "প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম", "ষষ্ঠ", "সপ্তম", "অষ্টম"];
+    const profileTitle = document.getElementById("profileClassName");
+    if (profileTitle) profileTitle.textContent = "📚 " + classNames[Number(data.selectedClass || 1)] + " শ্রেণির প্রোফাইল";
+    document.getElementById("coins").textContent = data.coins;
+    document.getElementById("xp").textContent = data.xp;
+    document.getElementById("level").textContent = data.level;
+    document.getElementById("correctCount").textContent = data.correct;
+
+    let required = data.level * 100;
+    let current = data.xp % 100;
+
+    document.getElementById("progress").style.width = current + "%";
+    document.getElementById("xpText").textContent =
+        current + " / 100 XP";
+
+    document.getElementById("vipStatus").textContent =
+        Date.now() < data.vipUntil
+        ? "👑 ভিআইপি সদস্য সক্রিয়"
+        : "ফ্রি সদস্য";
+
+    document.getElementById("earned").textContent = data.earned;
+    document.getElementById("spent").textContent = data.spent;
+    document.getElementById("totalQuiz").textContent = data.answered;
+
+    document.getElementById("dailyBtn").disabled =
+        data.dailyDate === new Date().toDateString();
+
+    document.getElementById("dailyBtn").textContent =
+        data.dailyDate === new Date().toDateString()
+        ? "ইতিমধ্যে নেওয়া হয়েছে ✓" : "উপহার নিন";
+
+    document.getElementById("levelGiftBtn").disabled =
+        data.level < 5 || data.levelGift;
+
+    document.getElementById("levelGiftBtn").textContent =
+        data.levelGift ? "নেওয়া হয়েছে ✓" :
+        data.level >= 5 ? "পুরস্কার নিন" : "লেভেল ৫-এ পৌঁছান";
+
+    const today = new Date().toDateString();
+    if (data.mysteryDate !== today) { data.mysteryDate = today; data.mysteryCount = 0; }
+    const remaining = Math.max(0, 2 - data.mysteryCount);
+    document.getElementById("mysteryCount").textContent = "আজ বাকি: " + remaining + " বার | দাম: ১০০ কয়েন";
+    document.getElementById("mysteryBtn").disabled = remaining === 0 || data.coins < 100;
+    document.getElementById("mysteryBtn").textContent = remaining ? "১০০ কয়েনে বক্স কিনুন" : "আজকের সুযোগ শেষ";
+}
+
+function addCoins(amount, reason) {
+    data.coins += amount;
+    data.earned += amount;
+    addHistory(reason, amount);
+}
+
+function addXP(amount) {
+    data.xp += amount;
+
+    while (data.xp >= data.level * 100) {
+        data.xp -= data.level * 100;
+        data.level++;
+        toast("🎉 লেভেল বেড়েছে! এখন আপনার লেভেল " + data.level);
+    }
+}
+
+function isVIP() {
+    return Date.now() < data.vipUntil;
+}
+
+function isDouble() {
+    return Date.now() < data.doubleUntil;
+}
+
+// ===========================
+// NAVIGATION
+// ===========================
+
+document.querySelectorAll(".tab").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b =>
+            b.classList.remove("active"));
+
+        document.querySelectorAll(".section").forEach(s =>
+            s.classList.remove("active"));
+
+        button.classList.add("active");
+        document.getElementById(button.dataset.tab)
+            .classList.add("active");
+
+        if (button.dataset.tab === "history") renderHistory();
+    });
+});
+
+function openTab(id) {
+    document.querySelector(`[data-tab="${id}"]`).click();
+}
+
+// ===========================
+// QUIZ SYSTEM
+// ===========================
+
+const questionBank = {"1":[{"q":"আমাদের মাতৃভাষা কী?","a":["বাংলা","উড়ে","Ball","৫০টি"],"c":0},{"q":"বাংলা বর্ণমালা কয়টি?","a":["সকালে","দুঃখ","সুগন্ধি","৫০টি"],"c":3},{"q":"বাংলা স্বরবর্ণ কয়টি?","a":["১১টি","দুঃখ","৩৯টি","Jug"],"c":0},{"q":"বাংলা ব্যঞ্জনবর্ণ কয়টি?","a":["Jug","৩৯টি","একটি ফল","পড়ান"],"c":1},{"q":"অ-এর পরের বর্ণ কী?","a":["Ice cream","Egg","আ","Fish"],"c":2},{"q":"ক-এর পরের বর্ণ কী?","a":["খ","বিদ্যালয়ে","Hen","Dog"],"c":0},{"q":"আমরা কী দিয়ে লিখি?","a":["কলম দিয়ে","Apple","উড়ে","Hen"],"c":0},{"q":"আমরা কী দিয়ে পড়ি?","a":["Hen","একটি ফল","বই দিয়ে","Ball"],"c":2},{"q":"দিনের বিপরীত শব্দ কী?","a":["Jug","পান করি","একটি ফুল","রাত"],"c":3},{"q":"সুখের বিপরীত শব্দ কী?","a":["সুগন্ধি","Cat","দুঃখ","মন্দ"],"c":2},{"q":"ভালো-এর বিপরীত শব্দ কী?","a":["Fish","সুগন্ধি","মন্দ","সাহায্য করেন"],"c":2},{"q":"বড়-এর বিপরীত শব্দ কী?","a":["৫০টি","ছোট","সাহায্য করেন","১১টি"],"c":1},{"q":"কালো-এর বিপরীত শব্দ কী?","a":["Apple","১১টি","সাদা","জ্ঞান অর্জনের জন্য"],"c":2},{"q":"ছেলে-এর বিপরীত শব্দ কী?","a":["Hen","Egg","৩৯টি","মেয়ে"],"c":3},{"q":"ফুলের গন্ধ কেমন?","a":["একটি ফুল","সুগন্ধি","পান করি","Jug"],"c":1},{"q":"পাখি কী করে?","a":["বই দিয়ে","মন্দ","উড়ে","Ice cream"],"c":2},{"q":"মাছ কী করে?","a":["দুঃখ","সাঁতার কাটে","Fish","Ice cream"],"c":1},{"q":"গরু কী খায়?","a":["সাঁতার কাটে","ছোট","জ্ঞান অর্জনের জন্য","ঘাস"],"c":3},{"q":"আমরা কোথায় পড়াশোনা করি?","a":["জ্ঞান অর্জনের জন্য","মেঘ ও তারা","আ","বিদ্যালয়ে"],"c":3},{"q":"শিক্ষক কী করেন?","a":["Fish","পড়ান","বাংলা","Jug"],"c":1},{"q":"মা আমাদের কী করেন?","a":["Jug","যত্ন করেন","Fish","Goat"],"c":1},{"q":"বাবা আমাদের কী করেন?","a":["সাহায্য করেন","আ","Cat","চাল"],"c":0},{"q":"সূর্য কখন ওঠে?","a":["খ","রাত","বাংলা","সকালে"],"c":3},{"q":"চাঁদ কখন দেখা যায়?","a":["সুগন্ধি","রাতে","মেয়ে","বিদ্যালয়ে"],"c":1},{"q":"আকাশে কী থাকে?","a":["বই দিয়ে","Dog","মেঘ ও তারা","মন্দ"],"c":2},{"q":"গোলাপ কী?","a":["যত্ন করেন","একটি ফল","একটি ফুল","৩৯টি"],"c":2},{"q":"আম কী?","a":["সুগন্ধি","বই দিয়ে","একটি ফল","Goat"],"c":2},{"q":"ধান থেকে কী হয়?","a":["সকালে","চাল","মেয়ে","মেঘ ও তারা"],"c":1},{"q":"পানি দিয়ে কী করি?","a":["Dog","পান করি","সাঁতার কাটে","Cat"],"c":1},{"q":"বই পড়া কেন দরকার?","a":["জ্ঞান অর্জনের জন্য","কলম দিয়ে","সাদা","ঘাস"],"c":0},{"q":"A for কী?","a":["পড়ান","সাঁতার কাটে","Jug","Apple"],"c":3},{"q":"B for কী?","a":["Egg","Ball","পড়ান","Ice cream"],"c":1},{"q":"C for কী?","a":["Cat","সুগন্ধি","Fish","Dog"],"c":0},{"q":"D for কী?","a":["Dog","পড়ান","ঘাস","Goat"],"c":0},{"q":"E for কী?","a":["Egg","সাঁতার কাটে","জ্ঞান অর্জনের জন্য","চাল"],"c":0},{"q":"F for কী?","a":["Fish","উড়ে","জ্ঞান অর্জনের জন্য","মন্দ"],"c":0},{"q":"G for কী?","a":["জ্ঞান অর্জনের জন্য","Jug","Goat","উড়ে"],"c":2},{"q":"H for কী?","a":["৩৯টি","Fish","Hen","পড়ান"],"c":2},{"q":"I for কী?","a":["চাল","সকালে","Ice cream","যত্ন করেন"],"c":2},{"q":"J for কী?","a":["সুগন্ধি","Cat","ছোট","Jug"],"c":3},{"q":"K for কী?","a":["Mango","১০","Kite","Van"],"c":2},{"q":"L for কী?","a":["Kite","Sun","Lion","১০টি"],"c":2},{"q":"M for কী?","a":["Mango","X-ray","Van","৪"],"c":0},{"q":"N for কী?","a":["Tiger","১১","Queen","Nest"],"c":3},{"q":"O for কী?","a":["Watch","Van","Orange","Pen"],"c":2},{"q":"P for কী?","a":["৬","Pen","বিড়াল","৭"],"c":1},{"q":"Q for কী?","a":["১৯","Zebra","Queen","Van"],"c":2},{"q":"R for কী?","a":["১৯","কুকুর","Van","Rose"],"c":3},{"q":"S for কী?","a":["৮","৪","Sun","Van"],"c":2},{"q":"T for কী?","a":["Tiger","Zebra","পানি","Sun"],"c":0},{"q":"U for কী?","a":["Pen","Watch","Umbrella","Mango"],"c":2},{"q":"V for কী?","a":["Orange","Tiger","Van","Kite"],"c":2},{"q":"W for কী?","a":["Watch","Mango","৫টি","৪"],"c":0},{"q":"X for কী?","a":["X-ray","Umbrella","৮","১১"],"c":0},{"q":"Y for কী?","a":["বই","Yak","Tiger","৯"],"c":1},{"q":"Z for কী?","a":["১৯","বিড়াল","Zebra","Sun"],"c":2},{"q":"Cat-এর বাংলা কী?","a":["বিড়াল","Orange","Tiger","৭"],"c":0},{"q":"Dog-এর বাংলা কী?","a":["কুকুর","Queen","Nest","১২টি"],"c":0},{"q":"Book-এর বাংলা কী?","a":["Mango","Lion","বই","Pen"],"c":2},{"q":"Water-এর বাংলা কী?","a":["পানি","Van","৬","১১"],"c":0},{"q":"১ + ১ কত?","a":["২","বিড়াল","Queen","১১"],"c":0},{"q":"২ + ২ কত?","a":["১০","Lion","৪","৮"],"c":2},{"q":"৩ + ২ কত?","a":["Sun","Rose","৪","৫"],"c":3},{"q":"৪ + ৪ কত?","a":["৮","বই","৬","Pen"],"c":0},{"q":"৫ + ৫ কত?","a":["১০","Van","Tiger","১২টি"],"c":0},{"q":"১০ - ৫ কত?","a":["১১","Umbrella","১০","৫"],"c":3},{"q":"৮ - ৩ কত?","a":["Nest","৮","৫","Sun"],"c":2},{"q":"৯ - ৪ কত?","a":["৫","Mango","১০","কুকুর"],"c":0},{"q":"৭ - ২ কত?","a":["৫","কুকুর","৮","Yak"],"c":0},{"q":"৬ + ৩ কত?","a":["Nest","৯","৬","২"],"c":1},{"q":"১০-এর পরের সংখ্যা কত?","a":["১২টি","৪","পানি","১১"],"c":3},{"q":"২০-এর আগের সংখ্যা কত?","a":["১৯","Queen","Van","৮"],"c":0},{"q":"১ থেকে ১০ পর্যন্ত কয়টি সংখ্যা?","a":["X-ray","কুকুর","১০টি","Umbrella"],"c":2},{"q":"৫-এর পরের সংখ্যা কত?","a":["৬","Orange","১০","৪"],"c":0},{"q":"৮-এর আগের সংখ্যা কত?","a":["২","Kite","৫টি","৭"],"c":3},{"q":"২ ও ৩-এর যোগফল কত?","a":["১২টি","৫","Rose","Van"],"c":1},{"q":"১০-এর অর্ধেক কত?","a":["৫টি","৫","বই","১৯"],"c":1},{"q":"এক হাতে কয়টি আঙুল?","a":["পানি","৫টি","১১","Pen"],"c":1},{"q":"দুই হাতে কয়টি আঙুল?","a":["১১","Lion","১০টি","৮"],"c":2},{"q":"এক ডজন কতটি?","a":["১২টি","৫","Van","১০টি"],"c":0},{"q":"একটি ত্রিভুজের বাহু কয়টি?","a":["দোয়েল","০","২০","৩টি"],"c":3},{"q":"একটি বর্গের বাহু কয়টি?","a":["২","সাভারে","৭টি","৪টি"],"c":3},{"q":"একটি বৃত্তের কোণ কয়টি?","a":["০টি","বাংলাদেশ","০","লাল ও সবুজ"],"c":0},{"q":"১০ + ১০ কত?","a":["কক্সবাজার","জোড়","বাংলাদেশ","২০"],"c":3},{"q":"১৫ - ৫ কত?","a":["বাংলাদেশ","২১ ফেব্রুয়ারি","টাকা","১০"],"c":3},{"q":"১২-এর পরের সংখ্যা কত?","a":["২০","এশিয়া","৯","১৩"],"c":3},{"q":"১৮-এর আগের সংখ্যা কত?","a":["১৭","৯","দোয়েল","৪"],"c":0},{"q":"৫টি আমের সঙ্গে ২টি আম যোগ করলে কত?","a":["ঢাকা","শাপলা","৭টি","০টি"],"c":2},{"q":"১০টি বল থেকে ৩টি সরালে কত থাকে?","a":["টাকা","১৬ ডিসেম্বর","৭টি","২১ ফেব্রুয়ারি"],"c":2},{"q":"২-এর দ্বিগুণ কত?","a":["৬","ঢাকা","২৬ মার্চ","৪"],"c":3},{"q":"৩-এর দ্বিগুণ কত?","a":["২","ঢাকা","০টি","৬"],"c":3},{"q":"৫-এর দ্বিগুণ কত?","a":["৩টি","১০","লাল ও সবুজ","৭টি"],"c":1},{"q":"১০-এর দ্বিগুণ কত?","a":["২০","রয়েল বেঙ্গল টাইগার","সাভারে","লাল ও সবুজ"],"c":0},{"q":"সবচেয়ে ছোট এক অঙ্কের সংখ্যা কত?","a":["এশিয়া","৪","১৩","০"],"c":3},{"q":"সবচেয়ে বড় এক অঙ্কের সংখ্যা কত?","a":["ইলিশ","১৩","৯","১৬ ডিসেম্বর"],"c":2},{"q":"১০-এর মধ্যে একটি জোড় সংখ্যা কোনটি?","a":["২৬ মার্চ","৫১","২","আমার সোনার বাংলা"],"c":2},{"q":"১ কি জোড় না বিজোড়?","a":["বিজোড়","১৬ ডিসেম্বর","কাঁঠাল","৫১"],"c":0},{"q":"২ কি জোড় না বিজোড়?","a":["জোড়","রয়েল বেঙ্গল টাইগার","সাভারে","২৬ মার্চ"],"c":0},{"q":"১০-এর পরে কত আসে?","a":["২৬ মার্চ","০","১১","৫১"],"c":2},{"q":"৫০-এর পরে কত আসে?","a":["পদ্মা","২৬ মার্চ","সাভারে","৫১"],"c":3},{"q":"আমাদের দেশের নাম কী?","a":["৪টি","দোয়েল","পদ্মা","বাংলাদেশ"],"c":3},{"q":"বাংলাদেশের রাজধানী কী?","a":["ইলিশ","ঢাকা","লাল ও সবুজ","৭টি"],"c":1},{"q":"বাংলাদেশের জাতীয় ফুল কী?","a":["১৬ ডিসেম্বর","২০","১০","শাপলা"],"c":3},{"q":"বাংলাদেশের জাতীয় ফল কী?","a":["কাঁঠাল","৭টি","ঢাকা","রয়েল বেঙ্গল টাইগার"],"c":0},{"q":"বাংলাদেশের জাতীয় মাছ কী?","a":["৪টি","ইলিশ","১৩","জোড়"],"c":1},{"q":"বাংলাদেশের জাতীয় পাখি কী?","a":["কক্সবাজার","দোয়েল","৫১","০টি"],"c":1},{"q":"বাংলাদেশের জাতীয় পশু কী?","a":["কাঁঠাল","১০","৬","রয়েল বেঙ্গল টাইগার"],"c":3},{"q":"বাংলাদেশের জাতীয় খেলা কী?","a":["২৬ মার্চ","বিজোড়","কাবাডি","০"],"c":2},{"q":"বাংলাদেশের পতাকার রং কী কী?","a":["৫১","বাঘ","কাবাডি","লাল ও সবুজ"],"c":3},{"q":"বাংলাদেশের মুদ্রার নাম কী?","a":["কাবাডি","টাকা","২","ঢাকা"],"c":1},{"q":"আমাদের দেশের স্বাধীনতা দিবস কবে?","a":["ঢাকা","২৬ মার্চ","০","কাজী নজরুল ইসলাম"],"c":1},{"q":"বিজয় দিবস কবে?","a":["রয়েল বেঙ্গল টাইগার","লাল ও সবুজ","১৬ ডিসেম্বর","এশিয়া"],"c":2},{"q":"ভাষা দিবস কবে?","a":["দোয়েল","২১ ফেব্রুয়ারি","বিজোড়","এশিয়া"],"c":1},{"q":"আমাদের জাতীয় সংগীতের নাম কী?","a":["৭টি","বিজোড়","আমার সোনার বাংলা","কক্সবাজার"],"c":2},{"q":"জাতীয় কবি কে?","a":["৬","বাংলাদেশ","১১","কাজী নজরুল ইসলাম"],"c":3},{"q":"জাতীয় স্মৃতিসৌধ কোথায়?","a":["সাভারে","বাঘ","১০","এশিয়া"],"c":0},{"q":"বাংলাদেশের প্রধান নদীগুলোর একটি কী?","a":["পদ্মা","২০","টাকা","দোয়েল"],"c":0},{"q":"বাংলাদেশের বিখ্যাত সমুদ্রসৈকত কোথায়?","a":["৬","কক্সবাজার","জোড়","২১ ফেব্রুয়ারি"],"c":1},{"q":"সুন্দরবনে কোন বিখ্যাত প্রাণী থাকে?","a":["আমার সোনার বাংলা","০","বাঘ","কাজী নজরুল ইসলাম"],"c":2},{"q":"আমরা কোন মহাদেশে বাস করি?","a":["জোড়","এশিয়া","৪","সাভারে"],"c":1},{"q":"সপ্তাহে কয় দিন?","a":["চোখ দিয়ে","ঠান্ডা","৭ দিন","৬টি"],"c":2},{"q":"বছরে কয় মাস?","a":["হাতি","ঠান্ডা","৪টি","১২ মাস"],"c":3},{"q":"দিনে কয় ঘণ্টা?","a":["চোখ দিয়ে","৭টি","২৪ ঘণ্টা","পৃথিবীতে"],"c":2},{"q":"এক ঘণ্টায় কয় মিনিট?","a":["নাক দিয়ে","৬০ মিনিট","৪টি","টিয়া"],"c":1},{"q":"এক মিনিটে কয় সেকেন্ড?","a":["৪টি","মুখ দিয়ে","৬০ সেকেন্ড","ঠান্ডা"],"c":2},{"q":"সপ্তাহের প্রথম দিন কোনটি?","a":["শনিবার","নাক দিয়ে","মেঘ থেকে","মাটি, পানি ও নানা পদার্থ দিয়ে"],"c":0},{"q":"সপ্তাহের শেষ দিন কোনটি?","a":["শুক্রবার","৬০ মিনিট","১২ মাস","পেঁচা"],"c":0},{"q":"বছরের প্রথম মাস কোনটি?","a":["গরম","পৃথিবীতে","জানুয়ারি","শুক্রবার"],"c":2},{"q":"বছরের শেষ মাস কোনটি?","a":["মাটি, পানি ও নানা পদার্থ দিয়ে","ডিসেম্বর","ঠান্ডা","হাতি"],"c":1},{"q":"এক বছরে কয়টি ঋতু?","a":["চাঁদ","কান দিয়ে","দুধ","৬টি"],"c":3},{"q":"সূর্য কোন দিকে ওঠে?","a":["শুক্রবার","টিয়া","পূর্ব দিকে","ক্যাঙ্গারু"],"c":2},{"q":"সূর্য কোন দিকে অস্ত যায়?","a":["পশ্চিম দিকে","৬০ সেকেন্ড","পৃথিবীতে","মুখ দিয়ে"],"c":0},{"q":"রাতের আকাশে কী দেখা যায়?","a":["রঙিন","চাঁদ ও তারা","পূর্ব দিকে","মাটি, পানি ও নানা পদার্থ দিয়ে"],"c":1},{"q":"দিনের আলো কে দেয়?","a":["চাঁদ ও তারা","২৪ ঘণ্টা","পৃথিবীতে","সূর্য"],"c":3},{"q":"পৃথিবীর উপগ্রহ কী?","a":["চাঁদ","নাক দিয়ে","৪টি","১২ মাস"],"c":0},{"q":"আমরা কোথায় বাস করি?","a":["বিশুদ্ধ পানি বর্ণহীন","পৃথিবীতে","কান দিয়ে","দুধ"],"c":1},{"q":"পৃথিবী কী দিয়ে তৈরি?","a":["ঠান্ডা","শনিবার","মাটি, পানি ও নানা পদার্থ দিয়ে","৪টি"],"c":2},{"q":"বৃষ্টির পানি কোথা থেকে আসে?","a":["মেঘ থেকে","৭টি","পূর্ব দিকে","সিংহ"],"c":0},{"q":"রংধনুতে কয়টি রং থাকে?","a":["পৃথিবীতে","মুখ দিয়ে","৭টি","দুধ"],"c":2},{"q":"আগুন কেমন?","a":["২৪ ঘণ্টা","গরম","পূর্ব দিকে","পৃথিবীতে"],"c":1},{"q":"বরফ কেমন?","a":["৬০ মিনিট","ঠান্ডা","পা দিয়ে","মাছ"],"c":1},{"q":"পানির কোনো রং আছে?","a":["মেঘ থেকে","গরম","বিশুদ্ধ পানি বর্ণহীন","মুখ দিয়ে"],"c":2},{"q":"গাছের পাতা সাধারণত কী রঙের?","a":["৬০ সেকেন্ড","সবুজ","ডিসেম্বর","পা দিয়ে"],"c":1},{"q":"ফুল সাধারণত কেমন হয়?","a":["চাঁদ ও তারা","৭ দিন","রঙিন","টিয়া"],"c":2},{"q":"আমরা কী দিয়ে শ্বাস নিই?","a":["সূর্য","নাক দিয়ে","রঙিন","শনিবার"],"c":1},{"q":"আমরা কী দিয়ে হাঁটি?","a":["বিশুদ্ধ পানি বর্ণহীন","হাতি","পা দিয়ে","ডিম"],"c":2},{"q":"আমরা কী দিয়ে খাবার খাই?","a":["চাঁদ ও তারা","মুখ দিয়ে","দুধ","মেঘ থেকে"],"c":1},{"q":"আমরা কী দিয়ে দেখি?","a":["১২ মাস","মাছ","চোখ দিয়ে","চাঁদ ও তারা"],"c":2},{"q":"আমরা কী দিয়ে শুনি?","a":["কান দিয়ে","১২ মাস","টিয়া","৬টি"],"c":0},{"q":"আমরা কী দিয়ে ঘ্রাণ নিই?","a":["বিশুদ্ধ পানি বর্ণহীন","৬০ মিনিট","সবুজ","নাক দিয়ে"],"c":3},{"q":"গরু কী দেয়?","a":["দুধ","৬টি","বিশুদ্ধ পানি বর্ণহীন","পৃথিবীতে"],"c":0},{"q":"মুরগি কী দেয়?","a":["হাতি","সিংহ","মাছ","ডিম"],"c":3},{"q":"কোন প্রাণীকে বনের রাজা বলা হয়?","a":["সবুজ","সিংহ","শনিবার","মধু"],"c":1},{"q":"সবচেয়ে বড় স্থলচর প্রাণী কোনটি?","a":["রঙিন","৭টি","পেঁচা","হাতি"],"c":3},{"q":"কোন প্রাণী লাফিয়ে চলে?","a":["নাক দিয়ে","দুধ","ক্যাঙ্গারু","মেঘ থেকে"],"c":2},{"q":"কোন প্রাণী পানিতে থাকে?","a":["মাছ","পশ্চিম দিকে","গরম","ডিসেম্বর"],"c":0},{"q":"কোন পাখি কথা বলতে পারে?","a":["মাছ","দুধ","নাক দিয়ে","টিয়া"],"c":3},{"q":"কোন পাখি রাতে জেগে থাকে?","a":["৭টি","সিংহ","পেঁচা","রঙিন"],"c":2},{"q":"মৌমাছি কী তৈরি করে?","a":["গরম","মধু","সিংহ","পশ্চিম দিকে"],"c":1},{"q":"প্রজাপতির কয়টি ডানা?","a":["সিংহ","দুধ","চাঁদ","৪টি"],"c":3},{"q":"মাকড়সার কয়টি পা?","a":["থামতে হবে","৮টি","বড়দের জানাতে হয়","মরুভূমির জাহাজ"],"c":1},{"q":"মানুষের কয়টি হাত?","a":["২টি","৮টি","ফুলকা দিয়ে","১টি"],"c":0},{"q":"মানুষের কয়টি পা?","a":["কুকুর","জল ও স্থলে","২টি","মূল"],"c":2},{"q":"মানুষের কয়টি চোখ?","a":["কচ্ছপ","হাত ধুতে হয়","২টি","বিড়াল"],"c":2},{"q":"মানুষের কয়টি কান?","a":["২টি","বিছানায়","ফুলকা দিয়ে","সুস্থ থাকার জন্য"],"c":0},{"q":"মানুষের কয়টি নাক?","a":["ভালুক","১টি","বড়দের জানাতে হয়","বিড়াল"],"c":1},{"q":"মানুষের শরীরে রক্তের রং কী?","a":["লাল","ডানা দিয়ে","ফুলকা দিয়ে","শক্ত খোলস"],"c":0},{"q":"মানবদেহের সবচেয়ে শক্ত পদার্থ কোনটি?","a":["কাক","দাঁতের এনামেল","কিবোর্ড","বানর"],"c":1},{"q":"দাঁত দিয়ে কী করি?","a":["ডালে","২টি","ভালুক","খাবার চিবাই"],"c":3},{"q":"গাছের কোন অংশ মাটিতে থাকে?","a":["কিবোর্ড","মরুভূমির জাহাজ","মূল","দুইবার"],"c":2},{"q":"গাছের কোন অংশে ফল ধরে?","a":["ফুলকা দিয়ে","কচ্ছপ","মনিটর","ডালে"],"c":3},{"q":"গাছ আমাদের কী দেয়?","a":["২টি","বিছানায়","অক্সিজেন, ফল ও ছায়া","কথা বলা ও তথ্য জানা"],"c":2},{"q":"মাছ কী দিয়ে শ্বাস নেয়?","a":["গরু","ফুলকা দিয়ে","বড়দের জানাতে হয়","কচ্ছপ"],"c":1},{"q":"পাখি কী দিয়ে উড়ে?","a":["কিবোর্ড","মরুভূমির জাহাজ","ডানা দিয়ে","ডাক্তারের কাছে"],"c":2},{"q":"কচ্ছপের শরীরে কী থাকে?","a":["শক্ত খোলস","লাল","১টি","ডাক্তারের কাছে"],"c":0},{"q":"ব্যাঙ কোথায় থাকে?","a":["জল ও স্থলে","থামতে হবে","ডানা দিয়ে","দাঁতের এনামেল"],"c":0},{"q":"উটকে মরুভূমির কী বলা হয়?","a":["কুকুর","ডাক্তারের কাছে","বিড়াল","মরুভূমির জাহাজ"],"c":3},{"q":"কোন প্রাণী ঘেউ ঘেউ করে?","a":["কুকুর","মূল","বড়দের জানাতে হয়","বিছানায়"],"c":0},{"q":"কোন প্রাণী মিউ মিউ করে?","a":["কিবোর্ড","বিড়াল","দাঁতের এনামেল","৮টি"],"c":1},{"q":"কোন প্রাণী হাম্বা ডাক দেয়?","a":["ডানা দিয়ে","বড়দের জানাতে হয়","গরু","দুই দিক"],"c":2},{"q":"কোন প্রাণী ডাকে ম্যাঁও ম্যাঁও?","a":["শক্ত খোলস","বিড়াল","পুষ্টিকর খাবার","ভালুক"],"c":1},{"q":"কোন পাখি কা কা করে?","a":["লাল","কাক","খাবার চিবাই","ডালে"],"c":1},{"q":"কোন পাখি কুহু কুহু করে?","a":["খাবার চিবাই","বিড়াল","দাঁতের এনামেল","কোকিল"],"c":3},{"q":"কোন প্রাণী গাছে চড়ে?","a":["বানর","যেতে পারবে","লাল","ডানা দিয়ে"],"c":0},{"q":"কোন প্রাণী ধীরে চলে?","a":["শক্ত খোলস","কচ্ছপ","কুকুর","থামতে হবে"],"c":1},{"q":"কোন প্রাণী মধু খেতে ভালোবাসে?","a":["ভালুক","কথা বলা ও তথ্য জানা","খাবার চিবাই","দুইবার"],"c":0},{"q":"খাবার খাওয়ার আগে কী করতে হয়?","a":["হাত ধুতে হয়","লাল","মরুভূমির জাহাজ","বিছানায়"],"c":0},{"q":"প্রতিদিন কয়বার দাঁত মাজা ভালো?","a":["দাঁতের এনামেল","বড়দের জানাতে হয়","দুইবার","অক্সিজেন, ফল ও ছায়া"],"c":2},{"q":"সুস্থ থাকতে কী খেতে হয়?","a":["লাল","দুইবার","পুষ্টিকর খাবার","মনিটর"],"c":2},{"q":"আমাদের শরীরের জন্য পানি কেন দরকার?","a":["দুইবার","সুস্থ থাকার জন্য","কাক","ডাক্তারের কাছে"],"c":1},{"q":"অসুস্থ হলে কার কাছে যেতে হয়?","a":["বিছানায়","অক্সিজেন, ফল ও ছায়া","কোকিল","ডাক্তারের কাছে"],"c":3},{"q":"রাস্তা পার হওয়ার সময় কী দেখতে হয়?","a":["২টি","মরুভূমির জাহাজ","দুই দিক","ডানা দিয়ে"],"c":2},{"q":"ট্রাফিক লাইটের লাল বাতি কী বোঝায়?","a":["থামতে হবে","শক্ত খোলস","বড়দের জানাতে হয়","ডানা দিয়ে"],"c":0},{"q":"ট্রাফিক লাইটের সবুজ বাতি কী বোঝায়?","a":["যেতে পারবে","খাবার চিবাই","হাত ধুতে হয়","কথা বলা ও তথ্য জানা"],"c":0},{"q":"আগুন লাগলে কী করতে হয়?","a":["বিছানায়","সুস্থ থাকার জন্য","বড়দের জানাতে হয়","কচ্ছপ"],"c":2},{"q":"পরিষ্কার-পরিচ্ছন্ন থাকা কেন দরকার?","a":["মরুভূমির জাহাজ","কিবোর্ড","ডালে","সুস্থ থাকার জন্য"],"c":3},{"q":"আমরা কোথায় ঘুমাই?","a":["বিছানায়","অক্সিজেন, ফল ও ছায়া","বিড়াল","১টি"],"c":0},{"q":"কম্পিউটারের পর্দাকে কী বলে?","a":["দাঁতের এনামেল","থামতে হবে","মনিটর","কাক"],"c":2},{"q":"কম্পিউটারে লেখার জন্য কী লাগে?","a":["দুইবার","কাক","১টি","কিবোর্ড"],"c":3},{"q":"মোবাইল দিয়ে কী করা যায়?","a":["২টি","বড়দের জানাতে হয়","কথা বলা ও তথ্য জানা","৮টি"],"c":2}],"2":[{"q":"বাংলা বর্ণমালা কয়টি?","a":["পানি।","ইলিশ।","শিক্ষক।","৫০টি।"],"c":3},{"q":"স্বরবর্ণ কয়টি?","a":["১১টি।","দুধ।","কাঁঠাল।","লেখক।"],"c":0},{"q":"ব্যঞ্জনবর্ণ কয়টি?","a":["পুষ্প।","৩৯টি।","বাংলা।","লেখক।"],"c":1},{"q":"ভাষা কী?","a":["মনের ভাব প্রকাশের মাধ্যম।","মন্দ।","বিদ্যালয়ে।","ইলিশ।"],"c":0},{"q":"আমাদের মাতৃভাষা কী?","a":["৫০টি।","রবীন্দ্রনাথ ঠাকুর।","বড়।","বাংলা।"],"c":3},{"q":"শব্দ কী দিয়ে তৈরি হয়?","a":["বর্ণ দিয়ে।","দূরে।","মন্দ।","দুঃখ।"],"c":0},{"q":"বাক্য কী?","a":["দূরে।","বর্ণ দিয়ে।","পানি।","কয়েকটি শব্দ মিলে মনের ভাব প্রকাশ করলে তাকে বাক্য বলে।"],"c":3},{"q":"দিনের বিপরীত শব্দ কী?","a":["কাঁঠাল।","রবি।","১১টি।","রাত।"],"c":3},{"q":"আলোর বিপরীত শব্দ কী?","a":["দুঃখ।","শিক্ষার্থীরা।","অন্ধকার।","পুরাতন।"],"c":2},{"q":"সুখের বিপরীত শব্দ কী?","a":["বিদ্যালয়ে।","দুঃখ।","ফসল ফলান।","কাঁঠাল।"],"c":1},{"q":"ভালো-এর বিপরীত শব্দ কী?","a":["লেখক।","পুরাতন।","মন্দ।","রবি।"],"c":2},{"q":"ছোট-এর বিপরীত শব্দ কী?","a":["দোয়েল।","বড়।","বিদ্যালয়ে।","৩৯টি।"],"c":1},{"q":"কাছে-এর বিপরীত শব্দ কী?","a":["দূরে।","সৎ ও পরিশ্রমী হতে হবে।","শিক্ষার্থীরা।","গাছে।"],"c":0},{"q":"সত্যের বিপরীত শব্দ কী?","a":["মন্দ।","৫০টি।","পুরাতন।","মিথ্যা।"],"c":3},{"q":"নতুন-এর বিপরীত শব্দ কী?","a":["পুরাতন।","বিদ্যালয়ে।","রবীন্দ্রনাথ ঠাকুর।","লেখক।"],"c":0},{"q":"আকাশের সমার্থক শব্দ কী?","a":["গগন।","বড়।","দূরে।","মন্দ।"],"c":0},{"q":"সূর্যের সমার্থক শব্দ কী?","a":["মিথ্যা।","চিকিৎসা করেন।","দোয়েল।","রবি।"],"c":3},{"q":"চাঁদের সমার্থক শব্দ কী?","a":["সবুজ।","শশী।","চিকিৎসা করেন।","শিক্ষক।"],"c":1},{"q":"ফুলের সমার্থক শব্দ কী?","a":["পুষ্প।","ইলিশ।","ফসল ফলান।","দুঃখ।"],"c":0},{"q":"জল-এর আরেক নাম কী?","a":["রবীন্দ্রনাথ ঠাকুর।","পানি।","বর্ণ দিয়ে।","অন্ধকার।"],"c":1},{"q":"যে পড়ায় তাকে কী বলে?","a":["শিক্ষক।","লেখক।","গগন।","পুরাতন।"],"c":0},{"q":"যে লেখে তাকে কী বলে?","a":["কয়েকটি শব্দ মিলে মনের ভাব প্রকাশ করলে তাকে বাক্য বলে।","সবুজ।","লেখক।","দোয়েল।"],"c":2},{"q":"গরু আমাদের কী দেয়?","a":["বাংলায়।","পুষ্প।","কাঁঠাল।","দুধ।"],"c":3},{"q":"পাখি কোথায় বাসা বাঁধে?","a":["পানি।","১১টি।","গাছে।","সবুজ।"],"c":2},{"q":"জাতীয় ফুল কী?","a":["অন্ধকার।","শাপলা।","দূরে।","বিদ্যালয়ে।"],"c":1},{"q":"জাতীয় ফল কী?","a":["পুরাতন।","মন্দ।","ইলিশ।","কাঁঠাল।"],"c":3},{"q":"জাতীয় মাছ কী?","a":["জ্ঞান অর্জন করা।","ইলিশ।","শশী।","চিকিৎসা করেন।"],"c":1},{"q":"জাতীয় পাখি কী?","a":["আইনশৃঙ্খলা রক্ষা করেন।","দুঃখ।","দোয়েল।","বড়।"],"c":2},{"q":"জাতীয় কবি কে?","a":["কাজী নজরুল ইসলাম।","অন্ধকার।","লেখক।","মিথ্যা।"],"c":0},{"q":"জাতীয় সংগীতের রচয়িতা কে?","a":["১১টি।","রবি।","রবীন্দ্রনাথ ঠাকুর।","কাঁঠাল।"],"c":2},{"q":"আমরা কোন ভাষায় কথা বলি?","a":["পানি।","চিকিৎসা করেন।","শিক্ষক।","বাংলায়।"],"c":3},{"q":"বইয়ের কাজ কী?","a":["জ্ঞান অর্জন করা।","মনের ভাব প্রকাশের মাধ্যম।","বড়।","ইলিশ।"],"c":0},{"q":"বিদ্যালয়ে কারা পড়াশোনা করে?","a":["লেখক।","শিক্ষার্থীরা।","শিক্ষক।","মিথ্যা।"],"c":1},{"q":"কৃষক কী করেন?","a":["বড়।","পুরাতন।","ফসল ফলান।","দুধ।"],"c":2},{"q":"ডাক্তার কী করেন?","a":["চিকিৎসা করেন।","বর্ণ দিয়ে।","৩৯টি।","লেখক।"],"c":0},{"q":"পুলিশ কী করেন?","a":["গগন।","আইনশৃঙ্খলা রক্ষা করেন।","বর্ণ দিয়ে।","ইলিশ।"],"c":1},{"q":"নদীতে কী থাকে?","a":["দুধ।","দোয়েল।","বাংলায়।","পানি।"],"c":3},{"q":"গাছের পাতা কী রঙের?","a":["রবীন্দ্রনাথ ঠাকুর।","সবুজ।","কাঁঠাল।","লেখক।"],"c":1},{"q":"আমরা কোথায় পড়তে যাই?","a":["বর্ণ দিয়ে।","ফসল ফলান।","রবি।","বিদ্যালয়ে।"],"c":3},{"q":"ভালো মানুষ হতে কী করতে হবে?","a":["সৎ ও পরিশ্রমী হতে হবে।","দুঃখ।","মনের ভাব প্রকাশের মাধ্যম।","কাঁঠাল।"],"c":0},{"q":"How many letters are there in English alphabet?","a":["দুই।","কলম।","26.","Kite."],"c":2},{"q":"How many vowels are there?","a":["Jug.","5.","বাবা।","কুকুর।"],"c":1},{"q":"What are the vowels?","a":["A, E, I, O, U.","সূর্য।","Hen.","পানি।"],"c":0},{"q":"A for কী?","a":["Apple.","Ball.","চার।","সবুজ।"],"c":0},{"q":"B for কী?","a":["Ball.","Elephant.","মেয়ে।","Lion."],"c":0},{"q":"C for কী?","a":["Elephant.","Fish.","5.","Cat."],"c":3},{"q":"D for কী?","a":["পানি।","5.","Dog.","বিড়াল।"],"c":2},{"q":"E for কী?","a":["Pen.","Elephant.","Cat.","Fish."],"c":1},{"q":"F for কী?","a":["এক।","Fish.","Dog.","5."],"c":1},{"q":"G for কী?","a":["ছেলে।","এক।","Goat.","Cat."],"c":2},{"q":"H for কী?","a":["চাঁদ।","ফুল।","ছেলে।","Hen."],"c":3},{"q":"I for কী?","a":["দুই।","বই।","Ice cream.","ফুল।"],"c":2},{"q":"J for কী?","a":["Jug.","A, E, I, O, U.","ছেলে।","মেয়ে।"],"c":0},{"q":"K for কী?","a":["Cat.","বিড়াল।","কুকুর।","Kite."],"c":3},{"q":"L for কী?","a":["Lion.","Ice cream.","Nest.","মা।"],"c":0},{"q":"M for কী?","a":["সূর্য।","Mango.","A, E, I, O, U.","Elephant."],"c":1},{"q":"N for কী?","a":["সবুজ।","চাঁদ।","Cat.","Nest."],"c":3},{"q":"O for কী?","a":["Elephant.","Hen.","Orange.","Cat."],"c":2},{"q":"P for কী?","a":["5.","Pen.","তিন।","Mango."],"c":1},{"q":"Q for কী?","a":["সবুজ।","A, E, I, O, U.","Queen.","Kite."],"c":2},{"q":"Cat-এর বাংলা কী?","a":["বিড়াল।","পাঁচ।","26.","এক।"],"c":0},{"q":"Dog-এর বাংলা কী?","a":["সবুজ।","কুকুর।","চাঁদ।","Kite."],"c":1},{"q":"Book-এর বাংলা কী?","a":["সূর্য।","পাঁচ।","Ball.","বই।"],"c":3},{"q":"Pen-এর বাংলা কী?","a":["Lion.","বিদ্যালয়।","কলম।","Orange."],"c":2},{"q":"Water-এর বাংলা কী?","a":["5.","পানি।","সবুজ।","বাবা।"],"c":1},{"q":"Sun-এর বাংলা কী?","a":["সূর্য।","কুকুর।","পানি।","Elephant."],"c":0},{"q":"Moon-এর বাংলা কী?","a":["মেয়ে।","Lion.","Mango.","চাঁদ।"],"c":3},{"q":"Flower-এর বাংলা কী?","a":["বই।","বিড়াল।","পানি।","ফুল।"],"c":3},{"q":"School-এর বাংলা কী?","a":["Ice cream.","Queen.","বিদ্যালয়।","বিড়াল।"],"c":2},{"q":"Mother-এর বাংলা কী?","a":["Dog.","মা।","সবুজ।","মেয়ে।"],"c":1},{"q":"Father-এর বাংলা কী?","a":["দুই।","বাবা।","Fish.","Hen."],"c":1},{"q":"Boy-এর বাংলা কী?","a":["বিদ্যালয়।","ছেলে।","চাঁদ।","Goat."],"c":1},{"q":"Girl-এর বাংলা কী?","a":["Cat.","Jug.","মেয়ে।","Goat."],"c":2},{"q":"Red-এর বাংলা কী?","a":["পাঁচ।","Kite.","Hen.","লাল।"],"c":3},{"q":"Green-এর বাংলা কী?","a":["লাল।","বাবা।","সবুজ।","Dog."],"c":2},{"q":"One-এর বাংলা কী?","a":["এক।","মা।","সূর্য।","কুকুর।"],"c":0},{"q":"Two-এর বাংলা কী?","a":["Ice cream.","Orange.","দুই।","ছেলে।"],"c":2},{"q":"Three-এর বাংলা কী?","a":["Nest.","Ice cream.","ছেলে।","তিন।"],"c":3},{"q":"Four-এর বাংলা কী?","a":["কলম।","চার।","পাঁচ।","সবুজ।"],"c":1},{"q":"Five-এর বাংলা কী?","a":["ছেলে।","Kite.","কুকুর।","পাঁচ।"],"c":3},{"q":"১০ + ৫ কত?","a":["১০১।","২০।","১২টি।","১৫।"],"c":3},{"q":"১৫ + ৫ কত?","a":["২০।","৯৯।","৩টি।","২৫।"],"c":0},{"q":"২০ + ১০ কত?","a":["২৫।","৮।","৩০।","১৬।"],"c":2},{"q":"২৫ + ৫ কত?","a":["১০০।","৩০।","৫।","২০।"],"c":1},{"q":"৩০ + ২০ কত?","a":["৩০।","৯৯।","৫০।","১২ মাস।"],"c":2},{"q":"১০ - ৫ কত?","a":["৫।","৩টি।","৬।","৯।"],"c":0},{"q":"২০ - ১০ কত?","a":["১০।","৬০ সেকেন্ড।","৩০।","৫।"],"c":0},{"q":"৩০ - ১৫ কত?","a":["৩০।","১২টি।","১৫।","৭ দিন।"],"c":2},{"q":"৫০ - ২০ কত?","a":["৩০।","৬০ মিনিট।","৩টি।","১২ মাস।"],"c":0},{"q":"১০০ - ৫০ কত?","a":["৪টি।","৬০ সেকেন্ড।","১৫।","৫০।"],"c":3},{"q":"২ × ২ কত?","a":["৪।","৯৯।","৪টি।","৯।"],"c":0},{"q":"৩ × ২ কত?","a":["৫০।","৫।","৬।","১৫।"],"c":2},{"q":"৪ × ২ কত?","a":["৯৯।","৮।","১০।","১০১।"],"c":1},{"q":"৫ × ২ কত?","a":["১০।","৩টি।","৪টি।","১০১।"],"c":0},{"q":"৩ × ৩ কত?","a":["৬০ মিনিট।","২০।","৯।","১৬।"],"c":2},{"q":"৪ × ৪ কত?","a":["১৬।","৬০ সেকেন্ড।","৭ দিন।","১০।"],"c":0},{"q":"৫ × ৫ কত?","a":["২৫।","৮।","১০০ সেন্টিমিটার।","৩০।"],"c":0},{"q":"১০ × ২ কত?","a":["১৫।","২০।","১২ মাস।","৩টি।"],"c":1},{"q":"১০ × ৫ কত?","a":["১৬।","৬টি।","৫০।","৩টি।"],"c":2},{"q":"১০ × ১০ কত?","a":["৬০ সেকেন্ড।","২০।","১০০০ গ্রাম।","১০০।"],"c":3},{"q":"১০০-এর আগের সংখ্যা কত?","a":["৯।","৪।","১০১।","৯৯।"],"c":3},{"q":"১০০-এর পরের সংখ্যা কত?","a":["৬টি।","৯৯।","২০।","১০১।"],"c":3},{"q":"৫০-এর দ্বিগুণ কত?","a":["৪টি।","৬টি।","১০০।","১৬।"],"c":2},{"q":"২০-এর অর্ধেক কত?","a":["৫০।","১০।","৩০।","কোনো সরল বাহু নেই।"],"c":1},{"q":"এক ডজন কতটি?","a":["কোনো সরল বাহু নেই।","১২টি।","৫টি।","৫০।"],"c":1},{"q":"আধা ডজন কতটি?","a":["৪।","৬টি।","১০।","৩টি।"],"c":1},{"q":"এক সপ্তাহে কয় দিন?","a":["৮।","১২ মাস।","৭ দিন।","১৬।"],"c":2},{"q":"এক বছরে কয় মাস?","a":["৭ দিন।","১৬।","১২ মাস।","১৫।"],"c":2},{"q":"এক ঘণ্টায় কয় মিনিট?","a":["৪টি।","১০০ সেন্টিমিটার।","৬০ মিনিট।","১৫।"],"c":2},{"q":"এক মিনিটে কয় সেকেন্ড?","a":["৬০ সেকেন্ড।","৩টি।","১০১।","৬০ মিনিট।"],"c":0},{"q":"এক কেজিতে কত গ্রাম?","a":["১৬।","২০।","৮।","১০০০ গ্রাম।"],"c":3},{"q":"এক মিটারে কত সেন্টিমিটার?","a":["কোনো সরল বাহু নেই।","১০০ সেন্টিমিটার।","৪টি।","১৬।"],"c":1},{"q":"ত্রিভুজের বাহু কয়টি?","a":["১০।","৬টি।","৩টি।","১০১।"],"c":2},{"q":"বর্গের বাহু কয়টি?","a":["৬০ মিনিট।","৪টি।","১০০।","৬০ সেকেন্ড।"],"c":1},{"q":"বৃত্তের বাহু কয়টি?","a":["১৫।","৬টি।","কোনো সরল বাহু নেই।","১২টি।"],"c":2},{"q":"১ থেকে ১০ পর্যন্ত জোড় সংখ্যা কয়টি?","a":["১২টি।","৫টি।","১০০ সেন্টিমিটার।","৯।"],"c":1},{"q":"১ থেকে ১০ পর্যন্ত বিজোড় সংখ্যা কয়টি?","a":["৫টি।","১০।","১০০০ গ্রাম।","৬০ মিনিট।"],"c":0},{"q":"২৫ + ২৫ কত?","a":["৫০।","১২ মাস।","১০০ সেন্টিমিটার।","১০০০ গ্রাম।"],"c":0},{"q":"৭৫ - ২৫ কত?","a":["৫০।","৪।","৫টি।","৩টি।"],"c":0},{"q":"১২ + ১৮ কত?","a":["৪।","৬টি।","১০০ সেন্টিমিটার।","৩০।"],"c":3},{"q":"বাংলাদেশের রাজধানী কী?","a":["চাঁদ।","ঢাকা।","একটি নক্ষত্র।","রয়েল বেঙ্গল টাইগার।"],"c":1},{"q":"বাংলাদেশের মুদ্রার নাম কী?","a":["একটি নক্ষত্র।","বৃহস্পতি।","টাকা।","বৃষ্টি হয়।"],"c":2},{"q":"বাংলাদেশের জাতীয় পতাকার রং কী?","a":["কাবাডি।","গরম।","লাল ও সবুজ।","মঙ্গল।"],"c":2},{"q":"বাংলাদেশের স্বাধীনতা দিবস কবে?","a":["১৬ ডিসেম্বর।","ম্যানগ্রোভ বন।","ঠান্ডা।","২৬ মার্চ।"],"c":3},{"q":"বাংলাদেশের বিজয় দিবস কবে?","a":["চাঁদ।","১৬ ডিসেম্বর।","রয়েল বেঙ্গল টাইগার।","বৃষ্টি হয়।"],"c":1},{"q":"আন্তর্জাতিক মাতৃভাষা দিবস কবে?","a":["রয়েল বেঙ্গল টাইগার।","২১ ফেব্রুয়ারি।","সাভারে।","জানুয়ারি।"],"c":1},{"q":"বাংলাদেশের জাতীয় খেলা কী?","a":["কাবাডি।","পশ্চিম দিকে।","পূর্ব দিকে।","এশিয়া।"],"c":0},{"q":"বাংলাদেশের জাতীয় পশু কী?","a":["পশ্চিম দিকে।","একটি গ্রহ।","১৬ ডিসেম্বর।","রয়েল বেঙ্গল টাইগার।"],"c":3},{"q":"বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায়?","a":["ঢাকা।","চৈত্র।","সাভারে।","বৈশাখ।"],"c":2},{"q":"বাংলাদেশের বিখ্যাত সমুদ্রসৈকত কোথায়?","a":["৬টি।","৭টি।","কক্সবাজার।","টোকিও।"],"c":2},{"q":"বাংলাদেশের প্রধান নদীগুলোর একটি কী?","a":["পদ্মা।","টোকিও।","২১ ফেব্রুয়ারি।","লাল ও সবুজ।"],"c":0},{"q":"সুন্দরবন কী ধরনের বন?","a":["পশ্চিম দিকে।","প্রশান্ত মহাসাগর।","ম্যানগ্রোভ বন।","চৈত্র।"],"c":2},{"q":"আমাদের দেশ কোন মহাদেশে অবস্থিত?","a":["২১ ফেব্রুয়ারি।","এশিয়া।","নয়াদিল্লি।","ঠান্ডা।"],"c":1},{"q":"পৃথিবীতে কয়টি মহাদেশ আছে?","a":["চাঁদ।","বৃষ্টি হয়।","৭টি।","বৃহস্পতি।"],"c":2},{"q":"পৃথিবীতে কয়টি মহাসাগর আছে?","a":["কাবাডি।","পশ্চিম দিকে।","গরম।","৫টি।"],"c":3},{"q":"পৃথিবীর সবচেয়ে বড় মহাসাগর কোনটি?","a":["কক্সবাজার।","নয়াদিল্লি।","টোকিও।","প্রশান্ত মহাসাগর।"],"c":3},{"q":"ভারতের রাজধানী কী?","a":["এশিয়া।","বৃষ্টি হয়।","মঙ্গল।","নয়াদিল্লি।"],"c":3},{"q":"জাপানের রাজধানী কী?","a":["টোকিও।","ওয়াশিংটন ডিসি।","৭টি।","শুক্রবার।"],"c":0},{"q":"চীনের রাজধানী কী?","a":["বেইজিং।","শনিবার।","সাভারে।","ঢাকা।"],"c":0},{"q":"যুক্তরাষ্ট্রের রাজধানী কী?","a":["৫টি।","ওয়াশিংটন ডিসি।","নয়াদিল্লি।","পূর্ব দিকে।"],"c":1},{"q":"সপ্তাহের প্রথম দিন কোনটি?","a":["কক্সবাজার।","শনিবার।","ঠান্ডা।","টাকা।"],"c":1},{"q":"সপ্তাহের শেষ দিন কোনটি?","a":["শুক্রবার।","সাভারে।","বৈশাখ।","২১ ফেব্রুয়ারি।"],"c":0},{"q":"বছরের প্রথম মাস কী?","a":["পূর্ব দিকে।","৬টি।","পদ্মা।","জানুয়ারি।"],"c":3},{"q":"বছরের শেষ মাস কী?","a":["পদ্মা।","আমার সোনার বাংলা।","গরম।","ডিসেম্বর।"],"c":3},{"q":"বাংলা বছরের প্রথম মাস কী?","a":["চৈত্র।","শুক্রবার।","বৈশাখ।","পূর্ব দিকে।"],"c":2},{"q":"বাংলা বছরের শেষ মাস কী?","a":["প্রশান্ত মহাসাগর।","আমার সোনার বাংলা।","ঢাকা।","চৈত্র।"],"c":3},{"q":"বাংলাদেশে কয়টি ঋতু?","a":["বৃষ্টি হয়।","৭টি।","৬টি।","টাকা।"],"c":2},{"q":"বর্ষাকালে কী হয়?","a":["চৈত্র।","আমার সোনার বাংলা।","নয়াদিল্লি।","বৃষ্টি হয়।"],"c":3},{"q":"শীতকালে আবহাওয়া কেমন থাকে?","a":["ঠান্ডা।","গরম।","পদ্মা।","রয়েল বেঙ্গল টাইগার।"],"c":0},{"q":"গ্রীষ্মকালে আবহাওয়া কেমন থাকে?","a":["একটি নক্ষত্র।","শনিবার।","গরম।","ঢাকা।"],"c":2},{"q":"সূর্য কোন দিকে ওঠে?","a":["মঙ্গল।","আমার সোনার বাংলা।","পূর্ব দিকে।","পদ্মা।"],"c":2},{"q":"সূর্য কোন দিকে অস্ত যায়?","a":["সাভারে।","বৃষ্টি হয়।","পশ্চিম দিকে।","ওয়াশিংটন ডিসি।"],"c":2},{"q":"পৃথিবীর উপগ্রহ কী?","a":["ওয়াশিংটন ডিসি।","কক্সবাজার।","চাঁদ।","কাজী নজরুল ইসলাম।"],"c":2},{"q":"সৌরজগতের সবচেয়ে বড় গ্রহ কোনটি?","a":["৭টি।","বৃহস্পতি।","বৈশাখ।","আমার সোনার বাংলা।"],"c":1},{"q":"লাল গ্রহ বলা হয় কাকে?","a":["মঙ্গল।","কাজী নজরুল ইসলাম।","একটি নক্ষত্র।","বেইজিং।"],"c":0},{"q":"সূর্য কী?","a":["একটি নক্ষত্র।","আমার সোনার বাংলা।","ডিসেম্বর।","পশ্চিম দিকে।"],"c":0},{"q":"পৃথিবী কী?","a":["একটি গ্রহ।","এশিয়া।","রয়েল বেঙ্গল টাইগার।","বৃষ্টি হয়।"],"c":0},{"q":"রংধনুতে কয়টি রং থাকে?","a":["পশ্চিম দিকে।","রয়েল বেঙ্গল টাইগার।","৭টি।","৬টি।"],"c":2},{"q":"বাংলাদেশের জাতীয় সংগীত কী?","a":["২৬ মার্চ।","আমার সোনার বাংলা।","বৈশাখ।","৭টি।"],"c":1},{"q":"বাংলাদেশের জাতীয় কবি কে?","a":["কাজী নজরুল ইসলাম।","গরম।","বেইজিং।","এশিয়া।"],"c":0},{"q":"আমরা কী দিয়ে দেখি?","a":["হৃৎপিণ্ড।","১০০°C।","ঠান্ডা।","চোখ দিয়ে।"],"c":3},{"q":"আমরা কী দিয়ে শুনি?","a":["কান দিয়ে।","সিংহ।","ঘাস।","চোখ দিয়ে।"],"c":0},{"q":"আমরা কী দিয়ে ঘ্রাণ নিই?","a":["ঘাস।","কিবোর্ড।","নাক দিয়ে।","মূল।"],"c":2},{"q":"আমরা কী দিয়ে স্বাদ বুঝি?","a":["২টি।","ডালে।","থামতে হবে।","জিহ্বা দিয়ে।"],"c":3},{"q":"আমরা কী দিয়ে হাঁটি?","a":["দুইবার।","কান দিয়ে।","খাদ্য।","পা দিয়ে।"],"c":3},{"q":"মানুষের কয়টি হাত?","a":["মূল।","২টি।","ঘাস।","শুঁড়।"],"c":1},{"q":"মানুষের কয়টি পা?","a":["শুঁড়।","CPU।","২টি।","উট।"],"c":2},{"q":"মানুষের কয়টি চোখ?","a":["থামতে হবে।","হৃৎপিণ্ড।","২টি।","দুই দিক।"],"c":2},{"q":"মানুষের শরীরে রক্তের রং কী?","a":["২টি।","চোখ দিয়ে।","মধু।","লাল।"],"c":3},{"q":"রক্ত পাম্প করে কোন অঙ্গ?","a":["হৃৎপিণ্ড।","ঠান্ডা।","কান দিয়ে।","গরম।"],"c":0},{"q":"আমরা শ্বাস নেওয়ার সময় কোন গ্যাস গ্রহণ করি?","a":["খাদ্য।","গরম।","হাত ধুতে হয়।","অক্সিজেন।"],"c":3},{"q":"গাছ কী তৈরি করতে সূর্যের আলো ব্যবহার করে?","a":["CPU।","হাত ধুতে হয়।","খাদ্য।","দুই দিক।"],"c":2},{"q":"গাছের কোন অংশ মাটি থেকে পানি শোষণ করে?","a":["মেঘ থেকে।","পা দিয়ে।","মূল।","অক্সিজেন।"],"c":2},{"q":"গাছের কোন অংশে ফল ধরে?","a":["কান দিয়ে।","ডালে।","৪টি।","সিংহ।"],"c":1},{"q":"গাছ আমাদের কী দেয়?","a":["অক্সিজেন, ফল ও ছায়া।","দুইবার।","জিহ্বা দিয়ে।","১০০°C।"],"c":0},{"q":"মাছ কোথায় বাস করে?","a":["পানিতে।","১০০°C।","বর্ণহীন।","গরম।"],"c":0},{"q":"পাখি কী দিয়ে উড়ে?","a":["১০০°C।","ডানা দিয়ে।","জিহ্বা দিয়ে।","২টি।"],"c":1},{"q":"গরু কী খায়?","a":["শুঁড়।","ঘাস।","চোখ দিয়ে।","ডাক্তারের কাছে।"],"c":1},{"q":"মুরগি কী দেয়?","a":["শুঁড়।","ডিম।","গরম।","পা দিয়ে।"],"c":1},{"q":"মৌমাছি কী তৈরি করে?","a":["পা দিয়ে।","৮টি।","উট।","মধু।"],"c":3},{"q":"কোন প্রাণীকে মরুভূমির জাহাজ বলা হয়?","a":["উট।","২টি।","পুষ্টিকর খাবার।","সিংহ।"],"c":0},{"q":"কোন প্রাণীকে বনের রাজা বলা হয়?","a":["হৃৎপিণ্ড।","সিংহ।","নাক দিয়ে।","খাদ্য।"],"c":1},{"q":"হাতির নাককে কী বলে?","a":["শুঁড়।","পুষ্টিকর খাবার।","মূল।","ডালে।"],"c":0},{"q":"মাকড়সার কয়টি পা?","a":["৮টি।","মূল।","অক্সিজেন, ফল ও ছায়া।","যেতে পারবে।"],"c":0},{"q":"প্রজাপতির কয়টি ডানা?","a":["হাত ধুতে হয়।","৪টি।","লাল।","উট।"],"c":1},{"q":"পানি কত ডিগ্রি সেলসিয়াসে ফুটে?","a":["৮টি।","৪টি।","১০০°C।","অক্সিজেন, ফল ও ছায়া।"],"c":2},{"q":"বরফ কত ডিগ্রি সেলসিয়াসে গলে?","a":["উট।","ডাক্তারের কাছে।","০°C।","মেঘ থেকে।"],"c":2},{"q":"বিশুদ্ধ পানির রং কী?","a":["ডিম।","বর্ণহীন।","লাল।","মূল।"],"c":1},{"q":"বৃষ্টি কোথা থেকে হয়?","a":["বর্ণহীন।","মেঘ থেকে।","পুষ্টিকর খাবার।","খাদ্য।"],"c":1},{"q":"আগুন কেমন?","a":["ডানা দিয়ে।","হৃৎপিণ্ড।","১০০°C।","গরম।"],"c":3},{"q":"বরফ কেমন?","a":["ঠান্ডা।","সিংহ।","২টি।","পুষ্টিকর খাবার।"],"c":0},{"q":"খাবার খাওয়ার আগে কী করতে হয়?","a":["বর্ণহীন।","ডাক্তারের কাছে।","হাত ধুতে হয়।","ডালে।"],"c":2},{"q":"প্রতিদিন কয়বার দাঁত মাজা উচিত?","a":["নাক দিয়ে।","ডানা দিয়ে।","দুইবার।","পা দিয়ে।"],"c":2},{"q":"সুস্থ থাকতে কী খেতে হয়?","a":["পুষ্টিকর খাবার।","সিংহ।","হাত ধুতে হয়।","দুইবার।"],"c":0},{"q":"অসুস্থ হলে কার কাছে যেতে হয়?","a":["০°C।","মধু।","পুষ্টিকর খাবার।","ডাক্তারের কাছে।"],"c":3},{"q":"রাস্তা পার হওয়ার আগে কী দেখতে হয়?","a":["দুই দিক।","কান দিয়ে।","ডালে।","জিহ্বা দিয়ে।"],"c":0},{"q":"লাল ট্রাফিক বাতি কী বোঝায়?","a":["থামতে হবে।","১০০°C।","ডালে।","ঠান্ডা।"],"c":0},{"q":"সবুজ ট্রাফিক বাতি কী বোঝায়?","a":["ডানা দিয়ে।","মেঘ থেকে।","যেতে পারবে।","গরম।"],"c":2},{"q":"কম্পিউটারের মস্তিষ্ক কাকে বলে?","a":["সিংহ।","১০০°C।","CPU।","হৃৎপিণ্ড।"],"c":2},{"q":"কম্পিউটারে টাইপ করতে কী ব্যবহার করা হয়?","a":["ঠান্ডা।","কিবোর্ড।","থামতে হবে।","অক্সিজেন, ফল ও ছায়া।"],"c":1}],"3":[{"q":"বাংলা ভাষার বর্ণমালা কয়টি?","a":["৫০টি।","পরাধীন।","মিথ্যা।","বাক্য।"],"c":0},{"q":"বাংলা স্বরবর্ণ কয়টি?","a":["শাপলা।","জাতীয় কবি।","কোনো ব্যক্তি, বস্তু, স্থান বা প্রাণীর নাম বোঝায় যে পদ।","১১টি।"],"c":3},{"q":"বাংলা ব্যঞ্জনবর্ণ কয়টি?","a":["৩৯টি।","৫০টি।","মিথ্যা।","বিশেষ্যের পরিবর্তে ব্যবহৃত পদ।"],"c":0},{"q":"ভাষা কাকে বলে?","a":["গায়ক।","বিদ্যালয়ে।","আমার সোনার বাংলা।","মনের ভাব প্রকাশের মাধ্যমকে ভাষা বলে।"],"c":3},{"q":"ধ্বনির লিখিত রূপকে কী বলে?","a":["দাঁড়ি।","বর্ণ।","দুঃখ।","জাতীয় কবি।"],"c":1},{"q":"বর্ণ দিয়ে কী তৈরি হয়?","a":["৩৯টি।","বাক্য।","জাতীয় কবি।","শব্দ।"],"c":3},{"q":"শব্দ দিয়ে কী তৈরি হয়?","a":["মিথ্যা।","বর্ণ।","বিদ্যালয়ে।","বাক্য।"],"c":3},{"q":"বাক্যের শেষে কোন চিহ্ন বসে?","a":["৫০টি।","যে পদ দিয়ে কাজ করা বোঝায়।","দাঁড়ি।","মনের ভাব প্রকাশের মাধ্যমকে ভাষা বলে।"],"c":2},{"q":"প্রশ্ন বোঝাতে কোন চিহ্ন বসে?","a":["১১টি।","বাক্য।","প্রশ্নবোধক চিহ্ন।","ক্ষতি।"],"c":2},{"q":"বাংলাদেশের রাষ্ট্রভাষা কী?","a":["অন্ধকার।","বাক্য।","বাংলা।","বিদ্যালয়ে।"],"c":2},{"q":"দিনের বিপরীত শব্দ কী?","a":["পুষ্প।","চিত্রশিল্পী।","রাত।","শিক্ষক।"],"c":2},{"q":"আলোর বিপরীত শব্দ কী?","a":["অন্ধকার।","শশী।","বিশ্বকবি।","পুষ্প।"],"c":0},{"q":"সুখের বিপরীত শব্দ কী?","a":["৩৯টি।","যে পদ অন্য পদের দোষ, গুণ বা অবস্থা বোঝায়।","দুঃখ।","কাজী নজরুল ইসলাম।"],"c":2},{"q":"সত্যের বিপরীত শব্দ কী?","a":["মিথ্যা।","আমার সোনার বাংলা।","কাজী নজরুল ইসলাম।","ইলিশ।"],"c":0},{"q":"স্বাধীন-এর বিপরীত শব্দ কী?","a":["বাক্য।","বিদ্যালয়ে।","দাঁড়ি।","পরাধীন।"],"c":3},{"q":"লাভের বিপরীত শব্দ কী?","a":["কৃষক।","ক্ষতি।","চিকিৎসক।","অন্ধকার।"],"c":1},{"q":"আকাশের সমার্থক শব্দ কী?","a":["দাঁড়ি।","দুঃখ।","যে পদ দিয়ে কাজ করা বোঝায়।","গগন।"],"c":3},{"q":"সূর্যের সমার্থক শব্দ কী?","a":["রবি।","আমার সোনার বাংলা।","জাতীয় কবি।","জ্ঞান বৃদ্ধি পায়।"],"c":0},{"q":"চাঁদের সমার্থক শব্দ কী?","a":["শশী।","শব্দ।","মনের ভাব প্রকাশের মাধ্যমকে ভাষা বলে।","ক্ষতি।"],"c":0},{"q":"ফুলের সমার্থক শব্দ কী?","a":["পরাধীন।","গায়ক।","পুষ্প।","প্রশ্নবোধক চিহ্ন।"],"c":2},{"q":"যে গান গায় তাকে কী বলে?","a":["শিক্ষক।","বিদ্যালয়ে।","অন্ধকার।","গায়ক।"],"c":3},{"q":"যে ছবি আঁকে তাকে কী বলে?","a":["বিশ্বকবি।","কৃষক।","যে পদ দিয়ে কাজ করা বোঝায়।","চিত্রশিল্পী।"],"c":3},{"q":"যে চিকিৎসা করে তাকে কী বলে?","a":["পরাধীন।","শব্দ।","কৃষক।","চিকিৎসক।"],"c":3},{"q":"যে চাষ করে তাকে কী বলে?","a":["কৃষক।","শব্দ।","প্রশ্নবোধক চিহ্ন।","দাঁড়ি।"],"c":0},{"q":"যে পড়ায় তাকে কী বলে?","a":["শিক্ষক।","যে পদ দিয়ে কাজ করা বোঝায়।","জ্ঞান বৃদ্ধি পায়।","কাঁঠাল।"],"c":0},{"q":"বিশেষ্য পদ কী?","a":["প্রশ্নবোধক চিহ্ন।","যে পদ অন্য পদের দোষ, গুণ বা অবস্থা বোঝায়।","দুঃখ।","কোনো ব্যক্তি, বস্তু, স্থান বা প্রাণীর নাম বোঝায় যে পদ।"],"c":3},{"q":"সর্বনাম কী?","a":["চিকিৎসক।","বিদ্যালয়ে।","বিশেষ্যের পরিবর্তে ব্যবহৃত পদ।","শাপলা।"],"c":2},{"q":"ক্রিয়াপদ কী?","a":["চিকিৎসক।","দাঁড়ি।","৫০টি।","যে পদ দিয়ে কাজ করা বোঝায়।"],"c":3},{"q":"বিশেষণ কী?","a":["দোয়েল।","যে পদ অন্য পদের দোষ, গুণ বা অবস্থা বোঝায়।","কৃষক।","দাঁড়ি।"],"c":1},{"q":"রবীন্দ্রনাথ ঠাকুর কে?","a":["বিশ্বকবি।","পুষ্প।","যে পদ দিয়ে কাজ করা বোঝায়।","জ্ঞান বৃদ্ধি পায়।"],"c":0},{"q":"কাজী নজরুল ইসলাম কে?","a":["জাতীয় কবি।","পুষ্প।","জ্ঞান বৃদ্ধি পায়।","১১টি।"],"c":0},{"q":"বাংলাদেশের জাতীয় সংগীতের নাম কী?","a":["ইলিশ।","অন্ধকার।","পুষ্প।","আমার সোনার বাংলা।"],"c":3},{"q":"বাংলাদেশের জাতীয় কবি কে?","a":["পুষ্প।","৩৯টি।","কাজী নজরুল ইসলাম।","জাতীয় কবি।"],"c":2},{"q":"আমাদের জাতীয় ফুল কী?","a":["শশী।","দুঃখ।","শাপলা।","ইলিশ।"],"c":2},{"q":"আমাদের জাতীয় ফল কী?","a":["দাঁড়ি।","শাপলা।","বিশেষ্যের পরিবর্তে ব্যবহৃত পদ।","কাঁঠাল।"],"c":3},{"q":"আমাদের জাতীয় মাছ কী?","a":["কাজী নজরুল ইসলাম।","রয়েল বেঙ্গল টাইগার।","আমার সোনার বাংলা।","ইলিশ।"],"c":3},{"q":"আমাদের জাতীয় পাখি কী?","a":["প্রশ্নবোধক চিহ্ন।","জ্ঞান বৃদ্ধি পায়।","যে পদ অন্য পদের দোষ, গুণ বা অবস্থা বোঝায়।","দোয়েল।"],"c":3},{"q":"আমাদের জাতীয় পশু কী?","a":["কাজী নজরুল ইসলাম।","রয়েল বেঙ্গল টাইগার।","পুষ্প।","যে পদ দিয়ে কাজ করা বোঝায়।"],"c":1},{"q":"আমরা কোথায় পড়াশোনা করি?","a":["যে পদ অন্য পদের দোষ, গুণ বা অবস্থা বোঝায়।","বিদ্যালয়ে।","গগন।","কৃষক।"],"c":1},{"q":"বই পড়লে কী হয়?","a":["বাংলা।","জ্ঞান বৃদ্ধি পায়।","গগন।","যে পদ অন্য পদের দোষ, গুণ বা অবস্থা বোঝায়।"],"c":1},{"q":"How many letters are there in English alphabet?","a":["নদী।","শিক্ষার্থী।","Sad.","26."],"c":3},{"q":"How many vowels are there?","a":["Down.","5.","December.","সুন্দর।"],"c":1},{"q":"What are the vowels?","a":["5.","A, E, I, O, U.","Seven.","Small."],"c":1},{"q":"How many consonants are there?","a":["Cats.","21.","Bad.","New."],"c":1},{"q":"What is the plural of Book?","a":["Books.","Seven.","Night.","Cold."],"c":0},{"q":"What is the plural of Cat?","a":["Slow.","Cats.","Men.","Water."],"c":1},{"q":"What is the plural of Boy?","a":["21.","The Sun.","Boys.","26."],"c":2},{"q":"What is the plural of Mango?","a":["Boys.","বাগান।","Children.","Mangoes."],"c":3},{"q":"What is the plural of Child?","a":["নদী।","Children.","Boys.","The Sun."],"c":1},{"q":"What is the plural of Man?","a":["শিক্ষার্থী।","Men.","Six.","Night."],"c":1},{"q":"What is the opposite of Good?","a":["Bad.","The Sun.","Men.","Small."],"c":0},{"q":"What is the opposite of Big?","a":["Small.","The Sun.","New.","Bad."],"c":0},{"q":"What is the opposite of Hot?","a":["Mangoes.","Slow.","Cold.","A, E, I, O, U."],"c":2},{"q":"What is the opposite of Day?","a":["A teacher.","Night.","Close.","Down."],"c":1},{"q":"What is the opposite of Happy?","a":["Seven.","A teacher.","A, E, I, O, U.","Sad."],"c":3},{"q":"What is the opposite of Up?","a":["Down.","Small.","শিক্ষার্থী।","Mangoes."],"c":0},{"q":"What is the opposite of Rich?","a":["Books.","দেশ।","নদী।","Poor."],"c":3},{"q":"What is the opposite of Old?","a":["January.","বিদ্যালয়।","Cold.","New."],"c":3},{"q":"What is the opposite of Open?","a":["Books.","The Sun.","বিদ্যালয়।","Close."],"c":3},{"q":"What is the opposite of Fast?","a":["21.","Cats.","বাগান।","Slow."],"c":3},{"q":"What is the Bengali meaning of School?","a":["Children.","Water.","Mangoes.","বিদ্যালয়।"],"c":3},{"q":"What is the Bengali meaning of Teacher?","a":["A teacher.","সকাল।","January.","শিক্ষক।"],"c":3},{"q":"What is the Bengali meaning of Student?","a":["The Sun.","Bangla.","শিক্ষার্থী।","Seven."],"c":2},{"q":"What is the Bengali meaning of River?","a":["পাহাড়।","Water.","Close.","নদী।"],"c":3},{"q":"What is the Bengali meaning of Mountain?","a":["Bad.","শিক্ষার্থী।","পাহাড়।","Cats."],"c":2},{"q":"What is the Bengali meaning of Beautiful?","a":["সুন্দর।","The Sun.","শিক্ষার্থী।","বাগান।"],"c":0},{"q":"What is the Bengali meaning of Garden?","a":["বাগান।","Slow.","Books.","Close."],"c":0},{"q":"What is the Bengali meaning of Morning?","a":["Down.","Water.","সকাল।","Bad."],"c":2},{"q":"What is the Bengali meaning of Evening?","a":["পাহাড়।","সন্ধ্যা।","Sad.","Small."],"c":1},{"q":"What is the Bengali meaning of Country?","a":["New.","দেশ।","26.","শিক্ষার্থী।"],"c":1},{"q":"How many days are there in a week?","a":["সুন্দর।","Twelve.","Seven.","শিক্ষার্থী।"],"c":2},{"q":"How many months are there in a year?","a":["26.","বিদ্যালয়।","The Sun.","Twelve."],"c":3},{"q":"How many seasons are there in Bangladesh?","a":["21.","Seven.","Six.","শিক্ষক।"],"c":2},{"q":"What is the first month of the year?","a":["January.","Slow.","Mangoes.","A, E, I, O, U."],"c":0},{"q":"What is the last month of the year?","a":["Slow.","December.","দেশ।","Cats."],"c":1},{"q":"What is the national language of Bangladesh?","a":["Bangla.","বাগান।","26.","Mangoes."],"c":0},{"q":"What is the capital of Bangladesh?","a":["January.","Small.","21.","Dhaka."],"c":3},{"q":"What do we drink?","a":["Sad.","Bangla.","Water.","Books."],"c":2},{"q":"What gives us light during the day?","a":["Twelve.","Night.","The Sun.","Seven."],"c":2},{"q":"Who teaches us?","a":["নদী।","A teacher.","Dhaka.","Six."],"c":1},{"q":"১২৫ + ২৫ কত?","a":["১০০০ গ্রাম।","১৫০।","১২ মাস।","৫০০।"],"c":1},{"q":"২০০ + ৩০০ কত?","a":["১০০০ মিলিলিটার।","৫০০।","২৪ ঘণ্টা।","১০।"],"c":1},{"q":"৪৫০ + ৫০ কত?","a":["৬০০।","৩টি।","১০।","৫০০।"],"c":3},{"q":"৫০০ + ২৫০ কত?","a":["৭৫০।","৬০০।","২৫।","১০০০ মিলিলিটার।"],"c":0},{"q":"১০০০ + ৫০০ কত?","a":["১৫০০।","১০০।","৭ দিন।","৫০।"],"c":0},{"q":"১৫০ - ৫০ কত?","a":["৮।","১০০।","৭৫০।","২৪।"],"c":1},{"q":"৫০০ - ২০০ কত?","a":["৩০০।","২৪ ঘণ্টা।","১৫০০।","১০০০ মিলিলিটার।"],"c":0},{"q":"৭৫০ - ২৫০ কত?","a":["১০০ সেন্টিমিটার।","৬০০।","৫০০।","৪৫।"],"c":2},{"q":"১০০০ - ৪০০ কত?","a":["২৫।","৫৬।","৫০০।","৬০০।"],"c":3},{"q":"৯০০ - ৩০০ কত?","a":["৭৫০।","২৫।","৬০০।","১২ মাস।"],"c":2},{"q":"১২ × ২ কত?","a":["৪৫।","১০০০ মিলিলিটার।","১০০০ মিটার।","২৪।"],"c":3},{"q":"১৫ × ৩ কত?","a":["৮১।","১০০০ মিলিলিটার।","৪৫।","৬টি।"],"c":2},{"q":"২০ × ৫ কত?","a":["১২টি।","১৫০০।","৩৬।","১০০।"],"c":3},{"q":"১২ × ৫ কত?","a":["১২ মাস।","৩০০।","২৪।","৬০।"],"c":3},{"q":"২৫ × ৪ কত?","a":["৫০।","১০০০ গ্রাম।","১৫০।","১০০।"],"c":3},{"q":"৬ × ৬ কত?","a":["৩৬।","১২ মাস।","১০০০ গ্রাম।","১০০০ মিলিলিটার।"],"c":0},{"q":"৭ × ৮ কত?","a":["৫৬।","১২ মাস।","৮।","৬০ মিনিট।"],"c":0},{"q":"৯ × ৯ কত?","a":["১২টি।","৮১।","৪৫।","১০০০ মিটার।"],"c":1},{"q":"১০ × ১২ কত?","a":["৪টি।","৩০০।","১০০০ মিটার।","১২০।"],"c":3},{"q":"১৫ × ৪ কত?","a":["৬০।","৫০০।","৬টি।","৮১।"],"c":0},{"q":"২০ ÷ ২ কত?","a":["৬০ মিনিট।","১০।","৬০০।","১২ মাস।"],"c":1},{"q":"৩০ ÷ ৩ কত?","a":["২৪ ঘণ্টা।","১২ মাস।","১০।","১০০০ মিটার।"],"c":2},{"q":"৪০ ÷ ৫ কত?","a":["৮।","১০০০ মিটার।","৭৫০।","৪টি।"],"c":0},{"q":"৬০ ÷ ৬ কত?","a":["৩টি।","১০০০ মিলিলিটার।","১০।","৪টি।"],"c":2},{"q":"১০০ ÷ ১০ কত?","a":["১০০০ গ্রাম।","১০০০ মিটার।","১৫০।","১০।"],"c":3},{"q":"১ কিলোমিটার কত মিটার?","a":["৭ দিন।","১২টি।","৩০০।","১০০০ মিটার।"],"c":3},{"q":"১ মিটার কত সেন্টিমিটার?","a":["৫৬।","৪৫।","৫০০।","১০০ সেন্টিমিটার।"],"c":3},{"q":"১ কেজি কত গ্রাম?","a":["১০০০ গ্রাম।","৮১।","১২টি।","৮।"],"c":0},{"q":"১ লিটার কত মিলিলিটার?","a":["১০০০ গ্রাম।","১০০০ মিলিলিটার।","৩৬।","৮।"],"c":1},{"q":"১ ঘণ্টায় কত মিনিট?","a":["১০।","৬০ মিনিট।","১৫০০।","৪৫।"],"c":1},{"q":"১ দিনে কত ঘণ্টা?","a":["৩০০।","২৪ ঘণ্টা।","৫০।","১০০ সেন্টিমিটার।"],"c":1},{"q":"১ সপ্তাহে কত দিন?","a":["৭ দিন।","৫৬।","১০।","৪টি।"],"c":0},{"q":"১ বছরে কত মাস?","a":["১২ মাস।","১০০০ মিটার।","৩০০।","৬০।"],"c":0},{"q":"১ ডজন কতটি?","a":["২৪।","১২টি।","১০০০ গ্রাম।","৪টি।"],"c":1},{"q":"আধা ডজন কতটি?","a":["৬টি।","৩৬।","৩টি।","৩০০।"],"c":0},{"q":"ত্রিভুজের বাহু কয়টি?","a":["১০০ সেন্টিমিটার।","৫৬।","৪৫।","৩টি।"],"c":3},{"q":"বর্গক্ষেত্রের বাহু কয়টি?","a":["৪টি।","৮।","৮১।","১০০০ গ্রাম।"],"c":0},{"q":"আয়তক্ষেত্রের কোণ কয়টি?","a":["১২০।","৪টি।","৩৬।","৫০।"],"c":1},{"q":"১০০-এর ১/২ কত?","a":["৬০।","৫০০।","৮।","৫০।"],"c":3},{"q":"১০০-এর ১/৪ কত?","a":["৫০।","১২টি।","২৫।","৩টি।"],"c":2},{"q":"বাংলাদেশের রাজধানী কী?","a":["ঢাকা।","ইসলামাবাদ।","মঙ্গল।","১৬ ডিসেম্বর।"],"c":0},{"q":"বাংলাদেশের স্বাধীনতা দিবস কবে?","a":["লাল ও সবুজ।","বাংলাদেশ ও ভারতের উপকূলীয় অঞ্চলে।","২৬ মার্চ।","এশিয়া।"],"c":2},{"q":"বাংলাদেশের বিজয় দিবস কবে?","a":["কাবাডি।","টাকা।","১৬ ডিসেম্বর।","চাঁদ।"],"c":2},{"q":"আন্তর্জাতিক মাতৃভাষা দিবস কবে?","a":["২১ ফেব্রুয়ারি।","৬টি।","কক্সবাজার।","চৈত্র।"],"c":0},{"q":"বাংলাদেশের মুক্তিযুদ্ধ কত সালে হয়?","a":["১৯৭১ সালে।","সাভারে।","তৈরি পোশাক।","চাঁদ।"],"c":0},{"q":"বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায়?","a":["এশিয়া।","সাভারে।","বেইজিং।","কাঠমান্ডু।"],"c":1},{"q":"বাংলাদেশের জাতীয় সংসদ ভবন কোথায়?","a":["৮টি।","২৬ মার্চ।","ঢাকায়।","ভাত।"],"c":2},{"q":"বাংলাদেশের মুদ্রার নাম কী?","a":["৫টি।","তাজউদ্দীন আহমদ।","টাকা।","২৬ মার্চ।"],"c":2},{"q":"বাংলাদেশের জাতীয় খেলা কী?","a":["৭টি।","কাবাডি।","২১ ফেব্রুয়ারি।","৮টি।"],"c":1},{"q":"বাংলাদেশের জাতীয় পতাকার রং কী?","a":["একটি নক্ষত্র।","প্রশান্ত মহাসাগর।","শনিবার।","লাল ও সবুজ।"],"c":3},{"q":"বাংলাদেশের জাতীয় সংগীত কে লিখেছেন?","a":["রবীন্দ্রনাথ ঠাকুর।","বাংলাদেশ ও ভারতের উপকূলীয় অঞ্চলে।","২৬ মার্চ।","৫টি।"],"c":0},{"q":"বাংলাদেশের প্রথম রাষ্ট্রপতি কে ছিলেন?","a":["বঙ্গবন্ধু শেখ মুজিবুর রহমান।","নিউইয়র্কে।","বুধ।","বাংলাদেশ ও ভারতের উপকূলীয় অঞ্চলে।"],"c":0},{"q":"বাংলাদেশের প্রথম প্রধানমন্ত্রী কে ছিলেন?","a":["তাজউদ্দীন আহমদ।","নিউইয়র্কে।","৫টি।","কক্সবাজার।"],"c":0},{"q":"বাংলাদেশের প্রধান নদীগুলোর একটি কী?","a":["শনিবার।","বুধ।","২১ ফেব্রুয়ারি।","পদ্মা।"],"c":3},{"q":"বাংলাদেশের দীর্ঘতম সমুদ্রসৈকত কোথায়?","a":["২১ ফেব্রুয়ারি।","কক্সবাজার।","চাঁদ।","একটি গ্রহ।"],"c":1},{"q":"সুন্দরবন কোথায় অবস্থিত?","a":["বাংলাদেশ ও ভারতের উপকূলীয় অঞ্চলে।","১৯৪৫ সালে।","বুধ।","১৬ ডিসেম্বর।"],"c":0},{"q":"পৃথিবীতে কয়টি মহাদেশ আছে?","a":["বৈশাখ।","প্রশান্ত মহাসাগর।","৭টি।","পদ্মা।"],"c":2},{"q":"পৃথিবীতে কয়টি মহাসাগর আছে?","a":["২৬ মার্চ।","ঢাকা।","৫টি।","লাল ও সবুজ।"],"c":2},{"q":"পৃথিবীর সবচেয়ে বড় মহাদেশ কোনটি?","a":["ভাত।","কাবাডি।","টাকা।","এশিয়া।"],"c":3},{"q":"পৃথিবীর সবচেয়ে বড় মহাসাগর কোনটি?","a":["১৯৭১ সালে।","প্রশান্ত মহাসাগর।","কাঠমান্ডু।","নয়াদিল্লি।"],"c":1},{"q":"ভারতের রাজধানী কী?","a":["১৯৪৫ সালে।","নয়াদিল্লি।","কাঠমান্ডু।","বুধ।"],"c":1},{"q":"পাকিস্তানের রাজধানী কী?","a":["ইসলামাবাদ।","২৬ মার্চ।","কাবাডি।","এশিয়া।"],"c":0},{"q":"নেপালের রাজধানী কী?","a":["২৬ মার্চ।","পদ্মা।","চৈত্র।","কাঠমান্ডু।"],"c":3},{"q":"জাপানের রাজধানী কী?","a":["ইসলামাবাদ।","৬টি।","টোকিও।","কক্সবাজার।"],"c":2},{"q":"চীনের রাজধানী কী?","a":["বেইজিং।","টোকিও।","চৈত্র।","৫টি।"],"c":0},{"q":"সৌরজগতে কয়টি গ্রহ আছে?","a":["নয়াদিল্লি।","রবীন্দ্রনাথ ঠাকুর।","২১ ফেব্রুয়ারি।","৮টি।"],"c":3},{"q":"সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?","a":["চৈত্র।","বুধ।","তাজউদ্দীন আহমদ।","নিউইয়র্কে।"],"c":1},{"q":"সবচেয়ে বড় গ্রহ কোনটি?","a":["বৃহস্পতি।","তৈরি পোশাক।","লাল ও সবুজ।","ঢাকায়।"],"c":0},{"q":"লাল গ্রহ বলা হয় কাকে?","a":["৮টি।","মঙ্গল।","৭টি।","লাল ও সবুজ।"],"c":1},{"q":"পৃথিবীর উপগ্রহ কী?","a":["চাঁদ।","১৬ ডিসেম্বর।","নিউইয়র্কে।","একটি নক্ষত্র।"],"c":0},{"q":"সূর্য কী?","a":["লাল ও সবুজ।","একটি নক্ষত্র।","চৈত্র।","চাঁদ।"],"c":1},{"q":"পৃথিবী কী?","a":["লাল ও সবুজ।","একটি গ্রহ।","১৯৪৫ সালে।","২৬ মার্চ।"],"c":1},{"q":"সপ্তাহের প্রথম দিন কোনটি?","a":["শনিবার।","পদ্মা।","টোকিও।","তাজউদ্দীন আহমদ।"],"c":0},{"q":"বাংলা বছরের প্রথম মাস কী?","a":["ভাত।","চৈত্র।","সাভারে।","বৈশাখ।"],"c":3},{"q":"বাংলা বছরের শেষ মাস কী?","a":["লাল ও সবুজ।","কক্সবাজার।","১৯৭১ সালে।","চৈত্র।"],"c":3},{"q":"এক বছরে কয়টি ঋতু?","a":["৬টি।","তাজউদ্দীন আহমদ।","একটি গ্রহ।","১৯৭১ সালে।"],"c":0},{"q":"বাংলাদেশের প্রধান খাদ্য কী?","a":["একটি গ্রহ।","ভাত।","বৈশাখ।","লাল ও সবুজ।"],"c":1},{"q":"বাংলাদেশের প্রধান রপ্তানি পণ্য কী?","a":["নিউইয়র্কে।","কক্সবাজার।","২১ ফেব্রুয়ারি।","তৈরি পোশাক।"],"c":3},{"q":"জাতিসংঘ প্রতিষ্ঠিত হয় কত সালে?","a":["রবীন্দ্রনাথ ঠাকুর।","১৯৪৫ সালে।","৫টি।","নিউইয়র্কে।"],"c":1},{"q":"জাতিসংঘের সদর দপ্তর কোথায়?","a":["নিউইয়র্কে।","পদ্মা।","তাজউদ্দীন আহমদ।","১৯৪৫ সালে।"],"c":0},{"q":"আমাদের শরীরে কয়টি হাড় থাকে?","a":["খাবার চিবাই।","প্রাপ্তবয়স্ক মানুষের ২০৬টি।","এডিস মশা।","মুরগি।"],"c":1},{"q":"রক্তের রং কী?","a":["সিংহ।","ক্লোরোফিল।","মূল।","লাল।"],"c":3},{"q":"রক্ত পাম্প করে কোন অঙ্গ?","a":["সিংহ।","অ্যাম্পিয়ার।","হৃৎপিণ্ড।","ডানা দিয়ে।"],"c":2},{"q":"আমরা শ্বাস নেওয়ার সময় কোন গ্যাস গ্রহণ করি?","a":["অক্সিজেন।","খাবার চিবাই।","সালোকসংশ্লেষণ প্রক্রিয়ায়।","পুষ্টিকর খাবার ও ব্যায়াম।"],"c":0},{"q":"গাছ কোন গ্যাস গ্রহণ করে?","a":["বর্ণহীন।","পেঁচা।","কার্বন ডাই-অক্সাইড।","নিউটন।"],"c":2},{"q":"উদ্ভিদ কীভাবে খাদ্য তৈরি করে?","a":["সালোকসংশ্লেষণ প্রক্রিয়ায়।","৪টি।","রোগ থেকে বাঁচতে।","মুরগি।"],"c":0},{"q":"গাছের কোন অংশ মাটি থেকে পানি শোষণ করে?","a":["ক্লোরোফিল।","মূল।","হাত ধুতে হয়।","ডানা দিয়ে।"],"c":1},{"q":"গাছের কোন অংশে খাদ্য তৈরি হয়?","a":["মনিটর।","মুরগি।","পাতায়।","অ্যাম্পিয়ার।"],"c":2},{"q":"পাতার সবুজ রঙের কারণ কী?","a":["ক্লোরোফিল।","পাতায়।","টিয়া।","মনিটর।"],"c":0},{"q":"পানি কত ডিগ্রি সেলসিয়াসে ফুটে?","a":["১০০ ডিগ্রি।","লাল।","উট।","স্ত্রী অ্যানোফিলিস মশা।"],"c":0},{"q":"বরফ কত ডিগ্রি সেলসিয়াসে গলে?","a":["০ ডিগ্রি।","৮টি।","নিউটন।","অক্সিজেন।"],"c":0},{"q":"পানির রাসায়নিক সংকেত কী?","a":["এডিস মশা।","H₂O।","পুষ্টিকর খাবার ও ব্যায়াম।","হাত ধুতে হয়।"],"c":1},{"q":"বিশুদ্ধ পানির রং কী?","a":["মনিটর।","সিংহ।","ডেসিবেল।","বর্ণহীন।"],"c":3},{"q":"মাছ কী দিয়ে শ্বাস নেয়?","a":["ফুলকা দিয়ে।","৪টি।","সালোকসংশ্লেষণ প্রক্রিয়ায়।","সুস্থ থাকার জন্য।"],"c":0},{"q":"পাখি কী দিয়ে উড়ে?","a":["রোগ থেকে বাঁচতে।","ডানা দিয়ে।","হাত ধুতে হয়।","প্রাপ্তবয়স্ক মানুষের ২০৬টি।"],"c":1},{"q":"মাকড়সার কয়টি পা?","a":["CPU।","কার্বন ডাই-অক্সাইড।","ডেসিবেল।","৮টি।"],"c":3},{"q":"প্রজাপতির কয়টি ডানা?","a":["মনিটর।","স্ত্রী অ্যানোফিলিস মশা।","পুষ্টিকর খাবার ও ব্যায়াম।","৪টি।"],"c":3},{"q":"মৌমাছি কী তৈরি করে?","a":["৮টি।","পাতায়।","নিউটন।","মধু।"],"c":3},{"q":"কোন প্রাণীকে মরুভূমির জাহাজ বলা হয়?","a":["স্ত্রী অ্যানোফিলিস মশা।","তথ্য আদান-প্রদান করতে।","প্রাপ্তবয়স্ক মানুষের ২০৬টি।","উট।"],"c":3},{"q":"কোন প্রাণীকে বনের রাজা বলা হয়?","a":["সিংহ।","এডিস মশা।","H₂O।","দুইবার।"],"c":0},{"q":"কোন প্রাণী ডিম পাড়ে?","a":["মুরগি।","হাত ধুতে হয়।","ডানা দিয়ে।","খাবার চিবাই।"],"c":0},{"q":"কোন প্রাণী দুধ দেয়?","a":["H₂O।","CPU।","গরু।","কিবোর্ড।"],"c":2},{"q":"কোন পাখি কথা বলতে পারে?","a":["টিয়া।","প্রাপ্তবয়স্ক মানুষের ২০৬টি।","রোগ থেকে বাঁচতে।","পাতায়।"],"c":0},{"q":"কোন পাখি রাতে জেগে থাকে?","a":["প্রাপ্তবয়স্ক মানুষের ২০৬টি।","নিউটন।","লাল।","পেঁচা।"],"c":3},{"q":"আমাদের দাঁত দিয়ে কী করি?","a":["ডানা দিয়ে।","সুস্থ থাকার জন্য।","খাবার চিবাই।","উট।"],"c":2},{"q":"শরীর সুস্থ রাখতে কী প্রয়োজন?","a":["পুষ্টিকর খাবার ও ব্যায়াম।","কিবোর্ড।","অ্যাম্পিয়ার।","মূল।"],"c":0},{"q":"খাবার খাওয়ার আগে কী করতে হয়?","a":["সুস্থ থাকার জন্য।","০ ডিগ্রি।","হাত ধুতে হয়।","লাল।"],"c":2},{"q":"প্রতিদিন কয়বার দাঁত মাজা উচিত?","a":["খাবার চিবাই।","সালোকসংশ্লেষণ প্রক্রিয়ায়।","দুইবার।","পুষ্টিকর খাবার ও ব্যায়াম।"],"c":2},{"q":"পানি বিশুদ্ধ করে পান করা কেন দরকার?","a":["মধু।","রোগ থেকে বাঁচতে।","উট।","খাবার চিবাই।"],"c":1},{"q":"ডেঙ্গু রোগ ছড়ায় কোন মশা?","a":["ক্লোরোফিল।","অ্যাম্পিয়ার।","৪টি।","এডিস মশা।"],"c":3},{"q":"ম্যালেরিয়া রোগ ছড়ায় কোন মশা?","a":["খাবার চিবাই।","স্ত্রী অ্যানোফিলিস মশা।","পেঁচা।","অ্যাম্পিয়ার।"],"c":1},{"q":"পরিবেশ পরিষ্কার রাখা কেন দরকার?","a":["বর্ণহীন।","অক্সিজেন।","সুস্থ থাকার জন্য।","মুরগি।"],"c":2},{"q":"শব্দের একক কী?","a":["মুরগি।","ডেসিবেল।","যোগাযোগ করা।","০ ডিগ্রি।"],"c":1},{"q":"বলের একক কী?","a":["মূল।","০ ডিগ্রি।","নিউটন।","লাল।"],"c":2},{"q":"বিদ্যুৎ প্রবাহের একক কী?","a":["স্ত্রী অ্যানোফিলিস মশা।","রোগ থেকে বাঁচতে।","অ্যাম্পিয়ার।","হাত ধুতে হয়।"],"c":2},{"q":"কম্পিউটারের মস্তিষ্ক কী?","a":["টিয়া।","CPU।","ডেসিবেল।","লাল।"],"c":1},{"q":"কম্পিউটারের পর্দাকে কী বলে?","a":["মনিটর।","হৃৎপিণ্ড।","রোগ থেকে বাঁচতে।","CPU।"],"c":0},{"q":"কম্পিউটারে টাইপ করতে কী লাগে?","a":["৪টি।","সুস্থ থাকার জন্য।","নিউটন।","কিবোর্ড।"],"c":3},{"q":"ইন্টারনেট কী কাজে লাগে?","a":["ফুলকা দিয়ে।","তথ্য আদান-প্রদান করতে।","বর্ণহীন।","হাত ধুতে হয়।"],"c":1},{"q":"মোবাইল ফোনের প্রধান কাজ কী?","a":["সালোকসংশ্লেষণ প্রক্রিয়ায়।","পুষ্টিকর খাবার ও ব্যায়াম।","রোগ থেকে বাঁচতে।","যোগাযোগ করা।"],"c":3}],"4":[{"q":"বাংলা বর্ণমালা কয়টি?","a":["শাপলা।","বাক্য।","৫০টি।","রয়েল বেঙ্গল টাইগার।"],"c":2},{"q":"স্বরবর্ণ কয়টি?","a":["কাজ করা বোঝায় যে পদ।","১১টি।","গগন।","ধরিত্রী।"],"c":1},{"q":"ব্যঞ্জনবর্ণ কয়টি?","a":["ইলিশ।","১৯৭১ সালে।","৩৯টি।","!"],"c":2},{"q":"ভাষা কাকে বলে?","a":["ক্ষতি।","ভীরু।","মনের ভাব প্রকাশের মাধ্যমকে ভাষা বলে।","৫০টি।"],"c":2},{"q":"ধ্বনির লিখিত রূপ কী?","a":["ভীরু।","বর্ণ।","রাত।","১৯৫২ সালে।"],"c":1},{"q":"বর্ণ দিয়ে কী গঠিত হয়?","a":["চিকিৎসক।","দাঁড়ি।","শব্দ।","মনের ভাব প্রকাশের মাধ্যমকে ভাষা বলে।"],"c":2},{"q":"শব্দ দিয়ে কী গঠিত হয়?","a":["শব্দ।","ইলিশ।","কবি।","বাক্য।"],"c":3},{"q":"বাক্যের শেষে কোন চিহ্ন বসে?","a":["রবি।","দাঁড়ি।","ধরিত্রী।","বিশেষ্যের পরিবর্তে ব্যবহৃত পদ।"],"c":1},{"q":"প্রশ্নবোধক চিহ্ন কোনটি?","a":["?","গায়ক।","৩৯টি।","পুষ্প।"],"c":0},{"q":"বিস্ময়বোধক চিহ্ন কোনটি?","a":["বাক্য।","!","গায়ক।","?"],"c":1},{"q":"বিশেষ্য পদ কী?","a":["ব্যক্তি, বস্তু, স্থান বা প্রাণীর নাম বোঝায় যে পদ।","১৯৭১ সালে।","অন্যায়।","কাজ করা বোঝায় যে পদ।"],"c":0},{"q":"সর্বনাম পদ কী?","a":["১১টি।","বর্ণ।","অন্যায়।","বিশেষ্যের পরিবর্তে ব্যবহৃত পদ।"],"c":3},{"q":"ক্রিয়াপদ কী?","a":["বাক্য।","ক্ষতি।","কাজ করা বোঝায় যে পদ।","রয়েল বেঙ্গল টাইগার।"],"c":2},{"q":"বিশেষণ পদ কী?","a":["রবি।","রবীন্দ্রনাথ ঠাকুর।","মনের ভাব প্রকাশের মাধ্যমকে ভাষা বলে।","দোষ, গুণ বা অবস্থা বোঝায় যে পদ।"],"c":3},{"q":"দিনের বিপরীত শব্দ কী?","a":["ইলিশ।","শাপলা।","রাত।","মনের ভাব প্রকাশের মাধ্যমকে ভাষা বলে।"],"c":2},{"q":"আলো-এর বিপরীত শব্দ কী?","a":["ভীরু।","বর্ণ।","শব্দ।","অন্ধকার।"],"c":3},{"q":"স্বাধীন-এর বিপরীত শব্দ কী?","a":["শশী।","?","পরাধীন।","রবীন্দ্রনাথ ঠাকুর।"],"c":2},{"q":"সাহসী-এর বিপরীত শব্দ কী?","a":["কাজী নজরুল ইসলাম।","ভীরু।","শাপলা।","১৯৫২ সালে।"],"c":1},{"q":"লাভের বিপরীত শব্দ কী?","a":["দোষ, গুণ বা অবস্থা বোঝায় যে পদ।","ভীরু।","ক্ষতি।","পুষ্প।"],"c":2},{"q":"ন্যায়ের বিপরীত শব্দ কী?","a":["ভীরু।","৩৯টি।","অন্যায়।","কৃষক।"],"c":2},{"q":"সূর্যের সমার্থক শব্দ কী?","a":["চিত্রশিল্পী।","রবি।","কৃষক।","!"],"c":1},{"q":"চাঁদের সমার্থক শব্দ কী?","a":["শশী।","রাত।","ইলিশ।","ভীরু।"],"c":0},{"q":"পৃথিবীর সমার্থক শব্দ কী?","a":["ধরিত্রী।","পরাধীন।","ইলিশ।","চিকিৎসক।"],"c":0},{"q":"ফুলের সমার্থক শব্দ কী?","a":["ভীরু।","দোয়েল।","শশী।","পুষ্প।"],"c":3},{"q":"আকাশের সমার্থক শব্দ কী?","a":["বর্ণ।","অন্ধকার।","শাপলা।","গগন।"],"c":3},{"q":"যে চিকিৎসা করে তাকে কী বলে?","a":["চিকিৎসক।","১৯৫২ সালে।","গগন।","রয়েল বেঙ্গল টাইগার।"],"c":0},{"q":"যে ছবি আঁকে তাকে কী বলে?","a":["চিত্রশিল্পী।","ভীরু।","রবি।","?"],"c":0},{"q":"যে চাষ করে তাকে কী বলে?","a":["কৃষক।","শব্দ।","রবি।","ব্যক্তি, বস্তু, স্থান বা প্রাণীর নাম বোঝায় যে পদ।"],"c":0},{"q":"যে গান গায় তাকে কী বলে?","a":["১৯৫২ সালে।","গায়ক।","অন্যায়।","কাজী নজরুল ইসলাম।"],"c":1},{"q":"যে কবিতা লেখে তাকে কী বলে?","a":["কবি।","কাজ করা বোঝায় যে পদ।","কাঁঠাল।","৫০টি।"],"c":0},{"q":"বাংলাদেশের জাতীয় কবি কে?","a":["কাজী নজরুল ইসলাম।","রবীন্দ্রনাথ ঠাকুর।","চিত্রশিল্পী।","ভীরু।"],"c":0},{"q":"বিশ্বকবি কে?","a":["রবীন্দ্রনাথ ঠাকুর।","কাজ করা বোঝায় যে পদ।","রবি।","শশী।"],"c":0},{"q":"বাংলাদেশের জাতীয় সংগীত কে লিখেছেন?","a":["বিশেষ্যের পরিবর্তে ব্যবহৃত পদ।","রবীন্দ্রনাথ ঠাকুর।","রয়েল বেঙ্গল টাইগার।","ক্ষতি।"],"c":1},{"q":"বাংলাদেশের জাতীয় ফুল কী?","a":["চিকিৎসক।","শাপলা।","ক্ষতি।","৩৯টি।"],"c":1},{"q":"বাংলাদেশের জাতীয় ফল কী?","a":["কাঁঠাল।","ক্ষতি।","শাপলা।","দোয়েল।"],"c":0},{"q":"বাংলাদেশের জাতীয় মাছ কী?","a":["ক্ষতি।","ধরিত্রী।","ইলিশ।","?"],"c":2},{"q":"বাংলাদেশের জাতীয় পাখি কী?","a":["চিকিৎসক।","কবি।","দাঁড়ি।","দোয়েল।"],"c":3},{"q":"বাংলাদেশের জাতীয় পশু কী?","a":["পরাধীন।","রয়েল বেঙ্গল টাইগার।","বাক্য।","দোষ, গুণ বা অবস্থা বোঝায় যে পদ।"],"c":1},{"q":"ভাষা আন্দোলন হয় কত সালে?","a":["চিত্রশিল্পী।","ভীরু।","১৯৫২ সালে।","ধরিত্রী।"],"c":2},{"q":"মুক্তিযুদ্ধ হয় কত সালে?","a":["১১টি।","কবি।","১৯৭১ সালে।","?"],"c":2},{"q":"How many letters are there in English alphabet?","a":["নদী।","26.","দেশ।","জ্ঞান।"],"c":1},{"q":"How many vowels are there?","a":["পরিবেশ।","Late.","End.","5."],"c":3},{"q":"How many consonants are there?","a":["Gave.","স্বাধীনতা।","Wrote.","21."],"c":3},{"q":"What are the vowels?","a":["A, E, I, O, U.","Went.","5.","Women."],"c":0},{"q":"What is the plural of Child?","a":["Read.","পরিবেশ।","Children.","Teeth."],"c":2},{"q":"What is the plural of Man?","a":["Men.","Bad.","End.","Went."],"c":0},{"q":"What is the plural of Woman?","a":["Late.","Children.","Women.","নদী।"],"c":2},{"q":"What is the plural of Foot?","a":["21.","Ugly.","A, E, I, O, U.","Feet."],"c":3},{"q":"What is the plural of Tooth?","a":["Went.","Saw.","Made.","Teeth."],"c":3},{"q":"What is the plural of Mouse?","a":["Mice.","Outside.","Wrote.","21."],"c":0},{"q":"What is the opposite of Good?","a":["Old.","Mice.","কৃষক।","Bad."],"c":3},{"q":"What is the opposite of Rich?","a":["5.","Children.","Poor.","প্রকৃতি।"],"c":2},{"q":"What is the opposite of Early?","a":["Children.","Played.","Late.","Went."],"c":2},{"q":"What is the opposite of Strong?","a":["Weak.","Mice.","Gave.","Ate."],"c":0},{"q":"What is the opposite of Clean?","a":["Dirty.","Did.","End.","26."],"c":0},{"q":"What is the opposite of Beautiful?","a":["5.","Ugly.","Women.","Ate."],"c":1},{"q":"What is the opposite of Young?","a":["Men.","Old.","Went.","নদী।"],"c":1},{"q":"What is the opposite of Begin?","a":["5.","Late.","End.","Wrote."],"c":2},{"q":"What is the opposite of Inside?","a":["Ate.","Outside.","Saw.","দেশ।"],"c":1},{"q":"What is the opposite of Near?","a":["26.","Went.","Poor.","Far."],"c":3},{"q":"What is the Bengali meaning of Knowledge?","a":["দেশ।","জ্ঞান।","A, E, I, O, U.","Weak."],"c":1},{"q":"What is the Bengali meaning of Honesty?","a":["5.","সততা।","Wrote.","Far."],"c":1},{"q":"What is the Bengali meaning of Freedom?","a":["Teeth.","দেশ।","স্বাধীনতা।","Feet."],"c":2},{"q":"What is the Bengali meaning of Nature?","a":["Outside.","প্রকৃতি।","সততা।","Mice."],"c":1},{"q":"What is the Bengali meaning of Environment?","a":["পরিবেশ।","Saw.","পর্বত।","দেশ।"],"c":0},{"q":"What is the Bengali meaning of Country?","a":["26.","দেশ।","Read.","Played."],"c":1},{"q":"What is the Bengali meaning of Village?","a":["End.","কৃষক।","গ্রাম।","Poor."],"c":2},{"q":"What is the Bengali meaning of Farmer?","a":["পরিবেশ।","কৃষক।","Far.","Poor."],"c":1},{"q":"What is the Bengali meaning of River?","a":["নদী।","5.","Ugly.","Poor."],"c":0},{"q":"What is the Bengali meaning of Mountain?","a":["Women.","Did.","পর্বত।","Dirty."],"c":2},{"q":"What is the past tense of Go?","a":["Went.","Feet.","5.","Mice."],"c":0},{"q":"What is the past tense of Eat?","a":["Ate.","Wrote.","Late.","Feet."],"c":0},{"q":"What is the past tense of Come?","a":["পর্বত।","Made.","Came.","জ্ঞান।"],"c":2},{"q":"What is the past tense of Write?","a":["A, E, I, O, U.","Wrote.","গ্রাম।","End."],"c":1},{"q":"What is the past tense of See?","a":["Played.","পর্বত।","Saw.","21."],"c":2},{"q":"What is the past tense of Play?","a":["Played.","End.","Teeth.","স্বাধীনতা।"],"c":0},{"q":"What is the past tense of Read?","a":["প্রকৃতি।","Ugly.","Read.","পরিবেশ।"],"c":2},{"q":"What is the past tense of Give?","a":["Women.","Gave.","Went.","Poor."],"c":1},{"q":"What is the past tense of Make?","a":["Made.","Outside.","A, E, I, O, U.","Came."],"c":0},{"q":"What is the past tense of Do?","a":["পর্বত।","Did.","Read.","End."],"c":1},{"q":"১২৫ + ৩৭৫ কত?","a":["সমান।","৫০০।","অর্ধেক।","২০০।"],"c":1},{"q":"২৫০ + ২৫০ কত?","a":["২৫০।","এক-চতুর্থাংশ।","৫০০।","১০০০ মিটার।"],"c":2},{"q":"৪৫০ + ৫৫০ কত?","a":["৭২।","৩৬৬ দিন।","৭০।","১০০০।"],"c":3},{"q":"৭৫০ + ২৫০ কত?","a":["১০০০ গ্রাম।","১০০ সেন্টিমিটার।","১০০০।","২৫০।"],"c":2},{"q":"১২০০ + ৮০০ কত?","a":["২০০০।","১০০০ গ্রাম।","৬০ মিনিট।","৩৬৬ দিন।"],"c":0},{"q":"৫০০ - ২৫০ কত?","a":["১২৫০।","৩০।","২০০০।","২৫০।"],"c":3},{"q":"১০০০ - ৪৫০ কত?","a":["১০০।","৬০ মিনিট।","৫৫০।","২০০।"],"c":2},{"q":"১৫০০ - ৫০০ কত?","a":["৩০০।","অর্ধেক।","১২।","১০০০।"],"c":3},{"q":"২০০০ - ৭৫০ কত?","a":["১২৫০।","১৩৫।","১০০০ গ্রাম।","১৮০ ডিগ্রি।"],"c":0},{"q":"৩০০০ - ১০০০ কত?","a":["২০০০।","৩০০।","২৫০।","১৫০।"],"c":0},{"q":"১২ × ১২ কত?","a":["১৩৫।","২৪ ঘণ্টা।","১৪৪।","৩০।"],"c":2},{"q":"১৫ × ১০ কত?","a":["৫০০।","৩০।","৭২।","১৫০।"],"c":3},{"q":"২৫ × ৪ কত?","a":["১২।","১০০০ মিলিলিটার।","১০০।","১০০ সেন্টিমিটার।"],"c":2},{"q":"৩৫ × ২ কত?","a":["১৩৫।","৩৬৬ দিন।","১০০ সেন্টিমিটার।","৭০।"],"c":3},{"q":"৪৫ × ৩ কত?","a":["৫৫০।","১০০০ মিটার।","২৫০।","১৩৫।"],"c":3},{"q":"৮ × ৯ কত?","a":["১০০০ মিলিলিটার।","১০০।","সাধারণ বছরে ৩৬৫ দিন।","৭২।"],"c":3},{"q":"১২ × ৮ কত?","a":["সমান।","১০০০ মিলিলিটার।","৬০ মিনিট।","৯৬।"],"c":3},{"q":"১৫ × ৬ কত?","a":["১২টি।","৯০।","৩০।","২০০০।"],"c":1},{"q":"২০ × ১৫ কত?","a":["১২টি।","১৪৪।","৩০০।","১৩৫।"],"c":2},{"q":"২৫ × ৮ কত?","a":["১৮০ ডিগ্রি।","১২৫০।","২০০।","১০০০ মিলিলিটার।"],"c":2},{"q":"১০০ ÷ ৫ কত?","a":["৩০০।","২০।","১০০ সেন্টিমিটার।","২০০০।"],"c":1},{"q":"১৪৪ ÷ ১২ কত?","a":["১২।","১২টি।","৬০ মিনিট।","অর্ধেক।"],"c":0},{"q":"২০০ ÷ ১০ কত?","a":["২০০।","অর্ধেক।","২০।","২৫০।"],"c":2},{"q":"১৫০ ÷ ৫ কত?","a":["১৮০ ডিগ্রি।","১২।","৫৫০।","৩০।"],"c":3},{"q":"২৪০ ÷ ১২ কত?","a":["৭০।","৯০।","অর্ধেক।","২০।"],"c":3},{"q":"১ কিলোমিটার কত মিটার?","a":["১০০০ মিটার।","১২টি।","অর্ধেক।","৯৬।"],"c":0},{"q":"১ মিটার কত সেন্টিমিটার?","a":["১০০ সেন্টিমিটার।","২০০০।","১০০০ গ্রাম।","৩০০।"],"c":0},{"q":"১ কেজি কত গ্রাম?","a":["৩০।","১০০০ গ্রাম।","১৪৪।","সাধারণ বছরে ৩৬৫ দিন।"],"c":1},{"q":"১ লিটার কত মিলিলিটার?","a":["১০০০ মিটার।","এক-চতুর্থাংশ।","১৪৪।","১০০০ মিলিলিটার।"],"c":3},{"q":"১ ঘণ্টায় কত মিনিট?","a":["২৫০।","১০০।","৬০ মিনিট।","১০০০।"],"c":2},{"q":"১ দিনে কত ঘণ্টা?","a":["৩০০।","২৪ ঘণ্টা।","৩০।","১০০০।"],"c":1},{"q":"১ বছরে কত দিন?","a":["৩৬৬ দিন।","সাধারণ বছরে ৩৬৫ দিন।","১০০০।","২০।"],"c":1},{"q":"অধিবর্ষে কত দিন?","a":["২৪ ঘণ্টা।","২০০।","৩৬৬ দিন।","১০০০ মিলিলিটার।"],"c":2},{"q":"১ ডজন কতটি?","a":["৫০০।","১২টি।","৯০।","৬০ মিনিট।"],"c":1},{"q":"১ শতক কত?","a":["১০০।","৭০।","১৩৫।","১০০০ মিটার।"],"c":0},{"q":"১/২-এর অর্থ কী?","a":["৬০ মিনিট।","অর্ধেক।","১০০০ মিলিলিটার।","১৮০ ডিগ্রি।"],"c":1},{"q":"১/৪-এর অর্থ কী?","a":["এক-চতুর্থাংশ।","২০০।","৯৬।","সাধারণ বছরে ৩৬৫ দিন।"],"c":0},{"q":"১০০-এর ২৫% কত?","a":["১৩৫।","২০০০।","২৫।","৫০০।"],"c":2},{"q":"ত্রিভুজের তিন কোণের সমষ্টি কত?","a":["১৩৫।","২৫।","১৮০ ডিগ্রি।","৬০ মিনিট।"],"c":2},{"q":"বর্গক্ষেত্রের চার বাহু কেমন?","a":["সমান।","১০০০ মিলিলিটার।","৩০০।","২০০০।"],"c":0},{"q":"বাংলাদেশের রাজধানী কী?","a":["২১ ফেব্রুয়ারি।","মঙ্গল।","৮টি।","ঢাকা।"],"c":3},{"q":"বাংলাদেশের স্বাধীনতা দিবস কবে?","a":["১৯৪৫ সালে।","২১ ফেব্রুয়ারি।","লন্ডন।","২৬ মার্চ।"],"c":3},{"q":"বাংলাদেশের বিজয় দিবস কবে?","a":["২৬ মার্চ।","চাঁদ।","১৬ ডিসেম্বর।","পদ্মা নদী।"],"c":2},{"q":"আন্তর্জাতিক মাতৃভাষা দিবস কবে?","a":["মঙ্গল।","World Health Organization।","২১ ফেব্রুয়ারি।","লন্ডন।"],"c":2},{"q":"বাংলাদেশের মুক্তিযুদ্ধ কত মাস স্থায়ী হয়েছিল?","a":["মাউন্ট এভারেস্ট।","নয়াদিল্লি।","কামরুল হাসান।","৯ মাস।"],"c":3},{"q":"বাংলাদেশের প্রথম প্রধানমন্ত্রী কে ছিলেন?","a":["ঢাকা।","পদ্মা নদী।","৭টি।","তাজউদ্দীন আহমদ।"],"c":3},{"q":"বাংলাদেশের প্রথম রাষ্ট্রপতি কে ছিলেন?","a":["বঙ্গবন্ধু শেখ মুজিবুর রহমান।","কাঠমান্ডুতে।","একটি নক্ষত্র।","টোকিও।"],"c":0},{"q":"বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায়?","a":["ম্যানগ্রোভ বন।","সাভারে।","ঢাকা।","৭টি।"],"c":1},{"q":"জাতীয় সংসদ ভবনের স্থপতি কে?","a":["চট্টগ্রাম বন্দর।","লুই আই কান।","লন্ডন।","ঢাকা।"],"c":1},{"q":"বাংলাদেশের জাতীয় পতাকার ডিজাইনার কে?","a":["লুই আই কান।","কামরুল হাসান।","প্রায় ২৪ ঘণ্টা।","৯ মাস।"],"c":1},{"q":"বাংলাদেশের মুদ্রার নাম কী?","a":["লুই আই কান।","টাকা।","অস্ট্রেলিয়া।","এশিয়া।"],"c":1},{"q":"বাংলাদেশের কেন্দ্রীয় ব্যাংক কোনটি?","a":["ঢাকা।","বাংলাদেশ ব্যাংক।","একটি নক্ষত্র।","৭টি।"],"c":1},{"q":"বাংলাদেশের প্রধান সমুদ্রবন্দর কোনটি?","a":["নিউইয়র্কে।","বাংলাদেশ ব্যাংক।","World Health Organization।","চট্টগ্রাম বন্দর।"],"c":3},{"q":"বাংলাদেশের দীর্ঘতম সমুদ্রসৈকত কোথায়?","a":["কক্সবাজার।","বুধ।","টাকা।","কামরুল হাসান।"],"c":0},{"q":"সুন্দরবন কী ধরনের বন?","a":["বাংলাদেশ ব্যাংক।","ম্যানগ্রোভ বন।","২৬ মার্চ।","৭টি।"],"c":1},{"q":"পদ্মা সেতু কোন নদীর ওপর নির্মিত?","a":["ম্যানগ্রোভ বন।","পদ্মা নদী।","কাঠমান্ডুতে।","প্রশান্ত মহাসাগর।"],"c":1},{"q":"পৃথিবীর সবচেয়ে বড় মহাদেশ কোনটি?","a":["এশিয়া।","ম্যানগ্রোভ বন।","বাংলাদেশ ব্যাংক।","৭টি।"],"c":0},{"q":"পৃথিবীর সবচেয়ে ছোট মহাদেশ কোনটি?","a":["২১ ফেব্রুয়ারি।","চট্টগ্রাম বন্দর।","অস্ট্রেলিয়া।","ঢাকা।"],"c":2},{"q":"পৃথিবীর সবচেয়ে বড় মহাসাগর কোনটি?","a":["লন্ডন।","কামরুল হাসান।","প্রশান্ত মহাসাগর।","কক্সবাজার।"],"c":2},{"q":"পৃথিবীর সর্বোচ্চ পর্বত কোনটি?","a":["একটি নক্ষত্র।","মাউন্ট এভারেস্ট।","১৯৪৫ সালে।","৭টি।"],"c":1},{"q":"ভারতের রাজধানী কী?","a":["নয়াদিল্লি।","লন্ডন।","টোকিও।","টাকা।"],"c":0},{"q":"নেপালের রাজধানী কী?","a":["প্রায় ২৪ ঘণ্টা।","তাজউদ্দীন আহমদ।","কাঠমান্ডু।","কক্সবাজার।"],"c":2},{"q":"ভুটানের রাজধানী কী?","a":["টোকিও।","থিম্পু।","বঙ্গবন্ধু শেখ মুজিবুর রহমান।","বৃহস্পতি।"],"c":1},{"q":"জাপানের রাজধানী কী?","a":["১৬ ডিসেম্বর।","টোকিও।","ম্যানগ্রোভ বন।","লুই আই কান।"],"c":1},{"q":"যুক্তরাজ্যের রাজধানী কী?","a":["৭টি।","নয়াদিল্লি।","লন্ডন।","লুই আই কান।"],"c":2},{"q":"জাতিসংঘ প্রতিষ্ঠিত হয় কত সালে?","a":["চাঁদ।","৫টি।","কক্সবাজার।","১৯৪৫ সালে।"],"c":3},{"q":"জাতিসংঘের সদর দপ্তর কোথায়?","a":["ম্যানগ্রোভ বন।","থিম্পু।","World Health Organization।","নিউইয়র্কে।"],"c":3},{"q":"WHO-এর পূর্ণরূপ কী?","a":["World Health Organization।","২৬ মার্চ।","টোকিও।","নিউইয়র্কে।"],"c":0},{"q":"UNICEF কাদের নিয়ে কাজ করে?","a":["শিশুদের।","৮টি।","টাকা।","একটি নক্ষত্র।"],"c":0},{"q":"SAARC-এর সদর দপ্তর কোথায়?","a":["অস্ট্রেলিয়া।","কক্সবাজার।","প্রায় ২৪ ঘণ্টা।","কাঠমান্ডুতে।"],"c":3},{"q":"পৃথিবীতে কয়টি মহাদেশ আছে?","a":["সাভারে।","মঙ্গল।","৭টি।","টাকা।"],"c":2},{"q":"পৃথিবীতে কয়টি মহাসাগর আছে?","a":["৫টি।","লুই আই কান।","মঙ্গল।","কক্সবাজার।"],"c":0},{"q":"সৌরজগতে কয়টি গ্রহ আছে?","a":["১৯৪৫ সালে।","কক্সবাজার।","মঙ্গল।","৮টি।"],"c":3},{"q":"সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?","a":["ম্যানগ্রোভ বন।","বুধ।","কক্সবাজার।","প্রায় ২৪ ঘণ্টা।"],"c":1},{"q":"সবচেয়ে বড় গ্রহ কোনটি?","a":["মাউন্ট এভারেস্ট।","থিম্পু।","বৃহস্পতি।","মঙ্গল।"],"c":2},{"q":"লাল গ্রহ কোনটি?","a":["কামরুল হাসান।","World Health Organization।","ঢাকা।","মঙ্গল।"],"c":3},{"q":"পৃথিবীর উপগ্রহ কী?","a":["৯ মাস।","চাঁদ।","প্রায় ২৪ ঘণ্টা।","টাকা।"],"c":1},{"q":"সূর্য কী?","a":["৫টি।","একটি নক্ষত্র।","৯ মাস।","প্রায় ২৪ ঘণ্টা।"],"c":1},{"q":"পৃথিবী সূর্যকে একবার ঘুরতে কত সময় নেয়?","a":["মঙ্গল।","১৯৪৫ সালে।","প্রায় ২৪ ঘণ্টা।","প্রায় ৩৬৫ দিন ৬ ঘণ্টা।"],"c":3},{"q":"পৃথিবী নিজের অক্ষের চারদিকে ঘুরতে কত সময় নেয়?","a":["ম্যানগ্রোভ বন।","তাজউদ্দীন আহমদ।","নয়াদিল্লি।","প্রায় ২৪ ঘণ্টা।"],"c":3},{"q":"মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?","a":["মরুভূমির জাহাজ।","ত্বক।","ক্লোরোফিল।","নিউটন।"],"c":1},{"q":"মানুষের হৃৎপিণ্ডের কাজ কী?","a":["কার্বন ডাই-অক্সাইড।","সরলরেখায়।","রক্ত পাম্প করা।","রিকেটস।"],"c":2},{"q":"মানুষের শরীরে সাধারণত কয়টি হাড় থাকে?","a":["ব্যায়াম ও পুষ্টিকর খাবার গ্রহণ।","লেখা ও তথ্য প্রবেশ করানো।","২০৬টি।","এডিস মশা।"],"c":2},{"q":"রক্তের লাল রঙের কারণ কী?","a":["হিমোগ্লোবিন।","রোগ থেকে বাঁচতে।","H₂O।","ফুলকা দিয়ে।"],"c":0},{"q":"শ্বাস নেওয়ার সময় আমরা কোন গ্যাস গ্রহণ করি?","a":["৪টি।","নিউটন।","অক্সিজেন।","কার্বন ডাই-অক্সাইড।"],"c":2},{"q":"উদ্ভিদ কোন গ্যাস গ্রহণ করে?","a":["সালোকসংশ্লেষণ।","কার্বন ডাই-অক্সাইড।","রিকেটস।","২০৬টি।"],"c":1},{"q":"উদ্ভিদের খাদ্য তৈরির প্রক্রিয়া কী?","a":["সালোকসংশ্লেষণ।","Random Access Memory।","H₂O।","শুঁড়।"],"c":0},{"q":"পাতার সবুজ রঞ্জক পদার্থ কী?","a":["Random Access Memory।","লেখা ও তথ্য প্রবেশ করানো।","সরলরেখায়।","ক্লোরোফিল।"],"c":3},{"q":"উদ্ভিদের কোন অংশ পানি শোষণ করে?","a":["ক্লোরোফিল।","রিকেটস।","মূল।","Random Access Memory।"],"c":2},{"q":"পানির রাসায়নিক সংকেত কী?","a":["ত্বক।","H₂O।","ধোঁয়া।","স্ত্রী অ্যানোফিলিস মশা।"],"c":1},{"q":"পানির স্ফুটনাঙ্ক কত?","a":["Random Access Memory।","হিমোগ্লোবিন।","১০০°C।","মধু।"],"c":2},{"q":"পানির হিমাঙ্ক কত?","a":["৬টি।","হিমোগ্লোবিন।","০°C।","ত্বক।"],"c":2},{"q":"বায়ুতে সবচেয়ে বেশি কোন গ্যাস আছে?","a":["হিমোগ্লোবিন।","স্কার্ভি।","নাইট্রোজেন।","রোগ থেকে বাঁচতে।"],"c":2},{"q":"শব্দ কোন মাধ্যমে চলতে পারে না?","a":["শূন্যস্থানে।","নাইট্রোজেন।","হিমোগ্লোবিন।","মূল।"],"c":0},{"q":"আলো কোন দিকে চলে?","a":["শুঁড়।","সরলরেখায়।","Random Access Memory।","ক্লোরোফিল।"],"c":1},{"q":"বলের একক কী?","a":["H₂O।","যোগাযোগ ও তথ্য আদান-প্রদানে।","নিউটন।","মধু।"],"c":2},{"q":"শক্তির একক কী?","a":["জুল।","২০৬টি।","৪টি।","ধোঁয়া।"],"c":0},{"q":"বিদ্যুৎ প্রবাহের একক কী?","a":["মধু।","অ্যাম্পিয়ার।","অক্সিজেন।","নিউটন।"],"c":1},{"q":"ভিটামিন C-এর অভাবে কোন রোগ হয়?","a":["হিমোগ্লোবিন।","স্কার্ভি।","কার্বন ডাই-অক্সাইড।","ত্বক।"],"c":1},{"q":"ভিটামিন D-এর অভাবে কোন রোগ হয়?","a":["বিশ্বব্যাপী কম্পিউটার নেটওয়ার্ক।","হিমোগ্লোবিন।","রিকেটস।","৪টি।"],"c":2},{"q":"ডেঙ্গু রোগ ছড়ায় কোন মশা?","a":["এডিস মশা।","রোগ থেকে বাঁচতে।","নাইট্রোজেন।","মূল।"],"c":0},{"q":"ম্যালেরিয়া রোগ ছড়ায় কোন মশা?","a":["স্ত্রী অ্যানোফিলিস মশা।","লেখা ও তথ্য প্রবেশ করানো।","৪টি।","কার্বন ডাই-অক্সাইড।"],"c":0},{"q":"মাকড়সার কয়টি পা?","a":["লেখা ও তথ্য প্রবেশ করানো।","৮টি।","এডিস মশা।","CPU।"],"c":1},{"q":"পিঁপড়ার কয়টি পা?","a":["৬টি।","যোগাযোগ ও তথ্য আদান-প্রদানে।","এডিস মশা।","অ্যাম্পিয়ার।"],"c":0},{"q":"প্রজাপতির কয়টি ডানা?","a":["৪টি।","১০০°C।","শূন্যস্থানে।","বিশ্বব্যাপী কম্পিউটার নেটওয়ার্ক।"],"c":0},{"q":"মাছ কী দিয়ে শ্বাস নেয়?","a":["৬টি।","যোগাযোগ ও তথ্য আদান-প্রদানে।","পরিবেশ ভালো থাকে।","ফুলকা দিয়ে।"],"c":3},{"q":"পাখি কী দিয়ে উড়ে?","a":["ব্যায়াম ও পুষ্টিকর খাবার গ্রহণ।","স্কার্ভি।","ডানা দিয়ে।","হাত ধুতে হয়।"],"c":2},{"q":"মৌমাছি কী তৈরি করে?","a":["CPU।","ক্লোরোফিল।","মধু।","যোগাযোগ ও তথ্য আদান-প্রদানে।"],"c":2},{"q":"উটকে কী বলা হয়?","a":["মরুভূমির জাহাজ।","এডিস মশা।","হাত ধুতে হয়।","ফুলকা দিয়ে।"],"c":0},{"q":"হাতির নাককে কী বলে?","a":["H₂O।","পরিবেশ ভালো থাকে।","সালোকসংশ্লেষণ।","শুঁড়।"],"c":3},{"q":"পরিবেশ দূষণের একটি কারণ কী?","a":["সরলরেখায়।","ধোঁয়া।","৪টি।","অক্সিজেন।"],"c":1},{"q":"গাছ লাগালে কী উপকার হয়?","a":["পরিবেশ ভালো থাকে।","অক্সিজেন।","Random Access Memory।","২০৬টি।"],"c":0},{"q":"পানি বিশুদ্ধ করে পান করা কেন দরকার?","a":["রোগ থেকে বাঁচতে।","অ্যাম্পিয়ার।","কার্বন ডাই-অক্সাইড।","Random Access Memory।"],"c":0},{"q":"খাবার খাওয়ার আগে কী করতে হয়?","a":["লেখা ও তথ্য প্রবেশ করানো।","হাত ধুতে হয়।","যোগাযোগ ও তথ্য আদান-প্রদানে।","জুল।"],"c":1},{"q":"সুস্থ থাকার জন্য কী করা উচিত?","a":["ব্যায়াম ও পুষ্টিকর খাবার গ্রহণ।","শুঁড়।","০°C।","মধু।"],"c":0},{"q":"কম্পিউটারের মস্তিষ্ক কী?","a":["H₂O।","যোগাযোগ ও তথ্য আদান-প্রদানে।","CPU।","অক্সিজেন।"],"c":2},{"q":"RAM-এর পূর্ণরূপ কী?","a":["Random Access Memory।","১০০°C।","শুঁড়।","H₂O।"],"c":0},{"q":"কিবোর্ড দিয়ে কী করা হয়?","a":["সরলরেখায়।","নাইট্রোজেন।","লেখা ও তথ্য প্রবেশ করানো।","৪টি।"],"c":2},{"q":"ইন্টারনেট কী?","a":["শুঁড়।","১০০°C।","বিশ্বব্যাপী কম্পিউটার নেটওয়ার্ক।","স্কার্ভি।"],"c":2},{"q":"মোবাইল ফোন কী কাজে লাগে?","a":["জুল।","কার্বন ডাই-অক্সাইড।","৪টি।","যোগাযোগ ও তথ্য আদান-প্রদানে।"],"c":3}],"5":[{"q":"বাংলা বর্ণমালা কয়টি?","a":["রবীন্দ্রনাথ ঠাকুর।","শিক্ষার্থী।","৫০টি।","ধরিত্রী।"],"c":2},{"q":"স্বরবর্ণ কয়টি?","a":["১১টি।","বিশেষ্য বা সর্বনামের দোষ, গুণ, অবস্থা বা সংখ্যা বোঝায় যে পদ।","সুবিন্যস্ত শব্দসমষ্টি যা মনের ভাব প্রকাশ করে।","একই বা কাছাকাছি অর্থ প্রকাশকারী শব্দ।"],"c":0},{"q":"ব্যঞ্জনবর্ণ কয়টি?","a":["৩৯টি।","১১টি।","অবনতি।","কাঁঠাল।"],"c":0},{"q":"ভাষা কাকে বলে?","a":["মনের ভাব প্রকাশের মাধ্যমকে ভাষা বলে।","অবনতি।","সুবিন্যস্ত শব্দসমষ্টি যা মনের ভাব প্রকাশ করে।","শশী।"],"c":0},{"q":"ধ্বনির লিখিত রূপ কী?","a":["ধরিত্রী।","বর্ণ।","ব্যক্তি, বস্তু, স্থান বা প্রাণীর নাম বোঝায় যে পদ।","একই বা কাছাকাছি অর্থ প্রকাশকারী শব্দ।"],"c":1},{"q":"শব্দ কাকে বলে?","a":["শাপলা।","১১টি।","৩৯টি।","এক বা একাধিক বর্ণ মিলে অর্থ প্রকাশ করলে তাকে শব্দ বলে।"],"c":3},{"q":"বাক্য কাকে বলে?","a":["এক বা একাধিক বর্ণ মিলে অর্থ প্রকাশ করলে তাকে শব্দ বলে।","বাক্যে ব্যবহৃত অর্থপূর্ণ শব্দকে পদ বলে।","গায়ক।","সুবিন্যস্ত শব্দসমষ্টি যা মনের ভাব প্রকাশ করে।"],"c":3},{"q":"পদ কাকে বলে?","a":["বাক্যে ব্যবহৃত অর্থপূর্ণ শব্দকে পদ বলে।","রবি।","৩৯টি।","বিশেষ্যের পরিবর্তে ব্যবহৃত পদ।"],"c":0},{"q":"বিশেষ্য পদ কী?","a":["ব্যক্তি, বস্তু, স্থান বা প্রাণীর নাম বোঝায় যে পদ।","সুবিন্যস্ত শব্দসমষ্টি যা মনের ভাব প্রকাশ করে।","রয়েল বেঙ্গল টাইগার।","অন্যায়।"],"c":0},{"q":"সর্বনাম পদ কী?","a":["যে পদের রূপের পরিবর্তন হয় না।","বিশেষ্যের পরিবর্তে ব্যবহৃত পদ।","রয়েল বেঙ্গল টাইগার।","বর্ণ।"],"c":1},{"q":"বিশেষণ পদ কী?","a":["শিক্ষার্থী।","ব্যক্তি, বস্তু, স্থান বা প্রাণীর নাম বোঝায় যে পদ।","অবনতি।","বিশেষ্য বা সর্বনামের দোষ, গুণ, অবস্থা বা সংখ্যা বোঝায় যে পদ।"],"c":3},{"q":"ক্রিয়াপদ কী?","a":["চিকিৎসক।","কাজ করা বা হওয়া বোঝায় যে পদ।","কাঁঠাল।","৫০টি।"],"c":1},{"q":"অব্যয় পদ কী?","a":["ইলিশ।","যে পদের রূপের পরিবর্তন হয় না।","বিশেষ্যের পরিবর্তে ব্যবহৃত পদ।","ভীরু।"],"c":1},{"q":"সমার্থক শব্দ কী?","a":["কাজী নজরুল ইসলাম।","একই বা কাছাকাছি অর্থ প্রকাশকারী শব্দ।","দোয়েল।","ইলিশ।"],"c":1},{"q":"বিপরীত শব্দ কী?","a":["বিপরীত অর্থ প্রকাশকারী শব্দ।","শশী।","চিকিৎসক।","শিক্ষার্থী।"],"c":0},{"q":"দিনের বিপরীত শব্দ কী?","a":["সাগর।","৩৯টি।","রাত।","১৯৭১ সালে।"],"c":2},{"q":"স্বাধীনতার বিপরীত শব্দ কী?","a":["বিপরীত অর্থ প্রকাশকারী শব্দ।","ভীরু।","১৯৭১ সালে।","পরাধীনতা।"],"c":3},{"q":"উন্নতির বিপরীত শব্দ কী?","a":["অবনতি।","অন্যায়।","বাক্যে ব্যবহৃত অর্থপূর্ণ শব্দকে পদ বলে।","পুষ্প।"],"c":0},{"q":"সাহসীর বিপরীত শব্দ কী?","a":["ভীরু।","গায়ক।","রবীন্দ্রনাথ ঠাকুর।","দোয়েল।"],"c":0},{"q":"ন্যায়ের বিপরীত শব্দ কী?","a":["চিত্রশিল্পী।","গায়ক।","রয়েল বেঙ্গল টাইগার।","অন্যায়।"],"c":3},{"q":"সূর্যের সমার্থক শব্দ কী?","a":["পুষ্প।","রবি।","যে পদের রূপের পরিবর্তন হয় না।","দোয়েল।"],"c":1},{"q":"চাঁদের সমার্থক শব্দ কী?","a":["পরাধীনতা।","এক বা একাধিক বর্ণ মিলে অর্থ প্রকাশ করলে তাকে শব্দ বলে।","কাজী নজরুল ইসলাম।","শশী।"],"c":3},{"q":"পৃথিবীর সমার্থক শব্দ কী?","a":["ধরিত্রী।","৩৯টি।","১৯৭১ সালে।","বিশেষ্য বা সর্বনামের দোষ, গুণ, অবস্থা বা সংখ্যা বোঝায় যে পদ।"],"c":0},{"q":"সমুদ্রের সমার্থক শব্দ কী?","a":["শিক্ষার্থী।","দেশপ্রেমিক।","শশী।","সাগর।"],"c":3},{"q":"ফুলের সমার্থক শব্দ কী?","a":["শশী।","ইলিশ।","রবি।","পুষ্প।"],"c":3},{"q":"এক কথায় প্রকাশ: যে দেশকে ভালোবাসে","a":["৫০টি।","দেশপ্রেমিক।","কাজ করা বা হওয়া বোঝায় যে পদ।","অবনতি।"],"c":1},{"q":"এক কথায় প্রকাশ: যে পড়াশোনা করে","a":["শিক্ষার্থী।","ভীরু।","১১টি।","সাগর।"],"c":0},{"q":"এক কথায় প্রকাশ: যিনি চিকিৎসা করেন","a":["বিশেষ্যের পরিবর্তে ব্যবহৃত পদ।","চিত্রশিল্পী।","চিকিৎসক।","দোয়েল।"],"c":2},{"q":"এক কথায় প্রকাশ: যিনি ছবি আঁকেন","a":["বিপরীত অর্থ প্রকাশকারী শব্দ।","রবি।","যে পদের রূপের পরিবর্তন হয় না।","চিত্রশিল্পী।"],"c":3},{"q":"এক কথায় প্রকাশ: যিনি গান করেন","a":["ইলিশ।","গায়ক।","এক বা একাধিক বর্ণ মিলে অর্থ প্রকাশ করলে তাকে শব্দ বলে।","৩৯টি।"],"c":1},{"q":"বাংলাদেশের জাতীয় কবি কে?","a":["এক বা একাধিক বর্ণ মিলে অর্থ প্রকাশ করলে তাকে শব্দ বলে।","রবীন্দ্রনাথ ঠাকুর।","কাজী নজরুল ইসলাম।","শশী।"],"c":2},{"q":"বিশ্বকবি কে?","a":["শাপলা।","বিপরীত অর্থ প্রকাশকারী শব্দ।","পরাধীনতা।","রবীন্দ্রনাথ ঠাকুর।"],"c":3},{"q":"বাংলাদেশের জাতীয় সংগীতের রচয়িতা কে?","a":["রবীন্দ্রনাথ ঠাকুর।","পুষ্প।","ব্যক্তি, বস্তু, স্থান বা প্রাণীর নাম বোঝায় যে পদ।","সুবিন্যস্ত শব্দসমষ্টি যা মনের ভাব প্রকাশ করে।"],"c":0},{"q":"বাংলাদেশের জাতীয় ফুল কী?","a":["১১টি।","শাপলা।","গায়ক।","পরাধীনতা।"],"c":1},{"q":"বাংলাদেশের জাতীয় ফল কী?","a":["শশী।","কাঁঠাল।","যে পদের রূপের পরিবর্তন হয় না।","মনের ভাব প্রকাশের মাধ্যমকে ভাষা বলে।"],"c":1},{"q":"বাংলাদেশের জাতীয় মাছ কী?","a":["দোয়েল।","ইলিশ।","শিক্ষার্থী।","রবীন্দ্রনাথ ঠাকুর।"],"c":1},{"q":"বাংলাদেশের জাতীয় পাখি কী?","a":["দোয়েল।","শিক্ষার্থী।","ধরিত্রী।","৩৯টি।"],"c":0},{"q":"বাংলাদেশের জাতীয় পশু কী?","a":["পরাধীনতা।","কাজ করা বা হওয়া বোঝায় যে পদ।","রয়েল বেঙ্গল টাইগার।","১৯৭১ সালে।"],"c":2},{"q":"ভাষা আন্দোলন কত সালে হয়?","a":["রবি।","১৯৫২ সালে।","দোয়েল।","গায়ক।"],"c":1},{"q":"বাংলাদেশের মুক্তিযুদ্ধ কত সালে হয়?","a":["শশী।","এক বা একাধিক বর্ণ মিলে অর্থ প্রকাশ করলে তাকে শব্দ বলে।","১৯৭১ সালে।","রাত।"],"c":2},{"q":"How many letters are there in the English alphabet?","a":["Children.","21.","Went.","26."],"c":3},{"q":"How many vowels are there?","a":["26.","5.","Rude.","দেশপ্রেম।"],"c":1},{"q":"How many consonants are there?","a":["Wrote.","Cowardly.","Easy.","21."],"c":3},{"q":"What are the vowels?","a":["Defeat.","A, E, I, O, U.","Never.","জ্ঞান।"],"c":1},{"q":"What is the plural of Child?","a":["Children.","Cowardly.","Easy.","দেশপ্রেম।"],"c":0},{"q":"What is the plural of Man?","a":["শিক্ষা।","Easy.","Men.","Modern."],"c":2},{"q":"What is the plural of Woman?","a":["Teeth.","Women.","Bought.","A, E, I, O, U."],"c":1},{"q":"What is the plural of Foot?","a":["Children.","Failure.","Gave.","Feet."],"c":3},{"q":"What is the plural of Tooth?","a":["Teeth.","Never.","A, E, I, O, U.","Saw."],"c":0},{"q":"What is the plural of Mouse?","a":["Mice.","মুক্তি।","Saw.","Wrote."],"c":0},{"q":"What is the opposite of Brave?","a":["পরিবেশ।","Wrote.","Feet.","Cowardly."],"c":3},{"q":"What is the opposite of Honest?","a":["Forget.","Children.","Failure.","Dishonest."],"c":3},{"q":"What is the opposite of Victory?","a":["Saw.","Defeat.","পরিবেশ।","Men."],"c":1},{"q":"What is the opposite of Ancient?","a":["Modern.","Children.","Went.","কৃষি।"],"c":0},{"q":"What is the opposite of Increase?","a":["Rude.","Came.","Teeth.","Decrease."],"c":3},{"q":"What is the opposite of Difficult?","a":["Easy.","Forget.","Came.","Men."],"c":0},{"q":"What is the opposite of Success?","a":["দায়িত্ব।","Went.","মুক্তি।","Failure."],"c":3},{"q":"What is the opposite of Polite?","a":["Mice.","Men.","Rude.","Cowardly."],"c":2},{"q":"What is the opposite of Remember?","a":["Forget.","Never.","Modern.","Took."],"c":0},{"q":"What is the opposite of Always?","a":["মুক্তি।","Forget.","Never.","Dishonest."],"c":2},{"q":"What is the past tense of Go?","a":["Wrote.","Went.","Children.","শিক্ষা।"],"c":1},{"q":"What is the past tense of Eat?","a":["Mice.","Bought.","পরিবেশ।","Ate."],"c":3},{"q":"What is the past tense of Write?","a":["সাহস।","Easy.","Teeth.","Wrote."],"c":3},{"q":"What is the past tense of See?","a":["Bought.","Saw.","Brought.","Feet."],"c":1},{"q":"What is the past tense of Come?","a":["5.","Saw.","Children.","Came."],"c":3},{"q":"What is the past tense of Give?","a":["Mice.","Gave.","দেশপ্রেম।","দায়িত্ব।"],"c":1},{"q":"What is the past tense of Take?","a":["Took.","21.","Spoke.","Children."],"c":0},{"q":"What is the past tense of Speak?","a":["26.","Children.","Spoke.","পরিবেশ।"],"c":2},{"q":"What is the past tense of Buy?","a":["Feet.","Bought.","Defeat.","Teeth."],"c":1},{"q":"What is the past tense of Bring?","a":["Brought.","Feet.","শিক্ষা।","Took."],"c":0},{"q":"What is the Bengali meaning of Honesty?","a":["Men.","সততা।","Bought.","Modern."],"c":1},{"q":"What is the Bengali meaning of Patriotism?","a":["দেশপ্রেম।","Went.","Brought.","Never."],"c":0},{"q":"What is the Bengali meaning of Education?","a":["শিক্ষা।","সততা।","Forget.","Saw."],"c":0},{"q":"What is the Bengali meaning of Environment?","a":["Rude.","পরিবেশ।","দায়িত্ব।","Wrote."],"c":1},{"q":"What is the Bengali meaning of Agriculture?","a":["দায়িত্ব।","কৃষি।","Bought.","মুক্তি।"],"c":1},{"q":"What is the Bengali meaning of Independence?","a":["জ্ঞান।","Bought.","স্বাধীনতা।","Forget."],"c":2},{"q":"What is the Bengali meaning of Freedom?","a":["Easy.","A, E, I, O, U.","মুক্তি।","Ate."],"c":2},{"q":"What is the Bengali meaning of Responsibility?","a":["দায়িত্ব।","কৃষি।","Took.","Never."],"c":0},{"q":"What is the Bengali meaning of Courage?","a":["5.","সাহস।","21.","Women."],"c":1},{"q":"What is the Bengali meaning of Knowledge?","a":["Cowardly.","Rude.","জ্ঞান।","কৃষি।"],"c":2},{"q":"২৫০ + ৭৫০ কত?","a":["১০০০।","দৈর্ঘ্য × প্রস্থ।","১০০০ গ্রাম।","১০০০০।"],"c":0},{"q":"১২৫০ + ৭৫০ কত?","a":["২৪ ঘণ্টা।","২০০০।","৫৫০।","বাহু × বাহু।"],"c":1},{"q":"২৫০০ + ১৫০০ কত?","a":["১০০০ মিলিলিটার।","১০০।","দৈর্ঘ্য × প্রস্থ।","৪০০০।"],"c":3},{"q":"৫০০০ + ২৫০০ কত?","a":["৭৫০০।","১/২।","৩৬০ ডিগ্রি।","১০০০।"],"c":0},{"q":"১০০০০ + ৫০০০ কত?","a":["১/২ × ভূমি × উচ্চতা।","১৫০০০।","২০।","০.৫।"],"c":1},{"q":"১০০০ - ৪৫০ কত?","a":["১৫০০।","৩০০।","১০০০ গ্রাম।","৫৫০।"],"c":3},{"q":"২০০০ - ১২৫০ কত?","a":["২০০০।","৭৫০।","১/২।","৭৫০০।"],"c":1},{"q":"৫০০০ - ২৫০০ কত?","a":["২৫০০।","১২।","১/২ × ভূমি × উচ্চতা।","৩০০।"],"c":0},{"q":"১০০০০ - ৪০০০ কত?","a":["১৮০ ডিগ্রি।","৬০০০।","১২।","৭৫০।"],"c":1},{"q":"১৫০০০ - ৫০০০ কত?","a":["১।","১৫০০।","১০০০ মিটার।","১০০০০।"],"c":3},{"q":"২৫ × ১২ কত?","a":["৫৫০।","১০০০ মিলিলিটার।","৩০০।","১০০০।"],"c":2},{"q":"৩৫ × ১৫ কত?","a":["১৫।","৫২৫।","১।","৯০০।"],"c":1},{"q":"৪৫ × ২০ কত?","a":["৯০০।","২০।","১০০০ মিটার।","১৮০ ডিগ্রি।"],"c":0},{"q":"১২৫ × ৮ কত?","a":["২৪ ঘণ্টা।","১২।","৩৬০০ সেকেন্ড।","১০০০।"],"c":3},{"q":"১৫০ × ১০ কত?","a":["১৫০০।","৩০০।","২৪ ঘণ্টা।","১০০০ মিলিলিটার।"],"c":0},{"q":"১৪৪ ÷ ১২ কত?","a":["১।","৩০০।","১২।","১০০০।"],"c":2},{"q":"২২৫ ÷ ১৫ কত?","a":["১৫০০।","৯০০।","১।","১৫।"],"c":3},{"q":"৫০০ ÷ ২৫ কত?","a":["১২।","৩০০।","২০।","১০০০ গ্রাম।"],"c":2},{"q":"১০০০ ÷ ৪০ কত?","a":["১০০০।","২৫।","১২।","৫৫০।"],"c":1},{"q":"১৪৪০ ÷ ১২ কত?","a":["১০০০ মিটার।","১০০০।","১।","১২০।"],"c":3},{"q":"১/২ + ১/২ কত?","a":["১/২ × ভূমি × উচ্চতা।","১।","২৫০০।","২০০।"],"c":1},{"q":"১/৪ + ১/৪ কত?","a":["১/২।","১০০০ গ্রাম।","১০০০ মিটার।","১৫।"],"c":0},{"q":"১/২-এর দশমিক রূপ কী?","a":["৫০।","০.৫।","১৫০০।","২০।"],"c":1},{"q":"১/৪-এর দশমিক রূপ কী?","a":["২০০০।","০.২৫।","২০০।","দৈর্ঘ্য × প্রস্থ।"],"c":1},{"q":"১০০-এর ২৫% কত?","a":["১০০০।","০.৫।","১০০০ মিটার।","২৫।"],"c":3},{"q":"২০০-এর ৫০% কত?","a":["৯০০।","১২০।","১০০।","২০০০।"],"c":2},{"q":"৫০০-এর ১০% কত?","a":["৫০।","১০০০০।","৬০০০।","১০০ সেন্টিমিটার।"],"c":0},{"q":"১০০০-এর ২০% কত?","a":["১০০।","১৫।","১৫০০০।","২০০।"],"c":3},{"q":"১ কিলোমিটার কত মিটার?","a":["৭৫০০।","০.২৫।","১০০০ মিটার।","১০০ সেন্টিমিটার।"],"c":2},{"q":"১ মিটার কত সেন্টিমিটার?","a":["১৫০০।","১০০ সেন্টিমিটার।","১২।","৭৫০।"],"c":1},{"q":"১ কেজি কত গ্রাম?","a":["৯০০।","১৫।","৫০।","১০০০ গ্রাম।"],"c":3},{"q":"১ লিটার কত মিলিলিটার?","a":["১০০০ মিলিলিটার।","১।","৯০০।","২০।"],"c":0},{"q":"১ ঘণ্টায় কত সেকেন্ড?","a":["৩৬০০ সেকেন্ড।","৭৫০।","২০০।","১০০০ মিলিলিটার।"],"c":0},{"q":"১ দিনে কত ঘণ্টা?","a":["১২০।","২৪ ঘণ্টা।","১/২ × ভূমি × উচ্চতা।","বাহু × বাহু।"],"c":1},{"q":"ত্রিভুজের তিন কোণের সমষ্টি কত?","a":["১৫০০।","১৮০ ডিগ্রি।","১০০০ মিটার।","১/২।"],"c":1},{"q":"চতুর্ভুজের চার কোণের সমষ্টি কত?","a":["৩৬০ ডিগ্রি।","০.২৫।","৬০০০।","১০০ সেন্টিমিটার।"],"c":0},{"q":"বর্গক্ষেত্রের ক্ষেত্রফলের সূত্র কী?","a":["৬০০০।","১/২ × ভূমি × উচ্চতা।","৫০।","বাহু × বাহু।"],"c":3},{"q":"আয়তক্ষেত্রের ক্ষেত্রফলের সূত্র কী?","a":["২৪ ঘণ্টা।","১০০০ মিটার।","দৈর্ঘ্য × প্রস্থ।","৩৬০ ডিগ্রি।"],"c":2},{"q":"ত্রিভুজের ক্ষেত্রফলের সূত্র কী?","a":["১/২ × ভূমি × উচ্চতা।","বাহু × বাহু।","৭৫০।","৪০০০।"],"c":0},{"q":"বৃত্তের কেন্দ্র থেকে পরিধি পর্যন্ত দূরত্বকে কী বলে?","a":["ব্যাসার্ধ।","২০০০।","১০০০ মিলিলিটার।","১০০০০।"],"c":0},{"q":"বাংলাদেশের রাজধানী কী?","a":["নয়াদিল্লি।","BDT।","ঢাকা।","কাঠমান্ডুতে।"],"c":2},{"q":"বাংলাদেশের স্বাধীনতা দিবস কবে?","a":["২৬ মার্চ।","বঙ্গবন্ধু শেখ মুজিবুর রহমান।","১৬ ডিসেম্বর।","প্রশান্ত মহাসাগর।"],"c":0},{"q":"বাংলাদেশের বিজয় দিবস কবে?","a":["ম্যানগ্রোভ বন।","১৬ ডিসেম্বর।","পদ্মা নদী।","একটি নক্ষত্র।"],"c":1},{"q":"আন্তর্জাতিক মাতৃভাষা দিবস কবে?","a":["ম্যানগ্রোভ বন।","ঢাকা।","প্রশান্ত মহাসাগর।","২১ ফেব্রুয়ারি।"],"c":3},{"q":"বাংলাদেশের মুক্তিযুদ্ধ কত মাস স্থায়ী হয়েছিল?","a":["৯ মাস।","নয়াদিল্লি।","নিউইয়র্কে।","ঢাকা।"],"c":0},{"q":"বাংলাদেশের প্রথম প্রধানমন্ত্রী কে ছিলেন?","a":["৭টি।","লুই আই কান।","বুধ।","তাজউদ্দীন আহমদ।"],"c":3},{"q":"বাংলাদেশের প্রথম রাষ্ট্রপতি কে ছিলেন?","a":["প্রায় ৩৬৫ দিন ৬ ঘণ্টা।","বঙ্গবন্ধু শেখ মুজিবুর রহমান।","২১ ফেব্রুয়ারি।","সাভারে।"],"c":1},{"q":"বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায়?","a":["বৃহস্পতি।","সাভারে।","কামরুল হাসান।","৯ মাস।"],"c":1},{"q":"জাতীয় সংসদ ভবনের স্থপতি কে?","a":["তাজউদ্দীন আহমদ।","লুই আই কান।","প্রায় ৩৬৫ দিন ৬ ঘণ্টা।","ইসলামাবাদ।"],"c":1},{"q":"বাংলাদেশের জাতীয় পতাকার ডিজাইনার কে?","a":["ম্যানগ্রোভ বন।","একটি নক্ষত্র।","কামরুল হাসান।","৫টি।"],"c":2},{"q":"বাংলাদেশের কেন্দ্রীয় ব্যাংকের নাম কী?","a":["২১ ফেব্রুয়ারি।","কামরুল হাসান।","বাংলাদেশ ব্যাংক।","কাঠমান্ডু।"],"c":2},{"q":"বাংলাদেশের মুদ্রার আন্তর্জাতিক কোড কী?","a":["BDT।","৯ মাস।","অস্ট্রেলিয়া।","প্রায় ৩৬৫ দিন ৬ ঘণ্টা।"],"c":0},{"q":"বাংলাদেশের প্রধান সমুদ্রবন্দর কোনটি?","a":["চট্টগ্রাম বন্দর।","২১ ফেব্রুয়ারি।","অস্ট্রেলিয়া।","ঢাকা।"],"c":0},{"q":"বাংলাদেশের দীর্ঘতম সমুদ্রসৈকত কোথায়?","a":["চাঁদ।","মাউন্ট এভারেস্ট।","প্রায় ৩৬৫ দিন ৬ ঘণ্টা।","কক্সবাজার।"],"c":3},{"q":"সুন্দরবন কী ধরনের বন?","a":["৭টি।","ম্যানগ্রোভ বন।","২১ ফেব্রুয়ারি।","কক্সবাজার।"],"c":1},{"q":"পদ্মা সেতু কোন নদীর ওপর নির্মিত?","a":["নয়াদিল্লি।","পদ্মা নদী।","ঢাকা।","৯ মাস।"],"c":1},{"q":"পৃথিবীর সবচেয়ে বড় মহাদেশ কোনটি?","a":["নয়াদিল্লি।","বৃহস্পতি।","World Health Organization।","এশিয়া।"],"c":3},{"q":"পৃথিবীর সবচেয়ে ছোট মহাদেশ কোনটি?","a":["World Health Organization।","অস্ট্রেলিয়া।","পদ্মা নদী।","BDT।"],"c":1},{"q":"পৃথিবীর সবচেয়ে বড় মহাসাগর কোনটি?","a":["লুই আই কান।","প্রশান্ত মহাসাগর।","বৃহস্পতি।","কক্সবাজার।"],"c":1},{"q":"পৃথিবীর সর্বোচ্চ পর্বত কোনটি?","a":["শিশুদের।","৭টি।","ঢাকা।","মাউন্ট এভারেস্ট।"],"c":3},{"q":"ভারতের রাজধানী কী?","a":["তাজউদ্দীন আহমদ।","ইসলামাবাদ।","বাংলাদেশ ব্যাংক।","নয়াদিল্লি।"],"c":3},{"q":"পাকিস্তানের রাজধানী কী?","a":["অস্ট্রেলিয়া।","ইসলামাবাদ।","৮টি।","বৃহস্পতি।"],"c":1},{"q":"নেপালের রাজধানী কী?","a":["নিউইয়র্কে।","চট্টগ্রাম বন্দর।","৭টি।","কাঠমান্ডু।"],"c":3},{"q":"জাপানের রাজধানী কী?","a":["চাঁদ।","পদ্মা নদী।","টোকিও।","লুই আই কান।"],"c":2},{"q":"চীনের রাজধানী কী?","a":["কক্সবাজার।","বেইজিং।","ইসলামাবাদ।","২১ ফেব্রুয়ারি।"],"c":1},{"q":"জাতিসংঘ প্রতিষ্ঠিত হয় কত সালে?","a":["১৬ ডিসেম্বর।","১৯৪৫ সালে।","২৬ মার্চ।","মঙ্গল।"],"c":1},{"q":"জাতিসংঘের সদর দপ্তর কোথায়?","a":["৭টি।","২১ ফেব্রুয়ারি।","বুধ।","নিউইয়র্কে।"],"c":3},{"q":"WHO-এর পূর্ণরূপ কী?","a":["১৯৪৫ সালে।","এশিয়া।","World Health Organization।","৯ মাস।"],"c":2},{"q":"UNICEF কাদের নিয়ে কাজ করে?","a":["ম্যানগ্রোভ বন।","বেইজিং।","শিশুদের।","কাঠমান্ডু।"],"c":2},{"q":"SAARC-এর সদর দপ্তর কোথায়?","a":["ম্যানগ্রোভ বন।","কাঠমান্ডুতে।","বঙ্গবন্ধু শেখ মুজিবুর রহমান।","২১ ফেব্রুয়ারি।"],"c":1},{"q":"পৃথিবীতে কয়টি মহাদেশ আছে?","a":["কামরুল হাসান।","টোকিও।","প্রায় ২৪ ঘণ্টা।","৭টি।"],"c":3},{"q":"পৃথিবীতে কয়টি মহাসাগর আছে?","a":["ম্যানগ্রোভ বন।","৫টি।","চট্টগ্রাম বন্দর।","এশিয়া।"],"c":1},{"q":"সৌরজগতে কয়টি গ্রহ আছে?","a":["শিশুদের।","প্রশান্ত মহাসাগর।","৮টি।","কাঠমান্ডুতে।"],"c":2},{"q":"সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?","a":["সাভারে।","ঢাকা।","বুধ।","মাউন্ট এভারেস্ট।"],"c":2},{"q":"সৌরজগতের সবচেয়ে বড় গ্রহ কোনটি?","a":["বৃহস্পতি।","মঙ্গল।","৮টি।","কাঠমান্ডু।"],"c":0},{"q":"লাল গ্রহ কোনটি?","a":["কাঠমান্ডুতে।","শিশুদের।","মঙ্গল।","নিউইয়র্কে।"],"c":2},{"q":"পৃথিবীর প্রাকৃতিক উপগ্রহ কী?","a":["বেইজিং।","চাঁদ।","প্রায় ২৪ ঘণ্টা।","লুই আই কান।"],"c":1},{"q":"সূর্য কী?","a":["মঙ্গল।","প্রশান্ত মহাসাগর।","নয়াদিল্লি।","একটি নক্ষত্র।"],"c":3},{"q":"পৃথিবী সূর্যকে একবার প্রদক্ষিণ করতে কত সময় নেয়?","a":["নয়াদিল্লি।","প্রায় ৩৬৫ দিন ৬ ঘণ্টা।","একটি নক্ষত্র।","World Health Organization।"],"c":1},{"q":"পৃথিবী নিজের অক্ষের চারদিকে একবার ঘুরতে কত সময় নেয়?","a":["প্রায় ২৪ ঘণ্টা।","২১ ফেব্রুয়ারি।","চট্টগ্রাম বন্দর।","টোকিও।"],"c":0},{"q":"মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?","a":["৬টি।","ধোঁয়া ও বর্জ্য।","ত্বক।","এডিস মশা।"],"c":2},{"q":"মানবদেহের সবচেয়ে বড় অভ্যন্তরীণ অঙ্গ কোনটি?","a":["CPU।","লেখা ও তথ্য প্রবেশ করাতে।","যকৃত।","এডিস মশা।"],"c":2},{"q":"মানুষের শরীরে সাধারণত কয়টি হাড় থাকে?","a":["ফুলকা দিয়ে।","Read Only Memory।","২০৬টি।","যকৃত।"],"c":2},{"q":"রক্তের লাল রঙের কারণ কী?","a":["শুঁড়।","হিমোগ্লোবিন।","৪টি।","ইলেকট্রনিক চিঠি।"],"c":1},{"q":"রক্ত পাম্প করে কোন অঙ্গ?","a":["হৃৎপিণ্ড।","অ্যাম্পিয়ার।","১০০°C।","স্কার্ভি।"],"c":0},{"q":"আমরা শ্বাস নেওয়ার সময় কোন গ্যাস গ্রহণ করি?","a":["Read Only Memory।","মরুভূমির জাহাজ।","অক্সিজেন।","৪টি।"],"c":2},{"q":"উদ্ভিদ কোন গ্যাস গ্রহণ করে?","a":["এডিস মশা।","ত্বক।","কার্বন ডাই-অক্সাইড।","১০০°C।"],"c":2},{"q":"উদ্ভিদের খাদ্য তৈরির প্রক্রিয়া কী?","a":["১০০°C।","০°C।","মরুভূমির জাহাজ।","সালোকসংশ্লেষণ।"],"c":3},{"q":"পাতার সবুজ রঞ্জক পদার্থ কী?","a":["ক্লোরোফিল।","স্ত্রী অ্যানোফিলিস মশা।","কম্পিউটারের নির্দেশ নিয়ন্ত্রণ করতে।","মধু।"],"c":0},{"q":"পানির রাসায়নিক সংকেত কী?","a":["Random Access Memory।","১০০°C।","H₂O।","ইলেকট্রনিক চিঠি।"],"c":2},{"q":"বায়ুতে সবচেয়ে বেশি কোন গ্যাস আছে?","a":["ডানা দিয়ে।","নাইট্রোজেন।","এডিস মশা।","স্ত্রী অ্যানোফিলিস মশা।"],"c":1},{"q":"পানির স্ফুটনাঙ্ক কত?","a":["কম্পিউটারের নির্দেশ নিয়ন্ত্রণ করতে।","স্কার্ভি।","১০০°C।","সালোকসংশ্লেষণ।"],"c":2},{"q":"পানির হিমাঙ্ক কত?","a":["০°C।","হিমোগ্লোবিন।","নিউটন।","অক্সিজেন।"],"c":0},{"q":"শব্দ কোন মাধ্যমে চলতে পারে না?","a":["H₂O।","মরুভূমির জাহাজ।","CPU।","শূন্যস্থানে।"],"c":3},{"q":"আলোর গতি সবচেয়ে বেশি কোথায়?","a":["নিউটন।","০°C।","শূন্যস্থানে।","Random Access Memory।"],"c":2},{"q":"বলের একক কী?","a":["নিউটন।","অক্সিজেন।","মরুভূমির জাহাজ।","Random Access Memory।"],"c":0},{"q":"শক্তির একক কী?","a":["জুল।","হৃৎপিণ্ড।","মরুভূমির জাহাজ।","অক্সিজেন।"],"c":0},{"q":"বিদ্যুৎ প্রবাহের একক কী?","a":["১০০°C।","এডিস মশা।","রিকেটস।","অ্যাম্পিয়ার।"],"c":3},{"q":"ভিটামিন C-এর অভাবে কোন রোগ হয়?","a":["এডিস মশা।","নাইট্রোজেন।","স্ত্রী অ্যানোফিলিস মশা।","স্কার্ভি।"],"c":3},{"q":"ভিটামিন D-এর অভাবে কোন রোগ হয়?","a":["নিউটন।","CPU।","বিশ্বব্যাপী কম্পিউটার নেটওয়ার্ক।","রিকেটস।"],"c":3},{"q":"ডেঙ্গু রোগ ছড়ায় কোন মশা?","a":["এডিস মশা।","নাইট্রোজেন।","যকৃত।","Artificial Intelligence।"],"c":0},{"q":"ম্যালেরিয়া রোগ ছড়ায় কোন মশা?","a":["৪টি।","বেশি করে গাছ লাগানো।","স্ত্রী অ্যানোফিলিস মশা।","৬টি।"],"c":2},{"q":"মাকড়সার কয়টি পা?","a":["বেশি করে গাছ লাগানো।","০°C।","১০০°C।","৮টি।"],"c":3},{"q":"পিঁপড়ার কয়টি পা?","a":["এডিস মশা।","বেশি করে গাছ লাগানো।","৬টি।","ত্বক।"],"c":2},{"q":"প্রজাপতির কয়টি ডানা?","a":["১০০°C।","রিকেটস।","হৃৎপিণ্ড।","৪টি।"],"c":3},{"q":"মাছ কী দিয়ে শ্বাস নেয়?","a":["ফুলকা দিয়ে।","ক্লোরোফিল।","লেখা ও তথ্য প্রবেশ করাতে।","Artificial Intelligence।"],"c":0},{"q":"পাখি কী দিয়ে উড়ে?","a":["Random Access Memory।","H₂O।","কার্বন ডাই-অক্সাইড।","ডানা দিয়ে।"],"c":3},{"q":"মৌমাছি কী তৈরি করে?","a":["১০০°C।","ধোঁয়া ও বর্জ্য।","স্ত্রী অ্যানোফিলিস মশা।","মধু।"],"c":3},{"q":"উটকে কী বলা হয়?","a":["০°C।","জুল।","হিমোগ্লোবিন।","মরুভূমির জাহাজ।"],"c":3},{"q":"হাতির নাককে কী বলে?","a":["৮টি।","স্কার্ভি।","ধোঁয়া ও বর্জ্য।","শুঁড়।"],"c":3},{"q":"কম্পিউটারের মস্তিষ্ক কী?","a":["কার্বন ডাই-অক্সাইড।","ক্লোরোফিল।","ইলেকট্রনিক চিঠি।","CPU।"],"c":3},{"q":"RAM-এর পূর্ণরূপ কী?","a":["শূন্যস্থানে।","স্কার্ভি।","স্ত্রী অ্যানোফিলিস মশা।","Random Access Memory।"],"c":3},{"q":"ROM-এর পূর্ণরূপ কী?","a":["৮টি।","Read Only Memory।","কম্পিউটারের নির্দেশ নিয়ন্ত্রণ করতে।","ক্লোরোফিল।"],"c":1},{"q":"কিবোর্ড কী কাজে লাগে?","a":["লেখা ও তথ্য প্রবেশ করাতে।","কম্পিউটারের নির্দেশ নিয়ন্ত্রণ করতে।","১০০°C।","নাইট্রোজেন।"],"c":0},{"q":"মাউস কী কাজে লাগে?","a":["কম্পিউটারের নির্দেশ নিয়ন্ত্রণ করতে।","৬টি।","যকৃত।","স্ত্রী অ্যানোফিলিস মশা।"],"c":0},{"q":"ইন্টারনেট কী?","a":["২০৬টি।","বেশি করে গাছ লাগানো।","বিশ্বব্যাপী কম্পিউটার নেটওয়ার্ক।","১০০°C।"],"c":2},{"q":"AI-এর পূর্ণরূপ কী?","a":["Artificial Intelligence।","বেশি করে গাছ লাগানো।","অক্সিজেন।","শুঁড়।"],"c":0},{"q":"ই-মেইল কী?","a":["Random Access Memory।","২০৬টি।","ইলেকট্রনিক চিঠি।","৮টি।"],"c":2},{"q":"পরিবেশ দূষণের একটি কারণ কী?","a":["কার্বন ডাই-অক্সাইড।","মরুভূমির জাহাজ।","শুঁড়।","ধোঁয়া ও বর্জ্য।"],"c":3},{"q":"পরিবেশ রক্ষার একটি উপায় কী?","a":["বেশি করে গাছ লাগানো।","৪টি।","Artificial Intelligence।","ধোঁয়া ও বর্জ্য।"],"c":0}],"6":[{"q":"ভাষার মূল উপাদান কী?","a":["ধ্বনি।","বিশেষণ।","যে পদ দ্বারা ব্যক্তি, বস্তু, স্থান, গুণ বা ভাবের নাম বোঝায়।","অনুজ্ঞাসূচক বাক্য।"],"c":0},{"q":"বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?","a":["১১টি।","পুরাঘটিত অতীত কাল।","উদ্দেশ্য ও বিধেয়।","বিশেষ্য পদের পরিবর্তে ব্যবহৃত হওয়া।"],"c":0},{"q":"বাংলা বর্ণমালায় ব্যঞ্জনবর্ণ কয়টি?","a":["অ।","প্রশ্নবোধক বাক্য।","৩৯টি।","ক্রিয়াপদ।"],"c":2},{"q":"ধ্বনির লিখিত রূপকে কী বলে?","a":["পূর্ণিমা।","বর্ণ।","মেঘনাদবধ কাব্য।","অবিবেচক।"],"c":1},{"q":"অর্থপূর্ণ ধ্বনি বা ধ্বনিসমষ্টিকে কী বলে?","a":["কৃতজ্ঞ।","শব্দ।","৩৯টি।","১১টি।"],"c":1},{"q":"বাক্যের প্রধান দুটি অংশ কী?","a":["উদ্দেশ্য ও বিধেয়।","ঈশ্বরচন্দ্র বিদ্যাসাগরকে।","মাইকেল মধুসূদন দত্ত।","কৃতজ্ঞ।"],"c":0},{"q":"বিশেষ্য পদ কাকে বলে?","a":["মাইকেল মধুসূদন দত্ত।","সাধারণ বর্তমান কাল।","যে পদ দ্বারা ব্যক্তি, বস্তু, স্থান, গুণ বা ভাবের নাম বোঝায়।","ক্রিয়াপদ।"],"c":2},{"q":"সর্বনাম পদের কাজ কী?","a":["কাজী নজরুল ইসলাম।","১১টি।","যে পদ দ্বারা ব্যক্তি, বস্তু, স্থান, গুণ বা ভাবের নাম বোঝায়।","বিশেষ্য পদের পরিবর্তে ব্যবহৃত হওয়া।"],"c":3},{"q":"‘সুন্দর ফুল’—এখানে সুন্দর কোন পদ?","a":["পূর্ণিমা।","বর্ণ।","সাধারণ বর্তমান কাল।","বিশেষণ।"],"c":3},{"q":"‘রহিম দ্রুত হাঁটে’—এখানে দ্রুত কোন পদ?","a":["অ।","সাধারণ বর্তমান কাল।","ধাতু।","ক্রিয়াবিশেষণ।"],"c":3},{"q":"ক্রিয়ার মূল অংশকে কী বলে?","a":["দুর্লভ।","কাজী নজরুল ইসলাম।","ধাতু।","অনুজ্ঞাসূচক বাক্য।"],"c":2},{"q":"‘অসৎ’ শব্দে উপসর্গ কোনটি?","a":["অ।","বিশেষণ।","১১টি।","অবনতি।"],"c":0},{"q":"‘মানবতা’ শব্দে প্রত্যয় কোনটি?","a":["১১টি।","তা।","কৃতজ্ঞ।","উদ্দেশ্য ও বিধেয়।"],"c":1},{"q":"‘বিদ্যা + আলয়’ মিলে কী হয়?","a":["বিদ্যালয়।","ধাতু।","বিশেষণ।","বর্ণ।"],"c":0},{"q":"‘মহা + ঋষি’ মিলে কী হয়?","a":["মহর্ষি।","অবনতি।","তা।","ক্রিয়াবিশেষণ।"],"c":0},{"q":"যে উপকারীর উপকার স্বীকার করে তাকে কী বলে?","a":["এক কাজে দুই উদ্দেশ্য পূরণ করা।","বিদ্যালয়।","বর্ণ।","কৃতজ্ঞ।"],"c":3},{"q":"যে ভবিষ্যৎ চিন্তা না করে কাজ করে তাকে কী বলে?","a":["তা।","পূর্ণিমা।","অবিবেচক।","অ।"],"c":2},{"q":"‘অমাবস্যা’ শব্দের বিপরীত অর্থবোধক শব্দ কী?","a":["৩৯টি।","পূর্ণিমা।","ঈশ্বরচন্দ্র বিদ্যাসাগরকে।","উদ্দেশ্য ও বিধেয়।"],"c":1},{"q":"‘উন্নতি’ শব্দের বিপরীত শব্দ কী?","a":["রবীন্দ্রনাথ ঠাকুর।","ভয়হীন।","বিশেষণ।","অবনতি।"],"c":3},{"q":"‘আকাশ-কুসুম’ বাগধারার অর্থ কী?","a":["অ।","কাজী নজরুল ইসলাম।","অবাস্তব কল্পনা।","বিশেষণ।"],"c":2},{"q":"‘এক ঢিলে দুই পাখি মারা’ অর্থ কী?","a":["তা।","এক কাজে দুই উদ্দেশ্য পূরণ করা।","যে পদ দ্বারা ব্যক্তি, বস্তু, স্থান, গুণ বা ভাবের নাম বোঝায়।","কৃতজ্ঞ।"],"c":1},{"q":"‘নাচতে না জানলে উঠান বাঁকা’ অর্থ কী?","a":["বিদ্যালয়।","কাজী নজরুল ইসলাম।","দুর্লভ।","নিজের অযোগ্যতার দোষ অন্যের ওপর চাপানো।"],"c":3},{"q":"যে পদ দ্বারা কাজ করা বোঝায় তাকে কী বলে?","a":["ক্রিয়াপদ।","জীবনানন্দ দাশ।","ধ্বনি।","১১টি।"],"c":0},{"q":"বাংলা গদ্যের জনক কাকে বলা হয়?","a":["জসীমউদ্দীনকে।","ঈশ্বরচন্দ্র বিদ্যাসাগরকে।","পুরাঘটিত অতীত কাল।","বর্ণ।"],"c":1},{"q":"বাংলা সাহিত্যের প্রথম সার্থক মহাকাব্য কোনটি?","a":["মেঘনাদবধ কাব্য।","কাজী নজরুল ইসলাম।","বিশেষণ।","১১টি।"],"c":0},{"q":"মেঘনাদবধ কাব্যের রচয়িতা কে?","a":["ঈশ্বরচন্দ্র বিদ্যাসাগরকে।","মাইকেল মধুসূদন দত্ত।","১১টি।","প্রশ্নবোধক বাক্য।"],"c":1},{"q":"‘সোনার তরী’ কাব্যের রচয়িতা কে?","a":["ক্রিয়াপদ।","বর্ণ।","বিদ্যালয়।","রবীন্দ্রনাথ ঠাকুর।"],"c":3},{"q":"‘বিদ্রোহী’ কবিতার কবি কে?","a":["বিশেষণ।","ক্রিয়াপদ।","কাজী নজরুল ইসলাম।","সামান্য জ্ঞান নিয়ে কাজ করলে ভুল বা বিপদ ঘটতে পারে।"],"c":2},{"q":"‘পল্লীকবি’ কাকে বলা হয়?","a":["বিশেষ্য পদের পরিবর্তে ব্যবহৃত হওয়া।","জসীমউদ্দীনকে।","উদ্দেশ্য ও বিধেয়।","অন্যের উপকার করা।"],"c":1},{"q":"‘বনলতা সেন’ কবিতার কবি কে?","a":["অবিবেচক।","জীবনানন্দ দাশ।","উদ্দেশ্য ও বিধেয়।","ধাতু।"],"c":1},{"q":"যে বাক্যে প্রশ্ন করা হয় তাকে কী বলে?","a":["অবাস্তব কল্পনা।","বিশেষ্য পদের পরিবর্তে ব্যবহৃত হওয়া।","প্রশ্নবোধক বাক্য।","অনুজ্ঞাসূচক বাক্য।"],"c":2},{"q":"যে বাক্যে আদেশ বা অনুরোধ প্রকাশ পায় তাকে কী বলে?","a":["সাধারণ বর্তমান কাল।","ভয়হীন।","বর্ণ।","অনুজ্ঞাসূচক বাক্য।"],"c":3},{"q":"‘সে স্কুলে যায়’—বাক্যটি কোন কালের?","a":["অ।","ধ্বনি।","সাধারণ বর্তমান কাল।","ক্রিয়াপদ।"],"c":2},{"q":"‘আমি বই পড়েছিলাম’—কোন কাল?","a":["শব্দ।","দেশপ্রেমিক।","পুরাঘটিত অতীত কাল।","দুর্লভ।"],"c":2},{"q":"‘দুর্জয়’ শব্দের অর্থ কী?","a":["জীবনানন্দ দাশ।","দেশপ্রেমিক।","যাকে জয় করা কঠিন।","কৃতজ্ঞ।"],"c":2},{"q":"‘নির্ভীক’ শব্দের অর্থ কী?","a":["ঈশ্বরচন্দ্র বিদ্যাসাগরকে।","দুর্লভ।","সাধারণ বর্তমান কাল।","ভয়হীন।"],"c":3},{"q":"‘পরোপকার’ শব্দের অর্থ কী?","a":["অবনতি।","অ।","জসীমউদ্দীনকে।","অন্যের উপকার করা।"],"c":3},{"q":"‘যা সহজে পাওয়া যায় না’—এক কথায় কী?","a":["ক্রিয়াপদ।","পূর্ণিমা।","দুর্লভ।","উদ্দেশ্য ও বিধেয়।"],"c":2},{"q":"‘যিনি দেশকে ভালোবাসেন’—এক কথায় কী?","a":["নিজের অযোগ্যতার দোষ অন্যের ওপর চাপানো।","ধ্বনি।","অন্যের উপকার করা।","দেশপ্রেমিক।"],"c":3},{"q":"‘অল্প বিদ্যা ভয়ংকরী’ প্রবাদটির অর্থ কী?","a":["ধাতু।","এক কাজে দুই উদ্দেশ্য পূরণ করা।","বিদ্যালয়।","সামান্য জ্ঞান নিয়ে কাজ করলে ভুল বা বিপদ ঘটতে পারে।"],"c":3},{"q":"What is an abstract noun?","a":["A noun that names a group of people, animals or things.","A word that joins words, phrases or sentences.","Mice.","A noun that names an idea, quality or feeling."],"c":3},{"q":"What is a collective noun?","a":["A noun that names a group of people, animals or things.","Mice.","Reject.","Don’t."],"c":0},{"q":"What is the plural of “Mouse”?","a":["A word that joins words, phrases or sentences.","Taught.","Mice.","Quickly."],"c":2},{"q":"What is the plural of “Ox”?","a":["The.","Oxen.","Fly.","At."],"c":1},{"q":"What is the past form of “Teach”?","a":["An.","Leaves.","Taught.","He does not play football."],"c":2},{"q":"What is the past participle of “Go”?","a":["Gone.","Defeat.","Can’t.","A noun that names an idea, quality or feeling."],"c":0},{"q":"What is the comparative degree of “Bad”?","a":["Clever.","Worse.","Don’t.","Selfish."],"c":1},{"q":"What is the superlative degree of “Little”?","a":["Least.","Caught.","Can’t.","Leaves."],"c":0},{"q":"What is the opposite of “Generous”?","a":["Beautiful.","Don’t.","Decide.","Selfish."],"c":3},{"q":"What is the synonym of “Intelligent”?","a":["Caught.","He does not play football.","Clever.","A word that expresses sudden feelings or emotions."],"c":2},{"q":"What is a preposition?","a":["A noun that names a group of people, animals or things.","Rice.","A word that shows the relationship of a noun or pronoun to another word.","A noun that names an idea, quality or feeling."],"c":2},{"q":"What is a conjunction?","a":["A word that joins words, phrases or sentences.","Brought.","Past perfect tense.","Defeat."],"c":0},{"q":"What is an interjection?","a":["A noun that names an idea, quality or feeling.","A word that shows the relationship of a noun or pronoun to another word.","Brought.","A word that expresses sudden feelings or emotions."],"c":3},{"q":"Fill in the blank: He is good ___ English.","a":["Is she a student?","Since.","At.","Selfish."],"c":2},{"q":"Fill in the blank: She has lived here ___ 2020.","a":["Oxen.","He does not play football.","A word that joins words, phrases or sentences.","Since."],"c":3},{"q":"Fill in the blank: I have been waiting ___ two hours.","a":["For.","Brought.","Present continuous tense.","The boy."],"c":0},{"q":"Choose the correct article: He is ___ honest man.","a":["Brought.","Fly.","Don’t.","An."],"c":3},{"q":"Choose the correct article: The sun rises in ___ east.","a":["The.","Least.","Caught.","Beautiful."],"c":0},{"q":"What is the past tense of “Bring”?","a":["Brought.","A noun that names a group of people, animals or things.","Careful.","Taught."],"c":0},{"q":"What is the past tense of “Catch”?","a":["Since.","Leaves.","Caught.","A noun that names a group of people, animals or things."],"c":2},{"q":"Change into negative: “He plays football.”","a":["Don’t.","He does not play football.","Fly.","A word that expresses sudden feelings or emotions."],"c":1},{"q":"Change into interrogative: “She is a student.”","a":["Worse.","Is she a student?","Oxen.","Caught."],"c":1},{"q":"What is the opposite of “Victory”?","a":["Defeat.","An.","The boy.","Can’t."],"c":0},{"q":"What is the synonym of “Rapid”?","a":["Least.","For.","A word that joins words, phrases or sentences.","Fast."],"c":3},{"q":"What is the noun form of “Beautiful”?","a":["The.","Beauty.","Reject.","Oxen."],"c":1},{"q":"What is the adjective form of “Care”?","a":["He does not play football.","Taught.","Rice.","Careful."],"c":3},{"q":"What is the adverb form of “Quick”?","a":["Fly.","Gone.","Selfish.","Quickly."],"c":3},{"q":"What is the verb form of “Decision”?","a":["Decide.","Fly.","Careful.","Selfish."],"c":0},{"q":"Identify the verb: “Birds fly in the sky.”","a":["Fly.","Mice.","At.","Taught."],"c":0},{"q":"Identify the adjective: “It is a beautiful garden.”","a":["Beautiful.","Careful.","Rice.","The boy."],"c":0},{"q":"What is the subject in “The boy reads a book”?","a":["At.","Careful.","The boy.","Beauty."],"c":2},{"q":"What is the object in “Rina eats rice”?","a":["Clever.","A noun that names an idea, quality or feeling.","Rice.","Women."],"c":2},{"q":"What is the contraction of “Do not”?","a":["Present continuous tense.","Is she a student?","Women.","Don’t."],"c":3},{"q":"What is the contraction of “Cannot”?","a":["Can’t.","Leaves.","A word that shows the relationship of a noun or pronoun to another word.","Mice."],"c":0},{"q":"What is the opposite of “Accept”?","a":["Least.","Reject.","A noun that names a group of people, animals or things.","The."],"c":1},{"q":"What is the synonym of “Begin”?","a":["Selfish.","Rice.","A noun that names an idea, quality or feeling.","Start."],"c":3},{"q":"Make the plural: “Leaf”.","a":["At.","Gone.","Leaves.","Brought."],"c":2},{"q":"Make the plural: “Woman”.","a":["Defeat.","Gone.","Women.","A noun that names a group of people, animals or things."],"c":2},{"q":"Which tense is used in “They are playing”?","a":["For.","Present continuous tense.","Taught.","Selfish."],"c":1},{"q":"Which tense is used in “I had finished my work”?","a":["Past perfect tense.","Taught.","Rice.","A word that joins words, phrases or sentences."],"c":0},{"q":"৩৬ ও ৪৮-এর গ.সা.গু কত?","a":["১২।","৯০°।","৭২।","১৬০ টাকা।"],"c":0},{"q":"২৪ ও ৩৬-এর ল.সা.গু কত?","a":["৭২।","১০০০ লিটার।","১০।","৬/৭।"],"c":0},{"q":"৫/৬ + ৭/১২ = কত?","a":["২০।","৬।","১৭/১২ বা ১ ৫/১২।","না।"],"c":2},{"q":"৭/৮ − ১/৪ = কত?","a":["৬/৭।","৩২।","৫/৮।","১০।"],"c":2},{"q":"৩/৫ × ১০/৯ = কত?","a":["২০।","২/৩।","৫/৮।","১৬২ বর্গ সেমি।"],"c":1},{"q":"৪/৭ ÷ ২/৩ = কত?","a":["১৫০ মিনিট।","৪০০ টাকা।","৮।","৬/৭।"],"c":3},{"q":"৪৮০-এর ১৫% কত?","a":["৭২।","২০।","১৭/১২ বা ১ ৫/১২।","১২।"],"c":0},{"q":"৮০০ টাকার ১২.৫% কত?","a":["১০০ টাকা।","১৫/৪।","৬৪ মিটার।","না।"],"c":0},{"q":"০.১২৫-কে সাধারণ ভগ্নাংশে প্রকাশ করো।","a":["১/৮।","১, ২, ৩, ৪, ৬, ১২।","১০,০০০ বর্গমিটার।","২০।"],"c":0},{"q":"৩.৭৫-কে সাধারণ ভগ্নাংশে প্রকাশ করো।","a":["৬৪ মিটার।","৪০০ টাকা।","৩৬০°।","১৫/৪।"],"c":3},{"q":"২.৪ × ১.৫ = কত?","a":["১৫/৪।","৫২৫০ গ্রাম।","১৬২ বর্গ সেমি।","৩.৬।"],"c":3},{"q":"৭.২ ÷ ০.৬ = কত?","a":["১২।","২২৫।","৮।","৯০°।"],"c":0},{"q":"১৫, ২০ ও ২৫-এর গড় কত?","a":["২০।","৬০।","১২।","১, ২, ৩, ৪, ৬, ১২।"],"c":0},{"q":"৫টি সংখ্যার গড় ১২ হলে তাদের যোগফল কত?","a":["৮।","২২৫ বর্গ সেমি।","২০ ও ৩০।","৬০।"],"c":3},{"q":"একটি সংখ্যার ৪ গুণ ১৪৪ হলে সংখ্যাটি কত?","a":["৯০°।","২০ ও ৩০।","৩৬।","৮টি।"],"c":2},{"q":"৩x + ৭ = ২৫ হলে x-এর মান কত?","a":["২০ ও ৩০।","১০০০ লিটার।","১২।","৬।"],"c":3},{"q":"৫x − ১০ = ৩০ হলে x কত?","a":["৮।","৮টি।","৩.৬।","২২৫।"],"c":0},{"q":"একটি বর্গের বাহু ১২ সেমি হলে পরিসীমা কত?","a":["৪৮ সেমি।","৬/৭।","৩৬০°।","৪০০ টাকা।"],"c":0},{"q":"একটি বর্গের বাহু ১৫ সেমি হলে ক্ষেত্রফল কত?","a":["১৬০ টাকা।","২২৫ বর্গ সেমি।","১৬২ বর্গ সেমি।","১০০ টাকা।"],"c":1},{"q":"দৈর্ঘ্য ১৮ সেমি ও প্রস্থ ৯ সেমি হলে আয়তক্ষেত্রের ক্ষেত্রফল কত?","a":["১৫/৪।","১৬২ বর্গ সেমি।","৩৬০°।","২।"],"c":1},{"q":"দৈর্ঘ্য ২০ মিটার ও প্রস্থ ১২ মিটার হলে আয়তক্ষেত্রের পরিসীমা কত?","a":["৫২৫০ গ্রাম।","৬৪ মিটার।","১০।","২২৫।"],"c":1},{"q":"ত্রিভুজের তিন কোণের সমষ্টি কত?","a":["৪৮ সেমি।","না।","১৮০°।","৩৬০°।"],"c":2},{"q":"সমকোণের পরিমাণ কত ডিগ্রি?","a":["৫/৮।","৯০°।","১০,০০০ বর্গমিটার।","৫২৫০ গ্রাম।"],"c":1},{"q":"সরল কোণের পরিমাণ কত?","a":["৩.৬।","২২৫।","১২।","১৮০°।"],"c":3},{"q":"পূর্ণ কোণের পরিমাণ কত?","a":["২২৫ বর্গ সেমি।","৩৬০°।","৩.৬।","৬।"],"c":1},{"q":"১ হেক্টর সমান কত বর্গমিটার?","a":["১০।","১৮০°।","১০,০০০ বর্গমিটার।","১৫/৪।"],"c":2},{"q":"১ ঘনমিটার সমান কত লিটার?","a":["২০।","১০০০ লিটার।","১০,০০০ বর্গমিটার।","১৭/১২ বা ১ ৫/১২।"],"c":1},{"q":"২ ঘণ্টা ৩০ মিনিট সমান কত মিনিট?","a":["৯০°।","৩.৬।","৬৪ মিটার।","১৫০ মিনিট।"],"c":3},{"q":"৫ কেজি ২৫০ গ্রাম সমান কত গ্রাম?","a":["৫২৫০ গ্রাম।","১০,০০০ বর্গমিটার।","২০ ও ৩০।","১০।"],"c":0},{"q":"১ থেকে ২০ পর্যন্ত মৌলিক সংখ্যা কয়টি?","a":["৩.৬।","৮টি।","৬৪ মিটার।","৪০০ টাকা।"],"c":1},{"q":"ক্ষুদ্রতম মৌলিক সংখ্যা কোনটি?","a":["৬০।","২।","২০ ও ৩০।","১/৮।"],"c":1},{"q":"১ কি মৌলিক সংখ্যা?","a":["না।","৩২।","৬।","৮টি।"],"c":0},{"q":"১২-এর সব গুণনীয়ক লেখো।","a":["৬/৭।","১, ২, ৩, ৪, ৬, ১২।","১০০ টাকা।","৬৪ মিটার।"],"c":1},{"q":"২⁵-এর মান কত?","a":["১, ২, ৩, ৪, ৬, ১২।","৮টি।","৬০।","৩২।"],"c":3},{"q":"১৫-এর বর্গ কত?","a":["২২৫।","২২৫ বর্গ সেমি।","৬।","১২।"],"c":0},{"q":"১৪৪-এর বর্গমূল কত?","a":["১/৮।","১২।","১৫০ মিনিট।","৪৮ সেমি।"],"c":1},{"q":"১০০০-এর ০.০১ অংশ কত?","a":["১০০ টাকা।","৮টি।","১০।","৬/৭।"],"c":2},{"q":"২:৩ অনুপাতে দুটি সংখ্যার যোগফল ৫০ হলে সংখ্যা দুটি কত?","a":["১/৮।","২০ ও ৩০।","৭২।","২।"],"c":1},{"q":"৫টি কলমের দাম ১০০ টাকা হলে ৮টি কলমের দাম কত?","a":["১/৮।","২/৩।","১৬০ টাকা।","৩৬।"],"c":2},{"q":"৫০০ টাকার পণ্যে ২০% ছাড় দিলে বিক্রয়মূল্য কত?","a":["৪০০ টাকা।","১০০০ লিটার।","২২৫ বর্গ সেমি।","৩৬০°।"],"c":0},{"q":"জীবদেহের গঠন ও কাজের একক কী?","a":["কোষ।","প্রতিফলন।","পত্ররন্ধ্র দিয়ে।","মাইটোকন্ড্রিয়াকে।"],"c":0},{"q":"কোষের নিয়ন্ত্রণকেন্দ্র কোনটি?","a":["নিউক্লিয়াস বা কেন্দ্রক।","না।","যকৃৎ।","উৎপাদক বা সবুজ উদ্ভিদ।"],"c":0},{"q":"উদ্ভিদ কোষে কোন অঙ্গাণু খাদ্য তৈরি করে?","a":["বৃক্ক বা কিডনি।","ক্লোরোপ্লাস্ট।","জাইলেম।","ফ্লোয়েম।"],"c":1},{"q":"কোষের শক্তিঘর বলা হয় কাকে?","a":["বস্তুকে পৃথিবীর কেন্দ্রের দিকে আকর্ষণ করে।","শ্বেত রক্তকণিকা।","নিউক্লিয়াস বা কেন্দ্রক।","মাইটোকন্ড্রিয়াকে।"],"c":3},{"q":"সালোকসংশ্লেষণের জন্য কী কী প্রয়োজন?","a":["সোডিয়াম ক্লোরাইড।","সূর্যালোক, পানি, কার্বন ডাই-অক্সাইড ও ক্লোরোফিল।","মাইটোকন্ড্রিয়াকে।","পত্ররন্ধ্র দিয়ে।"],"c":1},{"q":"উদ্ভিদের মূলের প্রধান কাজ কী?","a":["অক্সিজেন।","যকৃৎ।","মাটি থেকে পানি ও খনিজ লবণ শোষণ করা।","সূর্যের ক্ষতিকর অতিবেগুনি রশ্মি থেকে।"],"c":2},{"q":"উদ্ভিদের পাতায় গ্যাসের আদান-প্রদান হয় কোন ছিদ্র দিয়ে?","a":["সূর্যালোক, পানি, কার্বন ডাই-অক্সাইড ও ক্লোরোফিল।","চারটি।","মাইটোকন্ড্রিয়াকে।","পত্ররন্ধ্র দিয়ে।"],"c":3},{"q":"উদ্ভিদের পানি পরিবহন করে কোন কলা?","a":["জাইলেম।","H₂O।","ওয়াট।","ত্বক।"],"c":0},{"q":"উদ্ভিদের খাদ্য পরিবহন করে কোন কলা?","a":["হিমোগ্লোবিন।","ক্ষুদ্রান্ত্র।","ফ্লোয়েম।","সাধারণত কঠিন মাধ্যমে।"],"c":2},{"q":"রক্তের লাল রঙের জন্য দায়ী পদার্থ কী?","a":["হিমোগ্লোবিন।","চারটি।","অক্সিজেন।","সোডিয়াম ক্লোরাইড।"],"c":0},{"q":"রক্ত জমাট বাঁধতে সাহায্য করে কোন কণিকা?","a":["প্রতিফলন।","জুল।","অণুচক্রিকা।","পৃথিবীর অক্ষের হেলানো অবস্থায় সূর্যকে কেন্দ্র করে পরিক্রমণ।"],"c":2},{"q":"শরীরে রোগ প্রতিরোধে সাহায্য করে কোন রক্তকণিকা?","a":["জুল।","যকৃৎ।","প্রতিসরণ।","শ্বেত রক্তকণিকা।"],"c":3},{"q":"মানুষের হৃদপিণ্ডে কয়টি প্রকোষ্ঠ রয়েছে?","a":["পৃথিবীর অক্ষের হেলানো অবস্থায় সূর্যকে কেন্দ্র করে পরিক্রমণ।","চারটি।","ত্বক।","NaCl।"],"c":1},{"q":"মানুষের দেহের সবচেয়ে বড় অঙ্গ কোনটি?","a":["ত্বক।","H₂O।","বস্তুকে পৃথিবীর কেন্দ্রের দিকে আকর্ষণ করে।","যকৃৎ।"],"c":0},{"q":"মানুষের দেহের সবচেয়ে বড় অভ্যন্তরীণ অঙ্গ কোনটি?","a":["কার্বন ডাই-অক্সাইড।","যকৃৎ।","H₂O।","পত্ররন্ধ্র দিয়ে।"],"c":1},{"q":"খাদ্য হজমের প্রধান স্থান কোনটি?","a":["ক্ষুদ্রান্ত্র।","সূর্যালোক, পানি, কার্বন ডাই-অক্সাইড ও ক্লোরোফিল।","প্রতিফলন।","প্রতিসরণ।"],"c":0},{"q":"মানবদেহে রক্ত পরিশোধন করে কোন অঙ্গ?","a":["ক্লোরোপ্লাস্ট।","উৎপাদক বা সবুজ উদ্ভিদ।","৭।","বৃক্ক বা কিডনি।"],"c":3},{"q":"শ্বাস নেওয়ার সময় কোন গ্যাস গ্রহণ করি?","a":["প্রতি সেকেন্ডে ৩ লক্ষ কিলোমিটার।","ক্লোরোপ্লাস্ট।","অক্সিজেন।","হিমোগ্লোবিন।"],"c":2},{"q":"শ্বাস ছাড়ার সময় প্রধানত কোন গ্যাস বেশি বের হয়?","a":["প্রতিফলন।","CO₂।","কার্বন ডাই-অক্সাইড।","H₂O।"],"c":2},{"q":"পানির রাসায়নিক সংকেত কী?","a":["CO₂।","সোডিয়াম ক্লোরাইড।","H₂O।","বস্তুকে পৃথিবীর কেন্দ্রের দিকে আকর্ষণ করে।"],"c":2},{"q":"কার্বন ডাই-অক্সাইডের রাসায়নিক সংকেত কী?","a":["CO₂।","পৃথিবীর অক্ষের হেলানো অবস্থায় সূর্যকে কেন্দ্র করে পরিক্রমণ।","যকৃৎ।","কার্বন ডাই-অক্সাইড।"],"c":0},{"q":"সাধারণ লবণের রাসায়নিক নাম কী?","a":["ওয়াট।","বৃক্ক বা কিডনি।","৭।","সোডিয়াম ক্লোরাইড।"],"c":3},{"q":"সাধারণ লবণের সংকেত কী?","a":["পত্ররন্ধ্র দিয়ে।","কার্বন ডাই-অক্সাইড।","NaCl।","নিউটন।"],"c":2},{"q":"বিশুদ্ধ পানির pH মান কত?","a":["না।","৭।","সোডিয়াম ক্লোরাইড।","ক্লোরোপ্লাস্ট।"],"c":1},{"q":"অম্লের pH মান সাধারণত কতের কম?","a":["৭-এর কম।","সূর্যের ক্ষতিকর অতিবেগুনি রশ্মি থেকে।","প্রতিসরণ।","ক্ষুদ্রান্ত্র।"],"c":0},{"q":"ক্ষারের pH মান সাধারণত কতের বেশি?","a":["উৎপাদক বা সবুজ উদ্ভিদ।","H₂O।","হিমোগ্লোবিন।","৭-এর বেশি।"],"c":3},{"q":"বলের SI একক কী?","a":["অ্যাম্পিয়ার।","CO₂।","নিউটন।","ত্বক।"],"c":2},{"q":"কাজের SI একক কী?","a":["ওয়াট।","সোডিয়াম ক্লোরাইড।","জুল।","সূর্যালোক, পানি, কার্বন ডাই-অক্সাইড ও ক্লোরোফিল।"],"c":2},{"q":"ক্ষমতার SI একক কী?","a":["ওয়াট।","অ্যাম্পিয়ার।","সাধারণত কঠিন মাধ্যমে।","জুল।"],"c":0},{"q":"তড়িৎ প্রবাহের SI একক কী?","a":["সূর্যের ক্ষতিকর অতিবেগুনি রশ্মি থেকে।","অণুচক্রিকা।","৭-এর বেশি।","অ্যাম্পিয়ার।"],"c":3},{"q":"আলোর বেগ প্রায় কত?","a":["প্রতি সেকেন্ডে ৩ লক্ষ কিলোমিটার।","কোষ।","কার্বন ডাই-অক্সাইড।","প্রতিসরণ।"],"c":0},{"q":"শব্দ কি শূন্যস্থানে চলতে পারে?","a":["সাধারণত কঠিন মাধ্যমে।","প্রতিসরণ।","৭-এর বেশি।","না।"],"c":3},{"q":"শব্দের বেগ কোন মাধ্যমে সবচেয়ে বেশি?","a":["পৃথিবীর নিজ অক্ষে আবর্তন।","মাইটোকন্ড্রিয়াকে।","সাধারণত কঠিন মাধ্যমে।","প্রতি সেকেন্ডে ৩ লক্ষ কিলোমিটার।"],"c":2},{"q":"আলো এক মাধ্যম থেকে অন্য মাধ্যমে গেলে দিক পরিবর্তন করাকে কী বলে?","a":["প্রতিসরণ।","ওয়াট।","কোষ।","সূর্যালোক, পানি, কার্বন ডাই-অক্সাইড ও ক্লোরোফিল।"],"c":0},{"q":"আলো কোনো পৃষ্ঠে বাধা পেয়ে ফিরে আসাকে কী বলে?","a":["প্রতিফলন।","কোষ।","পৃথিবীর নিজ অক্ষে আবর্তন।","অ্যাম্পিয়ার।"],"c":0},{"q":"পৃথিবীর মাধ্যাকর্ষণ বল কী করে?","a":["বস্তুকে পৃথিবীর কেন্দ্রের দিকে আকর্ষণ করে।","মাইটোকন্ড্রিয়াকে।","নিউক্লিয়াস বা কেন্দ্রক।","সোডিয়াম ক্লোরাইড।"],"c":0},{"q":"দিন ও রাত হওয়ার কারণ কী?","a":["বৃক্ক বা কিডনি।","বস্তুকে পৃথিবীর কেন্দ্রের দিকে আকর্ষণ করে।","পৃথিবীর নিজ অক্ষে আবর্তন।","ক্ষুদ্রান্ত্র।"],"c":2},{"q":"ঋতু পরিবর্তনের প্রধান কারণ কী?","a":["চারটি।","পৃথিবীর নিজ অক্ষে আবর্তন।","পৃথিবীর অক্ষের হেলানো অবস্থায় সূর্যকে কেন্দ্র করে পরিক্রমণ।","অণুচক্রিকা।"],"c":2},{"q":"ওজোন স্তর আমাদের কী থেকে রক্ষা করে?","a":["সূর্যের ক্ষতিকর অতিবেগুনি রশ্মি থেকে।","উৎপাদক বা সবুজ উদ্ভিদ।","শ্বেত রক্তকণিকা।","পৃথিবীর নিজ অক্ষে আবর্তন।"],"c":0},{"q":"খাদ্যশৃঙ্খলের প্রথম স্তরে সাধারণত কারা থাকে?","a":["মাইটোকন্ড্রিয়াকে।","অণুচক্রিকা।","উৎপাদক বা সবুজ উদ্ভিদ।","৭-এর কম।"],"c":2},{"q":"বাংলাদেশের স্বাধীনতা দিবস কবে?","a":["২৬ মার্চ।","১৬ ডিসেম্বর।","World Wide Web।","অস্ট্রেলিয়া।"],"c":0},{"q":"বাংলাদেশের বিজয় দিবস কবে?","a":["১৬ ডিসেম্বর।","রবীন্দ্রনাথ ঠাকুর।","রয়েল বেঙ্গল টাইগার।","চাঁদ।"],"c":0},{"q":"বাংলাদেশের সংবিধান কার্যকর হয় কবে?","a":["জেনারেল এম. এ. জি. ওসমানী।","১৬ ডিসেম্বর ১৯৭২।","২৬ মার্চ।","World Health Organization।"],"c":1},{"q":"বাংলাদেশের জাতীয় ফুল কী?","a":["প্রশান্ত মহাসাগর।","World Wide Web।","১৬ ডিসেম্বর ১৯৭২।","শাপলা।"],"c":3},{"q":"বাংলাদেশের জাতীয় ফল কী?","a":["ভোলা দ্বীপ।","কাঁঠাল।","সুন্দরবন।","World Health Organization।"],"c":1},{"q":"বাংলাদেশের জাতীয় মাছ কী?","a":["সাভারে।","বিট (Bit)।","ইলিশ।","CPU-কে।"],"c":2},{"q":"বাংলাদেশের জাতীয় পশু কী?","a":["প্রায় ৯ মাস।","এশিয়া।","০ ও ১।","রয়েল বেঙ্গল টাইগার।"],"c":3},{"q":"বাংলাদেশের জাতীয় পাখি কী?","a":["শাপলা।","দোয়েল।","প্রায় ৩৬৫ দিন ৬ ঘণ্টা।","সুন্দরবন।"],"c":1},{"q":"বাংলাদেশের জাতীয় কবি কে?","a":["বুধ।","বৃহস্পতি।","সাভারে।","কাজী নজরুল ইসলাম।"],"c":3},{"q":"বাংলাদেশের জাতীয় সংগীতের রচয়িতা কে?","a":["রয়েল বেঙ্গল টাইগার।","রবীন্দ্রনাথ ঠাকুর।","নিউইয়র্ক, যুক্তরাষ্ট্র।","United Nations Educational, Scientific and Cultural Organization।"],"c":1},{"q":"বাংলাদেশের জাতীয় সংগীতের প্রথম দশ লাইন কী নামে পরিচিত?","a":["১৬ ডিসেম্বর।","‘আমার সোনার বাংলা’ গানের প্রথম দশ লাইন জাতীয় সংগীত।","মঙ্গল।","ঢাকা মেডিকেল কলেজের কাছে, ঢাকায়।"],"c":1},{"q":"বাংলাদেশের মুক্তিযুদ্ধ কত মাস স্থায়ী হয়েছিল?","a":["শনি।","০ ও ১।","শাপলা।","প্রায় ৯ মাস।"],"c":3},{"q":"বাংলাদেশের মুক্তিযুদ্ধের সর্বাধিনায়ক কে ছিলেন?","a":["জেনারেল এম. এ. জি. ওসমানী।","চাঁদ।","শনি।","২৬ মার্চ।"],"c":0},{"q":"বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায় অবস্থিত?","a":["২৬ মার্চ।","শনি।","সাভারে।","CPU-কে।"],"c":2},{"q":"কেন্দ্রীয় শহীদ মিনার কোথায় অবস্থিত?","a":["এশিয়া।","সুন্দরবন।","ঢাকা মেডিকেল কলেজের কাছে, ঢাকায়।","১৯৪৫ সালে।"],"c":2},{"q":"বাংলাদেশের বৃহত্তম ম্যানগ্রোভ বন কোনটি?","a":["রবীন্দ্রনাথ ঠাকুর।","কাঁঠাল।","সুন্দরবন।","শনি।"],"c":2},{"q":"বাংলাদেশের দীর্ঘতম সমুদ্রসৈকত কোনটি?","a":["দোয়েল।","রয়েল বেঙ্গল টাইগার।","কক্সবাজার সমুদ্রসৈকত।","CPU-কে।"],"c":2},{"q":"বাংলাদেশের বৃহত্তম দ্বীপ কোনটি?","a":["কাজী নজরুল ইসলাম।","নিউইয়র্ক, যুক্তরাষ্ট্র।","রয়েল বেঙ্গল টাইগার।","ভোলা দ্বীপ।"],"c":3},{"q":"বাংলাদেশের প্রধান সমুদ্রবন্দর কোনটি?","a":["মাউন্ট এভারেস্ট।","চট্টগ্রাম সমুদ্রবন্দর।","শনি।","০ ও ১।"],"c":1},{"q":"বাংলাদেশের মুদ্রার নাম কী?","a":["টাকা।","প্রায় ৩৬৫ দিন ৬ ঘণ্টা।","এশিয়া।","জেনারেল এম. এ. জি. ওসমানী।"],"c":0},{"q":"জাতিসংঘ প্রতিষ্ঠিত হয় কত সালে?","a":["১৯৪৫ সালে।","শাপলা।","বিট (Bit)।","ভোলা দ্বীপ।"],"c":0},{"q":"জাতিসংঘের সদর দপ্তর কোথায়?","a":["নিউইয়র্ক, যুক্তরাষ্ট্র।","সাহারা মরুভূমি।","মাউন্ট এভারেস্ট।","বৃহস্পতি।"],"c":0},{"q":"UNESCO-এর পূর্ণরূপ কী?","a":["United Nations Educational, Scientific and Cultural Organization।","টাকা।","মঙ্গল।","অস্ট্রেলিয়া।"],"c":0},{"q":"WHO-এর পূর্ণরূপ কী?","a":["১৬ ডিসেম্বর।","প্রায় ৩৬৫ দিন ৬ ঘণ্টা।","শনি।","World Health Organization।"],"c":3},{"q":"পৃথিবীর বৃহত্তম মহাদেশ কোনটি?","a":["কাঁঠাল।","রয়েল বেঙ্গল টাইগার।","অস্ট্রেলিয়া।","এশিয়া।"],"c":3},{"q":"পৃথিবীর ক্ষুদ্রতম মহাদেশ কোনটি?","a":["অস্ট্রেলিয়া।","মাউন্ট এভারেস্ট।","কাজী নজরুল ইসলাম।","CPU-কে।"],"c":0},{"q":"পৃথিবীর বৃহত্তম মহাসাগর কোনটি?","a":["দোয়েল।","নাইট্রোজেন।","প্রশান্ত মহাসাগর।","সাভারে।"],"c":2},{"q":"পৃথিবীর সর্বোচ্চ পর্বতশৃঙ্গ কোনটি?","a":["কাজী নজরুল ইসলাম।","মাউন্ট এভারেস্ট।","১৯৪৫ সালে।","প্রায় ৩৬৫ দিন ৬ ঘণ্টা।"],"c":1},{"q":"পৃথিবীর বৃহত্তম উষ্ণ মরুভূমি কোনটি?","a":["টাকা।","কক্সবাজার সমুদ্রসৈকত।","চট্টগ্রাম সমুদ্রবন্দর।","সাহারা মরুভূমি।"],"c":3},{"q":"পৃথিবীর প্রাকৃতিক উপগ্রহের নাম কী?","a":["এশিয়া।","চাঁদ।","১৬ ডিসেম্বর ১৯৭২।","শাপলা।"],"c":1},{"q":"সৌরজগতের বৃহত্তম গ্রহ কোনটি?","a":["বৃহস্পতি।","বিট (Bit)।","ভোলা দ্বীপ।","চাঁদ।"],"c":0},{"q":"সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?","a":["সাভারে।","সুন্দরবন।","চট্টগ্রাম সমুদ্রবন্দর।","বুধ।"],"c":3},{"q":"লাল গ্রহ বলা হয় কোন গ্রহকে?","a":["CPU-কে।","মঙ্গল।","কাঁঠাল।","ভোলা দ্বীপ।"],"c":1},{"q":"কোন গ্রহের বলয় সবচেয়ে স্পষ্ট?","a":["চাঁদ।","নিউইয়র্ক, যুক্তরাষ্ট্র।","শনি।","United Nations Educational, Scientific and Cultural Organization।"],"c":2},{"q":"পৃথিবী সূর্যকে একবার প্রদক্ষিণ করতে কত সময় নেয়?","a":["প্রায় ৩৬৫ দিন ৬ ঘণ্টা।","১৯৪৫ সালে।","শাপলা।","World Health Organization।"],"c":0},{"q":"পৃথিবীর বায়ুমণ্ডলে সবচেয়ে বেশি কোন গ্যাস রয়েছে?","a":["১৬ ডিসেম্বর।","বুধ।","নাইট্রোজেন।","মাউন্ট এভারেস্ট।"],"c":2},{"q":"কম্পিউটারের মস্তিষ্ক বলা হয় কাকে?","a":["মঙ্গল।","ভোলা দ্বীপ।","CPU-কে।","বৃহস্পতি।"],"c":2},{"q":"WWW-এর পূর্ণরূপ কী?","a":["কাঁঠাল।","CPU-কে।","World Wide Web।","ইলিশ।"],"c":2},{"q":"বাইনারি সংখ্যা পদ্ধতিতে কোন দুটি অঙ্ক ব্যবহৃত হয়?","a":["প্রশান্ত মহাসাগর।","০ ও ১।","শনি।","সুন্দরবন।"],"c":1},{"q":"তথ্য সংরক্ষণের ক্ষুদ্রতম একক কী?","a":["বিট (Bit)।","শনি।","প্রশান্ত মহাসাগর।","মঙ্গল।"],"c":0}],"7":[{"q":"বাংলা ভাষার মূল উপাদান কী?","a":["অপাদান কারক।","চিরস্থায়ী।","দ্বন্দ্ব সমাস।","ধ্বনি।"],"c":3},{"q":"ধ্বনির প্রধান দুটি ভাগ কী?","a":["স্বরধ্বনি ও ব্যঞ্জনধ্বনি।","সার্থক শব্দের সঠিক বিন্যাস।","করণ কারক।","অত্যন্ত প্রিয় ব্যক্তি।"],"c":0},{"q":"বাংলা বর্ণমালায় মোট বর্ণ কয়টি?","a":["রবীন্দ্রনাথ ঠাকুর।","সার্থক শব্দের সঠিক বিন্যাস।","সততা।","৫০টি।"],"c":3},{"q":"শব্দ গঠনের ক্ষুদ্রতম অর্থপূর্ণ একক কী?","a":["সততা।","রূপিম।","বাক্যে ক্রিয়ার সঙ্গে বিশেষ্য বা সর্বনাম পদের সম্পর্ককে কারক বলে।","অবিনশ্বর।"],"c":1},{"q":"বাক্যের অর্থ সম্পূর্ণ হওয়ার জন্য কী প্রয়োজন?","a":["সার্থক শব্দের সঠিক বিন্যাস।","অন্ধভাবে অন্যকে অনুসরণ করা।","বিদ্যার্থী।","দ্বন্দ্ব সমাস।"],"c":0},{"q":"সমাস কাকে বলে?","a":["অত্যন্ত প্রিয় ব্যক্তি।","পরস্পর সম্পর্কযুক্ত একাধিক পদের মিলনে একটি পদ গঠনের প্রক্রিয়াকে সমাস বলে।","কর্ম কারক।","সার্থক শব্দের সঠিক বিন্যাস।"],"c":1},{"q":"‘রাজপুত্র’ কোন সমাস?","a":["ষষ্ঠী তৎপুরুষ সমাস।","জীবনানন্দ দাশ।","অন্ধভাবে অন্যকে অনুসরণ করা।","পাশাপাশি অবস্থিত দুটি ধ্বনির মিলন বা পরিবর্তনকে সন্ধি বলে।"],"c":0},{"q":"‘নীলকমল’ কোন সমাস?","a":["কর্মধারয় সমাস।","বিশেষ অর্থ প্রকাশকারী প্রচলিত শব্দগুচ্ছকে বাগধারা বলে।","সর্বজ্ঞ।","রূপিম।"],"c":0},{"q":"‘দশানন’ কোন সমাস?","a":["বহুব্রীহি সমাস।","পাশাপাশি অবস্থিত দুটি ধ্বনির মিলন বা পরিবর্তনকে সন্ধি বলে।","বিদ্যার্থী।","জসীমউদ্দীন।"],"c":0},{"q":"‘মা-বাবা’ কোন সমাস?","a":["স্বরধ্বনি ও ব্যঞ্জনধ্বনি।","দ্বন্দ্ব সমাস।","ধ্বনি।","জীবনানন্দ দাশ।"],"c":1},{"q":"সন্ধি কাকে বলে?","a":["পাশাপাশি অবস্থিত দুটি ধ্বনির মিলন বা পরিবর্তনকে সন্ধি বলে।","সার্থক শব্দের সঠিক বিন্যাস।","সততা।","রবীন্দ্রনাথ ঠাকুর।"],"c":0},{"q":"‘হিম + আলয়’ মিলে কী হয়?","a":["প্যারীচাঁদ মিত্র।","জীবনানন্দ দাশ।","মহত্ত্ব।","হিমালয়।"],"c":3},{"q":"‘বিদ্যা + অর্থী’ মিলে কী হয়?","a":["জীবনানন্দ দাশ।","নিষ্ফল আবেদন।","বিদ্যার্থী।","ধ্বনি।"],"c":2},{"q":"কারক কাকে বলে?","a":["প্যারীচাঁদ মিত্র।","ষষ্ঠী তৎপুরুষ সমাস।","চিরস্থায়ী।","বাক্যে ক্রিয়ার সঙ্গে বিশেষ্য বা সর্বনাম পদের সম্পর্ককে কারক বলে।"],"c":3},{"q":"‘রহিম কলম দিয়ে লেখে’—কোন কারক?","a":["করণ কারক।","মাইকেল মধুসূদন দত্ত।","চিরস্থায়ী।","বাক্যে ক্রিয়ার সঙ্গে বিশেষ্য বা সর্বনাম পদের সম্পর্ককে কারক বলে।"],"c":0},{"q":"‘গাছ থেকে পাতা পড়ে’—কোন কারক?","a":["হিমালয়।","জীবনানন্দ দাশ।","পরস্পর সম্পর্কযুক্ত একাধিক পদের মিলনে একটি পদ গঠনের প্রক্রিয়াকে সমাস বলে।","অপাদান কারক।"],"c":3},{"q":"‘আমি বই পড়ি’—এখানে ‘বই’ কোন কারক?","a":["বাক্যে ক্রিয়ার সঙ্গে বিশেষ্য বা সর্বনাম পদের সম্পর্ককে কারক বলে।","হিমালয়।","কর্ম কারক।","অপাদান কারক।"],"c":2},{"q":"‘শিক্ষক ছাত্রকে বই দিলেন’—এখানে ‘ছাত্রকে’ কোন কারক?","a":["সম্প্রদান কারক।","অত্যন্ত প্রিয় ব্যক্তি।","নিষ্ফল আবেদন।","ধ্বনি।"],"c":0},{"q":"বাগধারা কী?","a":["৫০টি।","বিশেষ অর্থ প্রকাশকারী প্রচলিত শব্দগুচ্ছকে বাগধারা বলে।","১৯১৩ সালে।","বহুব্রীহি সমাস।"],"c":1},{"q":"‘গড্ডলিকা প্রবাহ’ অর্থ কী?","a":["বাক্যে ক্রিয়ার সঙ্গে বিশেষ্য বা সর্বনাম পদের সম্পর্ককে কারক বলে।","অবিনশ্বর।","অন্ধভাবে অন্যকে অনুসরণ করা।","স্বল্পতা।"],"c":2},{"q":"‘অরণ্যে রোদন’ অর্থ কী?","a":["করণ কারক।","হিমালয়।","নিষ্ফল আবেদন।","সর্বজ্ঞ।"],"c":2},{"q":"‘চোখের মণি’ অর্থ কী?","a":["অন্ধভাবে অন্যকে অনুসরণ করা।","বাক্যে ক্রিয়ার সঙ্গে বিশেষ্য বা সর্বনাম পদের সম্পর্ককে কারক বলে।","অত্যন্ত প্রিয় ব্যক্তি।","ধ্বনি।"],"c":2},{"q":"‘যা কখনো নষ্ট হয় না’ এক কথায় কী?","a":["অবিনশ্বর।","নিষ্ফল আবেদন।","বাক্যে ক্রিয়ার সঙ্গে বিশেষ্য বা সর্বনাম পদের সম্পর্ককে কারক বলে।","মাইকেল মধুসূদন দত্ত।"],"c":0},{"q":"‘যিনি সব জানেন’ এক কথায় কী?","a":["অকথ্য।","মাইকেল মধুসূদন দত্ত।","সর্বজ্ঞ।","স্বল্পতা।"],"c":2},{"q":"‘যে উপকারীর উপকার স্বীকার করে না’ তাকে কী বলে?","a":["অকথ্য।","বাক্যে ক্রিয়ার সঙ্গে বিশেষ্য বা সর্বনাম পদের সম্পর্ককে কারক বলে।","অকৃতজ্ঞ।","রূপিম।"],"c":2},{"q":"‘ক্ষণস্থায়ী’ শব্দের বিপরীত কী?","a":["করণ কারক।","কর্মধারয় সমাস।","অপাদান কারক।","চিরস্থায়ী।"],"c":3},{"q":"‘প্রাচুর্য’ শব্দের বিপরীত কী?","a":["কর্মধারয় সমাস।","অত্যন্ত প্রিয় ব্যক্তি।","স্বল্পতা।","বীরাঙ্গনা।"],"c":2},{"q":"‘স্বাধীন’ শব্দের বিপরীত কী?","a":["অবিনশ্বর।","হিমালয়।","অপাদান কারক।","পরাধীন।"],"c":3},{"q":"রবীন্দ্রনাথ ঠাকুর কত সালে নোবেল পুরস্কার পান?","a":["১৯১৩ সালে।","পাশাপাশি অবস্থিত দুটি ধ্বনির মিলন বা পরিবর্তনকে সন্ধি বলে।","করণ কারক।","বীরাঙ্গনা।"],"c":0},{"q":"‘গীতাঞ্জলি’ কাব্যের রচয়িতা কে?","a":["রবীন্দ্রনাথ ঠাকুর।","ষষ্ঠী তৎপুরুষ সমাস।","বহুব্রীহি সমাস।","বিদ্যার্থী।"],"c":0},{"q":"‘অগ্নিবীণা’ কাব্যের রচয়িতা কে?","a":["পরস্পর সম্পর্কযুক্ত একাধিক পদের মিলনে একটি পদ গঠনের প্রক্রিয়াকে সমাস বলে।","কাজী নজরুল ইসলাম।","প্যারীচাঁদ মিত্র।","দ্বন্দ্ব সমাস।"],"c":1},{"q":"‘কবর’ কবিতার রচয়িতা কে?","a":["জসীমউদ্দীন।","অপাদান কারক।","কর্ম কারক।","চিরস্থায়ী।"],"c":0},{"q":"‘রূপসী বাংলা’ কাব্যের রচয়িতা কে?","a":["জীবনানন্দ দাশ।","অত্যন্ত প্রিয় ব্যক্তি।","সর্বজ্ঞ।","পাশাপাশি অবস্থিত দুটি ধ্বনির মিলন বা পরিবর্তনকে সন্ধি বলে।"],"c":0},{"q":"বাংলা সাহিত্যের প্রথম উপন্যাস কোনটি?","a":["চিরস্থায়ী।","অকৃতজ্ঞ।","আলালের ঘরের দুলাল।","৫০টি।"],"c":2},{"q":"‘আলালের ঘরের দুলাল’ কার লেখা?","a":["প্যারীচাঁদ মিত্র।","অকথ্য।","১৯১৩ সালে।","নিষ্ফল আবেদন।"],"c":0},{"q":"বাংলা সাহিত্যে অমিত্রাক্ষর ছন্দের প্রবর্তক কে?","a":["মাইকেল মধুসূদন দত্ত।","প্যারীচাঁদ মিত্র।","বীরাঙ্গনা।","জীবনানন্দ দাশ।"],"c":0},{"q":"‘যে নারী বীর’—এক কথায় কী?","a":["করণ কারক।","আলালের ঘরের দুলাল।","অবিনশ্বর।","বীরাঙ্গনা।"],"c":3},{"q":"‘যে কথা বলা যায় না’—এক কথায় কী?","a":["অকথ্য।","কর্ম কারক।","৫০টি।","রূপিম।"],"c":0},{"q":"‘মহৎ’ শব্দের বিশেষ্য রূপ কী?","a":["সর্বজ্ঞ।","মহত্ত্ব।","অকৃতজ্ঞ।","করণ কারক।"],"c":1},{"q":"‘সৎ’ শব্দের বিশেষ্য রূপ কী?","a":["স্বল্পতা।","বাক্যে ক্রিয়ার সঙ্গে বিশেষ্য বা সর্বনাম পদের সম্পর্ককে কারক বলে।","প্যারীচাঁদ মিত্র।","সততা।"],"c":3},{"q":"What is an abstract noun?","a":["A noun that expresses a quality, idea, state or feeling.","On.","Contract.","Past perfect continuous tense."],"c":0},{"q":"What is the plural form of “Phenomenon”?","a":["A bridge is being built by them.","Phenomena.","Is.","Criteria."],"c":1},{"q":"What is the plural form of “Criterion”?","a":["An.","Criteria.","Farther or further.","Overcame."],"c":1},{"q":"What is the past participle of “Choose”?","a":["Chosen.","Pessimistic.","Broken.","A verb that does not take an object."],"c":0},{"q":"What is the past form of “Seek”?","a":["Hardworking.","He said that he was tired.","Sought.","A verb that takes an object."],"c":2},{"q":"What is the past participle of “Break”?","a":["Hardworking.","Carefully.","Broken.","Forgiven."],"c":2},{"q":"What is the comparative degree of “Far”?","a":["Forgiven.","Farther or further.","Phenomena.","Contract."],"c":1},{"q":"What is the superlative degree of “Bad”?","a":["Sought.","Courageous.","Worst.","Is."],"c":2},{"q":"What is the noun form of “Strong”?","a":["To.","Chosen.","Temporary.","Strength."],"c":3},{"q":"What is the adjective form of “Courage”?","a":["A verb form ending in -ing that functions as a noun.","Forgiven.","Courageous.","An."],"c":2},{"q":"What is the adverb form of “Careful”?","a":["Carefully.","Criteria.","A verb form ending in -ing that functions as a noun.","Future perfect tense."],"c":0},{"q":"What is the opposite of “Expand”?","a":["Courageous.","To.","He said that he was tired.","Contract."],"c":3},{"q":"What is the synonym of “Abundant”?","a":["Worst.","Broken.","Plentiful.","Extremely and fast."],"c":2},{"q":"What is the opposite of “Permanent”?","a":["Phenomena.","Temporary.","Broken.","On."],"c":1},{"q":"Fill in the blank: Neither Rahim nor Karim ___ present.","a":["Has.","Is.","Since.","Criteria."],"c":1},{"q":"Fill in the blank: Each of the boys ___ a book.","a":["Has.","The base form of a verb, usually preceded by “to”.","He was praised by the teacher.","Rahim is taller than any other boy."],"c":0},{"q":"Fill in the blank: He is senior ___ me.","a":["Carefully.","He said that he was tired.","Courageous.","To."],"c":3},{"q":"Fill in the blank: I prefer tea ___ coffee.","a":["Phenomena.","To.","Pessimistic.","Farther or further."],"c":1},{"q":"Fill in the blank: The train arrived ___ time.","a":["He was praised by the teacher.","Criteria.","On.","A verb form ending in -ing that functions as a noun."],"c":2},{"q":"Fill in the blank: He has been ill ___ Monday.","a":["Decision.","Since.","He was praised by the teacher.","He said that he was tired."],"c":1},{"q":"Change into passive: “The teacher praised him.”","a":["Chosen.","Criteria.","He was praised by the teacher.","A."],"c":2},{"q":"Change into passive: “They are building a bridge.”","a":["Forgiven.","A bridge is being built by them.","Since.","Pessimistic."],"c":1},{"q":"Change into indirect speech: He said, “I am tired.”","a":["He said that he was tired.","Contract.","On.","A verb form ending in -ing that functions as a noun."],"c":0},{"q":"Change into indirect speech: She said, “I have finished my work.”","a":["Pessimistic.","She said that she had finished her work.","To.","Sought."],"c":1},{"q":"Identify the tense: “She had been reading for two hours.”","a":["Is.","Future perfect tense.","Past perfect continuous tense.","Because."],"c":2},{"q":"Identify the tense: “They will have completed the work.”","a":["A verb form ending in -ing that functions as a noun.","Hardworking.","Future perfect tense.","An."],"c":2},{"q":"What is a transitive verb?","a":["A verb that takes an object.","Pessimistic.","Forgiven.","Criteria."],"c":0},{"q":"What is an intransitive verb?","a":["Rahim is taller than any other boy.","Temporary.","Is.","A verb that does not take an object."],"c":3},{"q":"Identify the adverb: “He runs extremely fast.”","a":["Extremely and fast.","Because.","Since.","A verb that takes an object."],"c":0},{"q":"Identify the conjunction: “I stayed home because it was raining.”","a":["An.","Because.","Plentiful.","A verb that takes an object."],"c":1},{"q":"What is a gerund?","a":["A verb form ending in -ing that functions as a noun.","Farther or further.","Hardworking.","A."],"c":0},{"q":"What is an infinitive?","a":["Since.","Forgiven.","The base form of a verb, usually preceded by “to”.","Sought."],"c":2},{"q":"Make it comparative: “No other boy is as tall as Rahim.”","a":["Rahim is taller than any other boy.","Criteria.","A.","An."],"c":0},{"q":"What is the correct article: He is ___ European.","a":["Pessimistic.","Rahim is taller than any other boy.","Worst.","A."],"c":3},{"q":"What is the correct article: It took me ___ hour.","a":["An.","Pessimistic.","Is.","Future perfect tense."],"c":0},{"q":"What is the opposite of “Optimistic”?","a":["Has.","To.","Pessimistic.","Worst."],"c":2},{"q":"What is the synonym of “Diligent”?","a":["Hardworking.","She said that she had finished her work.","Since.","Decision."],"c":0},{"q":"What is the noun form of “Decide”?","a":["Criteria.","Decision.","He said that he was tired.","A verb that does not take an object."],"c":1},{"q":"What is the past form of “Overcome”?","a":["Since.","A verb form ending in -ing that functions as a noun.","Overcame.","Because."],"c":2},{"q":"What is the past participle of “Forgive”?","a":["Since.","Forgiven.","Criteria.","An."],"c":1},{"q":"৭২ ও ১২০-এর গ.সা.গু কত?","a":["২৪।","২৯/২৪ বা ১ ৫/২৪।","১/১২৫।","৬ ঘণ্টা।"],"c":0},{"q":"১৮, ২৪ ও ৩৬-এর ল.সা.গু কত?","a":["১০৮ বর্গ সেমি।","৬০°।","৭ সেমি।","৭২।"],"c":3},{"q":"৫/৮ + ৭/১২ = কত?","a":["৩০।","৭২।","২৯/২৪ বা ১ ৫/২৪।","১/১২৫।"],"c":2},{"q":"১১/১২ − ৫/১৮ = কত?","a":["২πr।","৮১।","২৩/৩৬।","৫৪।"],"c":2},{"q":"৭/৯ × ২৭/১৪ = কত?","a":["৬।","৩২ ও ৫৬।","১৪ সেমি।","৩/২।"],"c":3},{"q":"৫/৬ ÷ ১০/৯ = কত?","a":["৭২।","৩/৪।","১২০ বর্গ সেমি।","৯।"],"c":1},{"q":"৭৫০-এর ১৮% কত?","a":["১১৫°।","২πr।","১৩৫।","৫।"],"c":2},{"q":"কোনো সংখ্যার ৪০% হলো ১৬০। সংখ্যাটি কত?","a":["৪০০।","৬৮০ টাকা।","৭।","২৫০০ মিটার।"],"c":0},{"q":"একটি পণ্যের দাম ৮০০ টাকা। ১৫% ছাড় দিলে দাম কত হবে?","a":["১২ মিটার।","৫৪।","৬৮০ টাকা।","৩/৪।"],"c":2},{"q":"৬০০ টাকার পণ্যে ২০% লাভ হলে বিক্রয়মূল্য কত?","a":["৭২০ টাকা।","৫৪।","৬।","২৫০০ মিটার।"],"c":0},{"q":"৮০০ টাকায় কেনা পণ্য ৬৮০ টাকায় বিক্রি করলে ক্ষতির হার কত?","a":["১২০ বর্গ সেমি।","১৫%।","৩২ ও ৫৬।","১০৮ বর্গ সেমি।"],"c":1},{"q":"৩:৫ অনুপাতে দুটি সংখ্যার যোগফল ৯৬ হলে সংখ্যা দুটি কত?","a":["৩৬ ও ৬০।","২০ দিনে।","১২ মিটার।","৫।"],"c":0},{"q":"৪:৭ অনুপাতে দুটি সংখ্যার পার্থক্য ২৪ হলে সংখ্যা দুটি কত?","a":["২৯/২৪ বা ১ ৫/২৪।","৩২ ও ৫৬।","৬০°।","১২৮।"],"c":1},{"q":"৫টি সংখ্যার গড় ২৪। চারটি সংখ্যা ১৮, ২০, ২৫ ও ২৭ হলে পঞ্চম সংখ্যা কত?","a":["৩০।","৭২।","১/১২৫।","৮১।"],"c":0},{"q":"২x + ৯ = ৩৫ হলে x কত?","a":["২৫০০ মিটার।","১৩।","২৪০।","৩৬ ও ৬০।"],"c":1},{"q":"৫x − ৭ = ৩৮ হলে x কত?","a":["৬৮০ টাকা।","৬ ঘণ্টা।","২৪।","৯।"],"c":3},{"q":"৩(x + ৪) = ৩০ হলে x কত?","a":["২৩/৩৬।","৭৫।","২৪।","৬।"],"c":3},{"q":"৪x + ৩ = ২x + ১৭ হলে x কত?","a":["৭।","৩০।","১৩৫।","১২ মিটার।"],"c":0},{"q":"২³ × ২⁴-এর মান কত?","a":["৬।","১২৮।","৫.৮৭৫।","৯।"],"c":1},{"q":"৩⁴-এর মান কত?","a":["৮১।","৭২০ টাকা।","৬৮০ টাকা।","২πr।"],"c":0},{"q":"২২৫-এর বর্গমূল কত?","a":["১/১২৫।","১২ মিটার।","১৫।","৯।"],"c":2},{"q":"১২৫-এর ঘনমূল কত?","a":["৭৫।","৫।","১২ মিটার।","২৪।"],"c":1},{"q":"একটি বর্গের ক্ষেত্রফল ১৯৬ বর্গ সেমি হলে বাহু কত?","a":["৬।","৯।","১৪ সেমি।","২৪০।"],"c":2},{"q":"একটি আয়তক্ষেত্রের ক্ষেত্রফল ২৪০ বর্গমিটার এবং দৈর্ঘ্য ২০ মিটার হলে প্রস্থ কত?","a":["৬ ঘণ্টা।","πr²।","১২ মিটার।","৭২।"],"c":2},{"q":"একটি ত্রিভুজের ভূমি ১৮ সেমি এবং উচ্চতা ১২ সেমি হলে ক্ষেত্রফল কত?","a":["১৩৫।","১০৮ বর্গ সেমি।","১৫%।","২৪০।"],"c":1},{"q":"একটি সামান্তরিকের ভূমি ১৫ সেমি ও উচ্চতা ৮ সেমি হলে ক্ষেত্রফল কত?","a":["৬৮০ টাকা।","πr²।","১২০ বর্গ সেমি।","৬ ঘণ্টা।"],"c":2},{"q":"একটি বৃত্তের ব্যাস ১৪ সেমি হলে ব্যাসার্ধ কত?","a":["৭ সেমি।","২৪।","৭।","৫৪।"],"c":0},{"q":"বৃত্তের পরিধির সূত্র কী?","a":["২৪।","২πr।","৩/৪।","২০ দিনে।"],"c":1},{"q":"বৃত্তের ক্ষেত্রফলের সূত্র কী?","a":["πr²।","১২০ বর্গ সেমি।","১২ মিটার।","৪০০।"],"c":0},{"q":"একটি সরল কোণের এক অংশ ৬৫° হলে অন্য অংশ কত?","a":["১১৫°।","১৩৫।","৬ ঘণ্টা।","১০৮ বর্গ সেমি।"],"c":0},{"q":"ত্রিভুজের দুটি কোণ ৫৫° ও ৬৫° হলে তৃতীয় কোণ কত?","a":["৭ সেমি।","৬০°।","১৩৫।","৫.৮৭৫।"],"c":1},{"q":"একটি চতুর্ভুজের চার কোণের সমষ্টি কত?","a":["৩/২।","২৪।","৩৬০°।","২০ দিনে।"],"c":2},{"q":"০.০০৮-কে সাধারণ ভগ্নাংশে প্রকাশ করো।","a":["৩০।","১/১২৫।","২৩/৩৬।","৫৪।"],"c":1},{"q":"২.৭৫ + ৩.১২৫ = কত?","a":["৫.৮৭৫।","৪০০।","৭৫।","৩০।"],"c":0},{"q":"৬.৪৮ ÷ ০.১২ = কত?","a":["৫।","২৯/২৪ বা ১ ৫/২৪।","৭ সেমি।","৫৪।"],"c":3},{"q":"৩৬০ মিনিট সমান কত ঘণ্টা?","a":["২০ দিনে।","৬ ঘণ্টা।","১২৮।","৫।"],"c":1},{"q":"২.৫ কিলোমিটার সমান কত মিটার?","a":["৯।","২৩/৩৬।","২πr।","২৫০০ মিটার।"],"c":3},{"q":"৩৬০-এর ২/৩ অংশ কত?","a":["৭৫।","১২৮।","২৪০।","৯।"],"c":2},{"q":"একটি সংখ্যার ৩/৫ অংশ ৪৫ হলে সংখ্যাটি কত?","a":["৫৪।","৪০০।","৭৫।","২০ দিনে।"],"c":2},{"q":"১২ জন শ্রমিক একটি কাজ ১০ দিনে করলে একই হারে ৬ জন শ্রমিক কাজটি কত দিনে করবে?","a":["১২৮।","১১৫°।","২৩/৩৬।","২০ দিনে।"],"c":3},{"q":"কোষের আবিষ্কারক কে?","a":["পৃথিবী সূর্য ও চাঁদের মাঝখানে এসে চাঁদের ওপর ছায়া ফেললে।","চাঁদ সূর্য ও পৃথিবীর মাঝখানে এসে সূর্যের আলো আংশিক বা সম্পূর্ণ ঢেকে দিলে।","রবার্ট হুক।","যে রক্তনালি হৃদপিণ্ডের দিকে রক্ত বহন করে।"],"c":2},{"q":"জীবদেহের গঠন ও কাজের মৌলিক একক কী?","a":["আলোকশক্তি।","হাইড্রোক্লোরিক অ্যাসিড।","দিন ও রাত উভয় সময়ে।","কোষ।"],"c":3},{"q":"কোষের শক্তি উৎপাদনের প্রধান অঙ্গাণু কোনটি?","a":["০°C।","রবার্ট হুক।","মাইটোকন্ড্রিয়া।","ইলেকট্রন।"],"c":2},{"q":"প্রোটিন তৈরিতে কোন অঙ্গাণু সাহায্য করে?","a":["ইলেকট্রন।","রাইবোসোম।","প্রস্বেদন।","অগ্ন্যাশয়।"],"c":1},{"q":"উদ্ভিদ কোষের কোষপ্রাচীর প্রধানত কী দিয়ে তৈরি?","a":["কাজ = বল × বলের দিকে সরণ।","চাঁদ সূর্য ও পৃথিবীর মাঝখানে এসে সূর্যের আলো আংশিক বা সম্পূর্ণ ঢেকে দিলে।","রবার্ট হুক।","সেলুলোজ।"],"c":3},{"q":"সালোকসংশ্লেষণে কোন শক্তি রাসায়নিক শক্তিতে রূপান্তরিত হয়?","a":["হিমোগ্লোবিন।","যকৃৎ।","স্বাভাবিক বায়ুচাপে ১০০°C।","আলোকশক্তি।"],"c":3},{"q":"সালোকসংশ্লেষণে উৎপন্ন খাদ্যের প্রধান সরল শর্করা কী?","a":["রাইবোসোম।","মাইটোকন্ড্রিয়া।","হিমোগ্লোবিন।","গ্লুকোজ।"],"c":3},{"q":"উদ্ভিদের শ্বাসক্রিয়া কখন ঘটে?","a":["রাইবোসোম।","দিন ও রাত উভয় সময়ে।","তামা।","অগ্ন্যাশয়।"],"c":1},{"q":"উদ্ভিদ থেকে জলীয় বাষ্প বের হওয়ার প্রক্রিয়াকে কী বলে?","a":["বেগ = সরণ ÷ সময়।","প্রস্বেদন।","দিন ও রাত উভয় সময়ে।","অক্সিন।"],"c":1},{"q":"উদ্ভিদের বৃদ্ধি নিয়ন্ত্রণে সাহায্য করে কোন হরমোন?","a":["যে রক্তনালি হৃদপিণ্ড থেকে রক্ত বহন করে।","অক্সিন।","তামা।","স্কার্ভি।"],"c":1},{"q":"মানুষের রক্তের তরল অংশের নাম কী?","a":["প্লাজমা।","হিমোগ্লোবিন।","যে রক্তনালি হৃদপিণ্ড থেকে রক্ত বহন করে।","হাইড্রোক্লোরিক অ্যাসিড।"],"c":0},{"q":"রক্তে অক্সিজেন বহন করে কোন উপাদান?","a":["হিমোগ্লোবিন।","স্বাভাবিক বায়ুচাপে ১০০°C।","ঘনত্ব = ভর ÷ আয়তন।","পরমাণু।"],"c":0},{"q":"মানুষের হৃদপিণ্ডে কয়টি প্রকোষ্ঠ আছে?","a":["অ্যালুমিনিয়াম।","চারটি।","দিন ও রাত উভয় সময়ে।","রবার্ট হুক।"],"c":1},{"q":"ধমনি কী?","a":["যে রক্তনালি হৃদপিণ্ড থেকে রক্ত বহন করে।","সেলুলোজ।","প্রোটন ও নিউট্রন।","স্বাভাবিক বায়ুচাপে ১০০°C।"],"c":0},{"q":"শিরা কী?","a":["যে রক্তনালি হৃদপিণ্ডের দিকে রক্ত বহন করে।","রাইবোসোম।","রিকেটস।","তামা।"],"c":0},{"q":"মানুষের দেহের সবচেয়ে বড় গ্রন্থি কোনটি?","a":["যকৃৎ।","লাল।","হাইড্রোক্লোরিক অ্যাসিড।","অ্যালুমিনিয়াম।"],"c":0},{"q":"ইনসুলিন কোন অঙ্গ থেকে নিঃসৃত হয়?","a":["অগ্ন্যাশয়।","০°C।","আলোকশক্তি।","অক্সিজেন ও পানি বা আর্দ্রতা।"],"c":0},{"q":"ইনসুলিনের প্রধান কাজ কী?","a":["রক্তে গ্লুকোজের মাত্রা নিয়ন্ত্রণে সাহায্য করা।","অক্সিজেন ও পানি বা আর্দ্রতা।","পরমাণু।","অ্যালুমিনিয়াম।"],"c":0},{"q":"খাদ্য হজমে পাকস্থলীর কোন অ্যাসিড সাহায্য করে?","a":["ইলেকট্রন।","স্বাভাবিক বায়ুচাপে ১০০°C।","রাইবোসোম।","হাইড্রোক্লোরিক অ্যাসিড।"],"c":3},{"q":"ভিটামিন D-এর অভাবে শিশুদের কোন রোগ হয়?","a":["রিকেটস।","ইলেকট্রন।","প্লাজমা।","নীল।"],"c":0},{"q":"ভিটামিন C-এর অভাবে কোন রোগ হয়?","a":["ইলেকট্রন।","ঘনত্ব = ভর ÷ আয়তন।","স্কার্ভি।","চারটি।"],"c":2},{"q":"আয়োডিনের অভাবে কোন রোগ হতে পারে?","a":["হিমোগ্লোবিন।","গলগণ্ড।","কোষ।","৯.৮ মিটার/সেকেন্ড²।"],"c":1},{"q":"পানির স্ফুটনাঙ্ক কত ডিগ্রি সেলসিয়াস?","a":["অ্যালুমিনিয়াম।","স্বাভাবিক বায়ুচাপে ১০০°C।","যকৃৎ।","তামা।"],"c":1},{"q":"পানির হিমাঙ্ক কত ডিগ্রি সেলসিয়াস?","a":["রবার্ট হুক।","হাইড্রোক্লোরিক অ্যাসিড।","ইলেকট্রন।","০°C।"],"c":3},{"q":"মৌলের ক্ষুদ্রতম কণা কী?","a":["কাজ = বল × বলের দিকে সরণ।","বেগ = সরণ ÷ সময়।","পরমাণু।","নিউট্রন।"],"c":2},{"q":"পরমাণুর কেন্দ্রে কী থাকে?","a":["রিকেটস।","আলোকশক্তি।","০°C।","প্রোটন ও নিউট্রন।"],"c":3},{"q":"ঋণাত্মক আধানযুক্ত কণা কোনটি?","a":["প্রোটন ও নিউট্রন।","কোষ।","অগ্ন্যাশয়।","ইলেকট্রন।"],"c":3},{"q":"ধনাত্মক আধানযুক্ত কণা কোনটি?","a":["স্কার্ভি।","প্রোটন।","রিকেটস।","চারটি।"],"c":1},{"q":"নিরপেক্ষ আধানযুক্ত কণা কোনটি?","a":["নিউট্রন।","অক্সিজেন ও পানি বা আর্দ্রতা।","তামা।","অগ্ন্যাশয়।"],"c":0},{"q":"লোহায় মরিচা ধরার জন্য কী কী প্রয়োজন?","a":["বেগ = সরণ ÷ সময়।","অক্সিজেন ও পানি বা আর্দ্রতা।","৯.৮ মিটার/সেকেন্ড²।","চারটি।"],"c":1},{"q":"অ্যাসিড নীল লিটমাস কাগজকে কী রঙে পরিণত করে?","a":["দিন ও রাত উভয় সময়ে।","কাজ = বল × বলের দিকে সরণ।","লাল।","যে রক্তনালি হৃদপিণ্ড থেকে রক্ত বহন করে।"],"c":2},{"q":"ক্ষার লাল লিটমাস কাগজকে কী রঙে পরিণত করে?","a":["গলগণ্ড।","মাইটোকন্ড্রিয়া।","নীল।","অ্যালুমিনিয়াম।"],"c":2},{"q":"বিদ্যুৎ পরিবহনে ভালো এমন একটি ধাতুর নাম লেখো।","a":["তামা।","হাইড্রোক্লোরিক অ্যাসিড।","অক্সিজেন ও পানি বা আর্দ্রতা।","ঘনত্ব = ভর ÷ আয়তন।"],"c":0},{"q":"তাপের ভালো পরিবাহকের একটি উদাহরণ দাও।","a":["লাল।","অ্যালুমিনিয়াম।","গলগণ্ড।","হাইড্রোক্লোরিক অ্যাসিড।"],"c":1},{"q":"কাজের সূত্র কী?","a":["লাল।","স্বাভাবিক বায়ুচাপে ১০০°C।","কাজ = বল × বলের দিকে সরণ।","সেলুলোজ।"],"c":2},{"q":"বেগের সূত্র কী?","a":["যে রক্তনালি হৃদপিণ্ডের দিকে রক্ত বহন করে।","অগ্ন্যাশয়।","আলোকশক্তি।","বেগ = সরণ ÷ সময়।"],"c":3},{"q":"ঘনত্বের সূত্র কী?","a":["অগ্ন্যাশয়।","পরমাণু।","ইলেকট্রন।","ঘনত্ব = ভর ÷ আয়তন।"],"c":3},{"q":"পৃথিবীর অভিকর্ষজ ত্বরণের মান প্রায় কত?","a":["পৃথিবী সূর্য ও চাঁদের মাঝখানে এসে চাঁদের ওপর ছায়া ফেললে।","৯.৮ মিটার/সেকেন্ড²।","ইলেকট্রন।","কোষ।"],"c":1},{"q":"চন্দ্রগ্রহণ কখন হয়?","a":["রাইবোসোম।","কোষ।","পৃথিবী সূর্য ও চাঁদের মাঝখানে এসে চাঁদের ওপর ছায়া ফেললে।","প্রস্বেদন।"],"c":2},{"q":"সূর্যগ্রহণ কখন হয়?","a":["আলোকশক্তি।","রাইবোসোম।","চাঁদ সূর্য ও পৃথিবীর মাঝখানে এসে সূর্যের আলো আংশিক বা সম্পূর্ণ ঢেকে দিলে।","ঘনত্ব = ভর ÷ আয়তন।"],"c":2},{"q":"বাংলাদেশের সংবিধান কবে গৃহীত হয়?","a":["চার্লস ব্যাবেজ।","আন্দিজ পর্বতমালা।","৪ নভেম্বর ১৯৭২।","অটোয়া।"],"c":2},{"q":"বাংলাদেশের সংবিধান কবে কার্যকর হয়?","a":["চিতা।","১৭ এপ্রিল ১৯৭১।","১৬ ডিসেম্বর ১৯৭২।","১১টি।"],"c":2},{"q":"বাংলাদেশের প্রথম অস্থায়ী রাষ্ট্রপতি কে ছিলেন?","a":["টোকিও।","Global Positioning System।","সৈয়দ নজরুল ইসলাম।","অস্ট্রেলিয়া।"],"c":2},{"q":"বাংলাদেশের প্রথম প্রধানমন্ত্রী কে ছিলেন?","a":["সুন্দরবন।","হাকালুকি হাওর।","তাজউদ্দীন আহমদ।","সাহারা।"],"c":2},{"q":"মুজিবনগর সরকার কবে শপথ গ্রহণ করে?","a":["বেগম খালেদা জিয়া।","২।","Read Only Memory।","১৭ এপ্রিল ১৯৭১।"],"c":3},{"q":"মুজিবনগর সরকারের শপথ গ্রহণ কোথায় হয়েছিল?","a":["১১টি।","চিতা।","Random Access Memory।","মেহেরপুরের বৈদ্যনাথতলায়, যা পরে মুজিবনগর নামকরণ করা হয়।"],"c":3},{"q":"বাংলাদেশের মুক্তিযুদ্ধের সময় কয়টি সেক্টর ছিল?","a":["Random Access Memory।","ক্যানবেরা।","১৭ এপ্রিল ১৯৭১।","১১টি।"],"c":3},{"q":"বাংলাদেশের জাতীয় সংসদ ভবনের স্থপতি কে?","a":["Global Positioning System।","সুন্দরবন।","লুই আই কান।","৮ বিট।"],"c":2},{"q":"বাংলাদেশের প্রথম কৃত্রিম উপগ্রহের নাম কী?","a":["বঙ্গবন্ধু স্যাটেলাইট-১।","Read Only Memory।","Artificial Intelligence।","এথেন্স, গ্রিসে ১৮৯৬ সালে।"],"c":0},{"q":"বাংলাদেশ কত সালে জাতিসংঘের সদস্য হয়?","a":["৪ নভেম্বর ১৯৭২।","১৯৭৪ সালে।","হাকালুকি হাওর।","সুন্দরবন।"],"c":1},{"q":"আন্তর্জাতিক মাতৃভাষা দিবস হিসেবে ২১ ফেব্রুয়ারি স্বীকৃতি পায় কত সালে?","a":["লুই আই কান।","১৯৯৯ সালে।","১১টি।","গ্রিনল্যান্ড।"],"c":1},{"q":"বাংলাদেশের প্রথম নারী প্রধানমন্ত্রী কে ছিলেন?","a":["বেগম খালেদা জিয়া।","চিতা।","সুন্দরবন।","১৯৭৪ সালে।"],"c":0},{"q":"বাংলাদেশের জাতীয় স্মৃতিসৌধের স্থপতি কে?","a":["সৈয়দ মাইনুল হোসেন।","চিতা।","পাঁচটি।","হাকালুকি হাওর।"],"c":0},{"q":"বাংলাদেশের বৃহত্তম বন কোনটি?","a":["উটপাখি।","সুন্দরবন।","চিতা।","চার্লস ব্যাবেজ।"],"c":1},{"q":"বাংলাদেশের বৃহত্তম হাওর কোনটি?","a":["Artificial Intelligence।","১৯৭৪ সালে।","সুন্দরবন।","হাকালুকি হাওর।"],"c":3},{"q":"বাংলাদেশের প্রধান নদী ব্যবস্থার মধ্যে কোন তিনটি নদী বিশেষভাবে গুরুত্বপূর্ণ?","a":["অটোয়া।","বেগম খালেদা জিয়া।","পদ্মা, মেঘনা ও যমুনা।","সাহারা।"],"c":2},{"q":"পৃথিবীর বৃহত্তম দ্বীপ কোনটি?","a":["Read Only Memory।","গ্রিনল্যান্ড।","চার্লস ব্যাবেজ।","সাহারা।"],"c":1},{"q":"পৃথিবীর গভীরতম মহাসাগরীয় খাদ কোনটি?","a":["ইউরো।","মারিয়ানা ট্রেঞ্চ।","লুই আই কান।","১৯৯৯ সালে।"],"c":1},{"q":"পৃথিবীর বৃহত্তম উষ্ণ মরুভূমি কোনটি?","a":["তাজউদ্দীন আহমদ।","Read Only Memory।","বঙ্গবন্ধু স্যাটেলাইট-১।","সাহারা।"],"c":3},{"q":"পৃথিবীর দীর্ঘতম পর্বতমালা কোনটি?","a":["তাজউদ্দীন আহমদ।","চিতা।","মারিয়ানা ট্রেঞ্চ।","আন্দিজ পর্বতমালা।"],"c":3},{"q":"পৃথিবীর সবচেয়ে বড় প্রাণী কোনটি?","a":["সৈয়দ মাইনুল হোসেন।","হাকালুকি হাওর।","গ্রিনল্যান্ড।","নীল তিমি।"],"c":3},{"q":"পৃথিবীর দ্রুততম স্থলচর প্রাণী কোনটি?","a":["সুইস ফ্রাঁ।","নীল তিমি।","মেহেরপুরের বৈদ্যনাথতলায়, যা পরে মুজিবনগর নামকরণ করা হয়।","চিতা।"],"c":3},{"q":"পৃথিবীর সবচেয়ে বড় পাখি কোনটি?","a":["লুই আই কান।","মারিয়ানা ট্রেঞ্চ।","উটপাখি।","১৭ এপ্রিল ১৯৭১।"],"c":2},{"q":"পৃথিবীর সবচেয়ে ছোট মহাদেশ কোনটি?","a":["৪ নভেম্বর ১৯৭২।","ইউরো।","অস্ট্রেলিয়া।","Read Only Memory।"],"c":2},{"q":"জাপানের রাজধানীর নাম কী?","a":["টোকিও।","নীল তিমি।","সৈয়দ মাইনুল হোসেন।","বঙ্গবন্ধু স্যাটেলাইট-১।"],"c":0},{"q":"অস্ট্রেলিয়ার রাজধানীর নাম কী?","a":["১৭ এপ্রিল ১৯৭১।","ক্যানবেরা।","সুইস ফ্রাঁ।","৪ নভেম্বর ১৯৭২।"],"c":1},{"q":"কানাডার রাজধানীর নাম কী?","a":["১৯৭৪ সালে।","সৈয়দ মাইনুল হোসেন।","অটোয়া।","১৯৯৯ সালে।"],"c":2},{"q":"ব্রাজিলের রাজধানীর নাম কী?","a":["ব্রাসিলিয়া।","বেগম খালেদা জিয়া।","Artificial Intelligence।","নীল তিমি।"],"c":0},{"q":"সুইজারল্যান্ডের মুদ্রার নাম কী?","a":["সুইস ফ্রাঁ।","১৭ এপ্রিল ১৯৭১।","ইউরো।","২।"],"c":0},{"q":"ইউরোপীয় ইউনিয়নের প্রচলিত একক মুদ্রার নাম কী?","a":["মেহেরপুরের বৈদ্যনাথতলায়, যা পরে মুজিবনগর নামকরণ করা হয়।","ইউরো।","উটপাখি।","সৈয়দ মাইনুল হোসেন।"],"c":1},{"q":"অলিম্পিকের প্রতীকে কয়টি বলয় রয়েছে?","a":["ব্রাসিলিয়া।","টিম বার্নার্স-লি।","পাঁচটি।","চার্লস ব্যাবেজ।"],"c":2},{"q":"আধুনিক অলিম্পিক গেমস প্রথম কোথায় অনুষ্ঠিত হয়?","a":["Read Only Memory।","উটপাখি।","এথেন্স, গ্রিসে ১৮৯৬ সালে।","১৯৭৪ সালে।"],"c":2},{"q":"কম্পিউটারের জনক কাকে বলা হয়?","a":["চার্লস ব্যাবেজ।","অস্ট্রেলিয়া।","উটপাখি।","হাকালুকি হাওর।"],"c":0},{"q":"World Wide Web-এর উদ্ভাবক কে?","a":["টিম বার্নার্স-লি।","এথেন্স, গ্রিসে ১৮৯৬ সালে।","১৯৭৪ সালে।","সুইস ফ্রাঁ।"],"c":0},{"q":"বাইনারি সংখ্যা পদ্ধতির ভিত্তি কত?","a":["সাহারা।","গ্রিনল্যান্ড।","২।","মেহেরপুরের বৈদ্যনাথতলায়, যা পরে মুজিবনগর নামকরণ করা হয়।"],"c":2},{"q":"কম্পিউটারে ১ বাইট সমান কত বিট?","a":["তাজউদ্দীন আহমদ।","১৯৯৯ সালে।","৮ বিট।","৪ নভেম্বর ১৯৭২।"],"c":2},{"q":"RAM-এর পূর্ণরূপ কী?","a":["Random Access Memory।","গ্রিনল্যান্ড।","পাঁচটি।","টিম বার্নার্স-লি।"],"c":0},{"q":"ROM-এর পূর্ণরূপ কী?","a":["Read Only Memory।","২।","চার্লস ব্যাবেজ।","হাকালুকি হাওর।"],"c":0},{"q":"GPS-এর পূর্ণরূপ কী?","a":["১৬ ডিসেম্বর ১৯৭২।","১৭ এপ্রিল ১৯৭১।","Global Positioning System।","সুইস ফ্রাঁ।"],"c":2},{"q":"AI-এর পূর্ণরূপ কী?","a":["বেগম খালেদা জিয়া।","Artificial Intelligence।","Read Only Memory।","লুই আই কান।"],"c":1}],"8":[{"q":"বাংলা সাহিত্যের প্রাচীনতম নিদর্শন কী?","a":["মাইকেল মধুসূদন দত্ত।","বঙ্কিমচন্দ্র চট্টোপাধ্যায়।","চর্যাপদ।","যে কাজ করে তাকে কর্তৃকারক বলে।"],"c":2},{"q":"চর্যাপদ কত সালে আবিষ্কৃত হয়?","a":["বিদেশি ভাষা থেকে বাংলায় আসা শব্দ।","ভীরু।","Phenomena.","১৯০৭ সালে।"],"c":3},{"q":"চর্যাপদ কোথা থেকে আবিষ্কৃত হয়?","a":["১১টি।","অপদার্থ ব্যক্তি।","একাধিক পদের সংক্ষেপে প্রকাশ।","নেপালের রাজদরবারের গ্রন্থাগার থেকে।"],"c":3},{"q":"বাংলা গদ্যের জনক কে?","a":["ঈশ্বরচন্দ্র বিদ্যাসাগর।","ক্রিয়ার কাজ যার ওপর পড়ে তাকে কর্মকারক বলে।","মাইকেল মধুসূদন দত্ত।","দূরদর্শী।"],"c":0},{"q":"বাংলা সাহিত্যের প্রথম সার্থক উপন্যাস কোনটি?","a":["Criteria.","Phenomena.","দুর্গেশনন্দিনী।","বিচার না করে অন্যকে অনুসরণ করা।"],"c":2},{"q":"‘কপালকুণ্ডলা’ কার লেখা?","a":["Phenomena.","বঙ্কিমচন্দ্র চট্টোপাধ্যায়।","চর্যাপদ।","Begun."],"c":1},{"q":"‘বিষাদ-সিন্ধু’ কার রচনা?","a":["ভাষার উচ্চারিত ক্ষুদ্রতম একককে ধ্বনি বলে।","রবীন্দ্রনাথ ঠাকুর।","মীর মশাররফ হোসেন।","মরণশীল।"],"c":2},{"q":"‘মেঘনাদবধ কাব্য’ কার লেখা?","a":["Plentiful.","মাইকেল মধুসূদন দত্ত।","১৯০৭ সালে।","Least."],"c":1},{"q":"‘বিদ্রোহী’ কবিতার কবি কে?","a":["মরণশীল।","৬ প্রকার।","Pessimistic.","কাজী নজরুল ইসলাম।"],"c":3},{"q":"‘সোনার তরী’ কাব্যের রচয়িতা কে?","a":["Plentiful.","নেপালের রাজদরবারের গ্রন্থাগার থেকে।","Pessimistic.","রবীন্দ্রনাথ ঠাকুর।"],"c":3},{"q":"ধ্বনি কাকে বলে?","a":["Farther/Further.","ভাষার উচ্চারিত ক্ষুদ্রতম একককে ধ্বনি বলে।","রবীন্দ্রনাথ ঠাকুর।","ধ্বনির লিখিত রূপকে বর্ণ বলে।"],"c":1},{"q":"বর্ণ কাকে বলে?","a":["ধ্বনির লিখিত রূপকে বর্ণ বলে।","Begun.","একাধিক পদের সংক্ষেপে প্রকাশ।","কৃতজ্ঞ।"],"c":0},{"q":"বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?","a":["দূরদর্শী।","Pessimistic.","১১টি।","বিচার না করে অন্যকে অনুসরণ করা।"],"c":2},{"q":"বাংলা বর্ণমালায় ব্যঞ্জনবর্ণ কয়টি?","a":["৩৯টি।","বিচার না করে অন্যকে অনুসরণ করা।","Least.","১৯০৭ সালে।"],"c":0},{"q":"সন্ধি কত প্রকার?","a":["স্থানীয় ভাষা থেকে আসা শব্দ।","৩ প্রকার।","ভাষার উচ্চারিত ক্ষুদ্রতম একককে ধ্বনি বলে।","সংস্কৃত থেকে অপরিবর্তিতভাবে বাংলায় আসা শব্দ।"],"c":1},{"q":"সমাসের প্রধান উদ্দেশ্য কী?","a":["১৯০৭ সালে।","একাধিক পদের সংক্ষেপে প্রকাশ।","Pessimistic.","ক্রিয়ার কাজ যার ওপর পড়ে তাকে কর্মকারক বলে।"],"c":1},{"q":"কারক কয় প্রকার?","a":["স্থানীয় ভাষা থেকে আসা শব্দ।","৬ প্রকার।","কাজী নজরুল ইসলাম।","ভাষার উচ্চারিত ক্ষুদ্রতম একককে ধ্বনি বলে।"],"c":1},{"q":"কর্তৃকারক কাকে বলে?","a":["Pessimistic.","দূরদর্শী।","যে কাজ করে তাকে কর্তৃকারক বলে।","Criteria."],"c":2},{"q":"কর্মকারক কাকে বলে?","a":["বঙ্কিমচন্দ্র চট্টোপাধ্যায়।","ক্রিয়ার কাজ যার ওপর পড়ে তাকে কর্মকারক বলে।","মরণশীল।","কৃতজ্ঞ।"],"c":1},{"q":"তৎসম শব্দ কাকে বলে?","a":["স্থানীয় ভাষা থেকে আসা শব্দ।","Phenomena.","Criteria.","সংস্কৃত থেকে অপরিবর্তিতভাবে বাংলায় আসা শব্দ।"],"c":3},{"q":"তদ্ভব শব্দ কাকে বলে?","a":["অপদার্থ ব্যক্তি।","মাইকেল মধুসূদন দত্ত।","রবীন্দ্রনাথ ঠাকুর।","সংস্কৃত শব্দ থেকে পরিবর্তিত হয়ে বাংলায় আসা শব্দ।"],"c":3},{"q":"দেশি শব্দ কী?","a":["Plentiful.","ক্রিয়ার কাজ যার ওপর পড়ে তাকে কর্মকারক বলে।","বিচার না করে অন্যকে অনুসরণ করা।","স্থানীয় ভাষা থেকে আসা শব্দ।"],"c":3},{"q":"বিদেশি শব্দ কী?","a":["বিদেশি ভাষা থেকে বাংলায় আসা শব্দ।","অপদার্থ ব্যক্তি।","ধ্বনির লিখিত রূপকে বর্ণ বলে।","Least."],"c":0},{"q":"‘অকাল কুষ্মাণ্ড’ বাগধারার অর্থ কী?","a":["অপদার্থ ব্যক্তি।","১১টি।","মীর মশাররফ হোসেন।","৩৯টি।"],"c":0},{"q":"‘গড্ডলিকা প্রবাহ’ অর্থ কী?","a":["৩ প্রকার।","বঙ্কিমচন্দ্র চট্টোপাধ্যায়।","বিচার না করে অন্যকে অনুসরণ করা।","বিদেশি ভাষা থেকে বাংলায় আসা শব্দ।"],"c":2},{"q":"‘যে উপকারীর উপকার স্বীকার করে’ এক কথায় কী?","a":["কৃতজ্ঞ।","৩৯টি।","বিদেশি ভাষা থেকে বাংলায় আসা শব্দ।","Temporary."],"c":0},{"q":"‘যে ভবিষ্যৎ চিন্তা করে’ এক কথায় কী?","a":["দূরদর্শী।","ক্রিয়ার কাজ যার ওপর পড়ে তাকে কর্মকারক বলে।","বিচার না করে অন্যকে অনুসরণ করা।","শব্দের আগে বসে শব্দের অর্থ পরিবর্তন করে এমন বর্ণ বা বর্ণসমষ্টি।"],"c":0},{"q":"‘অমর’ শব্দের বিপরীত কী?","a":["বঙ্কিমচন্দ্র চট্টোপাধ্যায়।","একাধিক পদের সংক্ষেপে প্রকাশ।","মরণশীল।","Begun."],"c":2},{"q":"‘নির্ভীক’ শব্দের বিপরীত কী?","a":["১১টি।","Least.","ধ্বনির লিখিত রূপকে বর্ণ বলে।","ভীরু।"],"c":3},{"q":"উপসর্গ কী?","a":["Hardworking.","শব্দের আগে বসে শব্দের অর্থ পরিবর্তন করে এমন বর্ণ বা বর্ণসমষ্টি।","মরণশীল।","Criteria."],"c":1},{"q":"What is the past participle of “Begin”?","a":["Begun.","যে কাজ করে তাকে কর্তৃকারক বলে।","Least.","দুর্গেশনন্দিনী।"],"c":0},{"q":"What is the past tense of “Choose”?","a":["Chose.","বঙ্কিমচন্দ্র চট্টোপাধ্যায়।","বিচার না করে অন্যকে অনুসরণ করা।","সংস্কৃত থেকে অপরিবর্তিতভাবে বাংলায় আসা শব্দ।"],"c":0},{"q":"What is the plural of “Phenomenon”?","a":["Hardworking.","Phenomena.","রবীন্দ্রনাথ ঠাকুর।","Plentiful."],"c":1},{"q":"What is the plural of “Criterion”?","a":["৬ প্রকার।","Criteria.","Pessimistic.","রবীন্দ্রনাথ ঠাকুর।"],"c":1},{"q":"What is the comparative form of “Far”?","a":["ভাষার উচ্চারিত ক্ষুদ্রতম একককে ধ্বনি বলে।","দূরদর্শী।","Farther/Further.","মীর মশাররফ হোসেন।"],"c":2},{"q":"What is the superlative form of “Little”?","a":["Least.","সংস্কৃত শব্দ থেকে পরিবর্তিত হয়ে বাংলায় আসা শব্দ।","কৃতজ্ঞ।","১১টি।"],"c":0},{"q":"What is the synonym of “Abundant”?","a":["Plentiful.","অপদার্থ ব্যক্তি।","স্থানীয় ভাষা থেকে আসা শব্দ।","Least."],"c":0},{"q":"What is the antonym of “Optimistic”?","a":["Hardworking.","ভীরু।","মীর মশাররফ হোসেন।","Pessimistic."],"c":3},{"q":"What is the synonym of “Diligent”?","a":["Hardworking.","ভীরু।","দুর্গেশনন্দিনী।","মাইকেল মধুসূদন দত্ত।"],"c":0},{"q":"What is the antonym of “Permanent”?","a":["Temporary.","Least.","Criteria.","ঈশ্বরচন্দ্র বিদ্যাসাগর।"],"c":0},{"q":"What is a complex sentence?","a":["A sentence containing one independent and at least one dependent clause.","৭২।","সংরক্ষণ করা।","৫।"],"c":0},{"q":"What is a compound sentence?","a":["A sentence containing two or more independent clauses.","৭/৬।","৭২।","১০০।"],"c":0},{"q":"What is a preposition?","a":["গুরুত্বপূর্ণ।","A poem was written by her.","৩৬।","A word that shows the relationship between a noun/pronoun and other words."],"c":3},{"q":"What is a conjunction?","a":["Is.","৭২।","A word that joins words, phrases or clauses.","১/৮।"],"c":2},{"q":"What is an interjection?","a":["১।","A word expressing sudden emotion.","At.","২১।"],"c":1},{"q":"Change into passive: “They are playing football.”","a":["Football is being played by them.","৮১।","১৫।","সংরক্ষণ করা।"],"c":0},{"q":"Change into passive: “She wrote a poem.”","a":["Strengthen.","৮১।","A poem was written by her.","৫ দিনে।"],"c":2},{"q":"Change into indirect speech: He said, “I will go.”","a":["১০০।","He said that he would go.","১০০ টাকা।","Strengthen."],"c":1},{"q":"Change into indirect speech: She said, “I am reading.”","a":["Beautiful.","৭।","She said that she was reading.","১০০।"],"c":2},{"q":"What is the correct form: Neither of the boys ___ present.","a":["Is.","Strengthen.","১০০।","Football is being played by them."],"c":0},{"q":"Fill in: He is good ___ mathematics.","a":["গুরুত্বপূর্ণ।","Beautiful.","At.","সংরক্ষণ করা।"],"c":2},{"q":"Fill in: She is interested ___ music.","a":["মূলধন × হার × সময় ÷ ১০০।","In.","৩৬।","Carefully."],"c":1},{"q":"What is the noun form of “Decide”?","a":["পরিণতি।","Strengthen.","Is.","Decision."],"c":3},{"q":"What is the adjective form of “Beauty”?","a":["সংরক্ষণ করা।","মূলধন × হার × সময় ÷ ১০০।","Beautiful.","৫ দিনে।"],"c":2},{"q":"What is the adverb form of “Careful”?","a":["১০০।","Carefully.","১৫।","গুরুত্বপূর্ণ।"],"c":1},{"q":"What is the verb form of “Strength”?","a":["Strengthen.","Football is being played by them.","৭।","A poem was written by her."],"c":0},{"q":"What is the opposite of “Artificial”?","a":["Carefully.","At.","Natural.","৫।"],"c":2},{"q":"What is the meaning of “Consequence”?","a":["৩৬।","পরিণতি।","৭।","১০০।"],"c":1},{"q":"What is the meaning of “Preserve”?","a":["সংরক্ষণ করা।","২১।","Strengthen.","She said that she was reading."],"c":0},{"q":"What is the meaning of “Significant”?","a":["He said that he would go.","A sentence containing one independent and at least one dependent clause.","Natural.","গুরুত্বপূর্ণ।"],"c":3},{"q":"২৪ ও ৩৬-এর ল.সা.গু কত?","a":["৭।","৭২।","Is.","Football is being played by them."],"c":1},{"q":"৪৮ ও ৬০-এর গ.সা.গু কত?","a":["Natural.","গুরুত্বপূর্ণ।","১২।","৫/৮।"],"c":2},{"q":"২⁶-এর মান কত?","a":["At.","১২।","৬৪।","গুরুত্বপূর্ণ।"],"c":2},{"q":"৩⁴-এর মান কত?","a":["Decision.","Football is being played by them.","৮১।","৫/৮।"],"c":2},{"q":"√২২৫ কত?","a":["A word expressing sudden emotion.","৭।","১।","১৫।"],"c":3},{"q":"∛১২৫ কত?","a":["৩৫।","১০০ টাকা।","৫।","At."],"c":2},{"q":"০.১২৫-কে ভগ্নাংশে প্রকাশ করো।","a":["১২।","At.","A sentence containing one independent and at least one dependent clause.","১/৮।"],"c":3},{"q":"৫/৬ + ১/৩ = কত?","a":["A sentence containing two or more independent clauses.","৭/৬।","২১।","A word that joins words, phrases or clauses."],"c":1},{"q":"৭/৮ - ১/৪ = কত?","a":["৮১।","১/৮।","৫/৮।","৩৬।"],"c":2},{"q":"২.৫ × ০.৪ = কত?","a":["A word expressing sudden emotion.","৩৬।","১।","৭/৬।"],"c":2},{"q":"৮০০-এর ১২.৫% কত?","a":["Is.","১০০।","She said that she was reading.","A word expressing sudden emotion."],"c":1},{"q":"৬০০ টাকার ১৫% কত?","a":["৬৪।","Football is being played by them.","৯০ টাকা।","৭/৬।"],"c":2},{"q":"৪:৭ অনুপাতের যোগফল ৫৫ হলে বড় অংশ কত?","a":["৭।","৩৫।","৫ দিনে।","১০০।"],"c":1},{"q":"১২, ১৮, ২৪, ৩০-এর গড় কত?","a":["৯০ টাকা।","পরিণতি।","Carefully.","২১।"],"c":3},{"q":"৫ জন শ্রমিক ১০ দিনে কাজ করলে ১০ জন শ্রমিক কত দিনে করবে?","a":["৯০ টাকা।","৫ দিনে।","১।","She said that she was reading."],"c":1},{"q":"১০০০ টাকার ৫% হারে ২ বছরের সরল সুদ কত?","a":["গুরুত্বপূর্ণ।","১০০ টাকা।","৭২।","৫ দিনে।"],"c":1},{"q":"সরল সুদের সূত্র কী?","a":["মূলধন × হার × সময় ÷ ১০০।","সংরক্ষণ করা।","A word that joins words, phrases or clauses.","২১।"],"c":0},{"q":"2x + 7 = 21 হলে x কত?","a":["A word that joins words, phrases or clauses.","৭।","১/৮।","মূলধন × হার × সময় ÷ ১০০।"],"c":1},{"q":"5x − 9 = 16 হলে x কত?","a":["৯০ টাকা।","৫ দিনে।","He said that he would go.","৫।"],"c":3},{"q":"x/4 = 9 হলে x কত?","a":["A sentence containing two or more independent clauses.","She said that she was reading.","৩৬।","৭/৬।"],"c":2},{"q":"(a+b)²-এর সূত্র কী?","a":["২⁴ × ৩²।","১/২ × সমান্তরাল বাহুদ্বয়ের যোগফল × উচ্চতা।","৩০।","a² + 2ab + b²।"],"c":3},{"q":"(a−b)²-এর সূত্র কী?","a":["২০০।","প্রাপ্তবয়স্ক মানুষের ২০৬টি।","a² − 2ab + b²।","৮টি।"],"c":2},{"q":"a² − b²-এর উৎপাদক কী?","a":["১৬।","(a+b)(a−b)।","গুরুমস্তিষ্ক।","পানি ও কার্বন ডাই-অক্সাইড।"],"c":1},{"q":"ত্রিভুজের ক্ষেত্রফলের সূত্র কী?","a":["৬০°।","Deoxyribonucleic Acid।","১/২ × ভূমি × উচ্চতা।","গলগণ্ড।"],"c":2},{"q":"সামান্তরিকের ক্ষেত্রফল কত?","a":["ভূমি × উচ্চতা।","পূর্ণকোণ।","৬০°।","a² + 2ab + b²।"],"c":0},{"q":"ট্রাপিজিয়ামের ক্ষেত্রফলের সূত্র কী?","a":["১/২ × সমান্তরাল বাহুদ্বয়ের যোগফল × উচ্চতা।","১৬।","Deoxyribonucleic Acid।","বেরিবেরি।"],"c":0},{"q":"বৃত্তের ব্যাস ১৪ সেমি হলে ব্যাসার্ধ কত?","a":["নিউক্লিয়াস।","কার্ল ল্যান্ডস্টাইনার।","১/২ × ভূমি × উচ্চতা।","৭ সেমি।"],"c":3},{"q":"৯০° কোণকে কী বলে?","a":["a² + 2ab + b²।","সমকোণ।","বেরিবেরি।","অগ্ন্যাশয়।"],"c":1},{"q":"১৮০° কোণকে কী বলে?","a":["সেলুলোজ।","২⁴ × ৩²।","সরলকোণ।","১/২ × সমান্তরাল বাহুদ্বয়ের যোগফল × উচ্চতা।"],"c":2},{"q":"৩৬০° কোণকে কী বলে?","a":["জাইলেম।","রাতকানা রোগ।","পূর্ণকোণ।","প্রাপ্তবয়স্ক মানুষের ২০৬টি।"],"c":2},{"q":"৩, ৪, ৫ বাহুবিশিষ্ট ত্রিভুজটি কী ধরনের?","a":["৭৫।","a² + 2ab + b²।","৩০।","সমকোণী ত্রিভুজ।"],"c":3},{"q":"সমবাহু ত্রিভুজের প্রতিটি কোণ কত?","a":["৬০°।","মাইটোকন্ড্রিয়া।","রাতকানা রোগ।","ফুসফুস।"],"c":0},{"q":"১ থেকে ২০ পর্যন্ত মৌলিক সংখ্যা কয়টি?","a":["৬০°।","সরলকোণ।","৮টি।","জাইলেম।"],"c":2},{"q":"১৫ ও ২৫-এর ল.সা.গু কত?","a":["৭ সেমি।","৭৫।","বেরিবেরি।","রাতকানা রোগ।"],"c":1},{"q":"১৪৪-এর মৌলিক উৎপাদক কী?","a":["১/২ × ভূমি × উচ্চতা।","১৪৩।","২⁴ × ৩²।","ফুসফুসের বায়ুথলিতে।"],"c":2},{"q":"১০০১ ÷ ৭ = কত?","a":["১৪৩।","১/২ × ভূমি × উচ্চতা।","৮টি।","ফুসফুসের বায়ুথলিতে।"],"c":0},{"q":"০.০১-এর শতকরা মান কত?","a":["১%।","ফ্লোয়েম।","১৬।","৭ সেমি।"],"c":0},{"q":"১:২:৩ অনুপাতে ৬০ ভাগ করলে বৃহত্তম অংশ কত?","a":["৩০।","৭৫।","(a+b)(a−b)।","পূর্ণকোণ।"],"c":0},{"q":"২x + 3y, যেখানে x=2 এবং y=4, মান কত?","a":["a² + 2ab + b²।","১৬।","পানি ও কার্বন ডাই-অক্সাইড।","গুরুমস্তিষ্ক।"],"c":1},{"q":"একটি সংখ্যার ৪০% যদি ৮০ হয়, সংখ্যাটি কত?","a":["কার্ল ল্যান্ডস্টাইনার।","গলগণ্ড।","২০০।","সমকোণী ত্রিভুজ।"],"c":2},{"q":"কোষের শক্তিঘর বলা হয় কাকে?","a":["মাইটোকন্ড্রিয়া।","a² + 2ab + b²।","৭৫।","ফুসফুস।"],"c":0},{"q":"কোষের নিয়ন্ত্রণকেন্দ্র কী?","a":["নিউক্লিয়াস।","সেলুলোজ।","a² − 2ab + b²।","৬০°।"],"c":0},{"q":"উদ্ভিদ কোষে কোষপ্রাচীর কী দিয়ে গঠিত?","a":["৭ সেমি।","সেলুলোজ।","১৪৩।","ফুসফুস।"],"c":1},{"q":"বংশগতির প্রধান একক কী?","a":["বেরিবেরি।","a² − 2ab + b²।","জিন।","অণুচক্রিকা।"],"c":2},{"q":"DNA-এর পূর্ণরূপ কী?","a":["Deoxyribonucleic Acid।","রক্তে গ্লুকোজের মাত্রা নিয়ন্ত্রণ করা।","a² − 2ab + b²।","পানি ও কার্বন ডাই-অক্সাইড।"],"c":0},{"q":"সালোকসংশ্লেষণের প্রধান কাঁচামাল কী?","a":["কার্ল ল্যান্ডস্টাইনার।","পানি ও কার্বন ডাই-অক্সাইড।","ফুসফুসের বায়ুথলিতে।","a² + 2ab + b²।"],"c":1},{"q":"উদ্ভিদের পানি পরিবহন করে কোন কলা?","a":["ফুসফুসের বায়ুথলিতে।","বেরিবেরি।","জাইলেম।","পানি ও কার্বন ডাই-অক্সাইড।"],"c":2},{"q":"উদ্ভিদের খাদ্য পরিবহন করে কোন কলা?","a":["রক্তে গ্লুকোজের মাত্রা নিয়ন্ত্রণ করা।","অণুচক্রিকা।","বেরিবেরি।","ফ্লোয়েম।"],"c":3},{"q":"মানবদেহে রক্ত জমাট বাঁধতে সাহায্য করে কোন রক্তকণিকা?","a":["গুরুমস্তিষ্ক।","১%।","অণুচক্রিকা।","৭৫।"],"c":2},{"q":"রক্তের তরল অংশকে কী বলে?","a":["২⁴ × ৩²।","১%।","সরলকোণ।","প্লাজমা।"],"c":3},{"q":"ইনসুলিন কোন অঙ্গ থেকে নিঃসৃত হয়?","a":["নিউক্লিয়াস।","সেলুলোজ।","অগ্ন্যাশয়।","a² + 2ab + b²।"],"c":2},{"q":"ইনসুলিনের প্রধান কাজ কী?","a":["ফ্লোয়েম।","a² + 2ab + b²।","(a+b)(a−b)।","রক্তে গ্লুকোজের মাত্রা নিয়ন্ত্রণ করা।"],"c":3},{"q":"মানুষের শ্বাস-প্রশ্বাসের প্রধান অঙ্গ কী?","a":["ভূমি × উচ্চতা।","ফুসফুস।","রাতকানা রোগ।","৭৫।"],"c":1},{"q":"গ্যাস বিনিময় কোথায় ঘটে?","a":["a² − 2ab + b²।","সেলুলোজ।","প্লাজমা।","ফুসফুসের বায়ুথলিতে।"],"c":3},{"q":"মানবদেহে হাড়ের সংখ্যা কত?","a":["২⁴ × ৩²।","রাতকানা রোগ।","গুরুমস্তিষ্ক।","প্রাপ্তবয়স্ক মানুষের ২০৬টি।"],"c":3},{"q":"মানুষের মস্তিষ্কের সবচেয়ে বড় অংশ কী?","a":["গুরুমস্তিষ্ক।","জিন।","গলগণ্ড।","অণুচক্রিকা।"],"c":0},{"q":"রক্তের গ্রুপ আবিষ্কার করেন কে?","a":["কার্ল ল্যান্ডস্টাইনার।","ভূমি × উচ্চতা।","জাইলেম।","নিউক্লিয়াস।"],"c":0},{"q":"ভিটামিন A-এর অভাবে কী হয়?","a":["রাতকানা রোগ।","মাইটোকন্ড্রিয়া।","১৬।","(a+b)(a−b)।"],"c":0},{"q":"আয়োডিনের অভাবে কী রোগ হতে পারে?","a":["বেরিবেরি।","ফুসফুসের বায়ুথলিতে।","সমকোণী ত্রিভুজ।","গলগণ্ড।"],"c":3},{"q":"ভিটামিন B₁-এর অভাবে কী রোগ হয়?","a":["অণুচক্রিকা।","১%।","গলগণ্ড।","বেরিবেরি।"],"c":3},{"q":"নিউটনের প্রথম সূত্রকে কী বলা হয়?","a":["Au।","জড়তার সূত্র।","তাজউদ্দীন আহমদ।","V = IR।"],"c":1},{"q":"নিউটনের দ্বিতীয় সূত্রের গাণিতিক রূপ কী?","a":["Au।","পদ্মা নদী।","F = ma।","ঢাকা বিশ্ববিদ্যালয় এলাকায়।"],"c":2},{"q":"নিউটনের তৃতীয় সূত্র কী?","a":["প্রত্যেক ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে।","Fe।","সোডিয়াম ক্লোরাইড।","V = IR।"],"c":0},{"q":"শক্তির SI একক কী?","a":["ঢাকা বিশ্ববিদ্যালয় এলাকায়।","ওহম।","জুল।","হাকালুকি হাওর।"],"c":2},{"q":"চাপের SI একক কী?","a":["প্রত্যেক ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে।","পাসকেল।","ঢাকা বিশ্ববিদ্যালয় এলাকায়।","ভোল্টমিটার।"],"c":1},{"q":"ঘনত্বের সূত্র কী?","a":["ভর ÷ আয়তন।","সৈয়দ নজরুল ইসলাম।","অ্যামিটার।","প্রত্যেক ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে।"],"c":0},{"q":"তড়িৎ প্রবাহ মাপার যন্ত্র কী?","a":["V = IR।","পদ্মা নদী।","জুল।","অ্যামিটার।"],"c":3},{"q":"বিভব পার্থক্য মাপার যন্ত্র কী?","a":["১৬ ডিসেম্বর ১৯৭২।","ভোল্টমিটার।","তাজউদ্দীন আহমদ।","ভর ÷ আয়তন।"],"c":1},{"q":"বৈদ্যুতিক রোধের একক কী?","a":["আলোকরশ্মিকে অপসারী করে।","F = ma।","ওহম।","Ag।"],"c":2},{"q":"ওহমের সূত্র কী?","a":["২১ ফেব্রুয়ারি ১৯৫২।","ওহম।","V = IR।","১১টি।"],"c":2},{"q":"শব্দের তীব্রতা সাধারণত কোন এককে প্রকাশ করা হয়?","a":["পাসকেল।","ডেসিবেল।","প্রত্যেক ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে।","ওহম।"],"c":1},{"q":"আলোর প্রতিফলনের সূত্র কয়টি?","a":["২টি।","হাকালুকি হাওর।","তাজউদ্দীন আহমদ।","Fe।"],"c":0},{"q":"উত্তল লেন্স কী করে?","a":["আলোকরশ্মিকে অভিসারী করে।","ভোলা।","ইউরো।","প্রত্যেক ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে।"],"c":0},{"q":"অবতল লেন্স কী করে?","a":["জুল।","আলোকরশ্মিকে অপসারী করে।","Fe।","Au।"],"c":1},{"q":"অ্যাসিডের pH মান সাধারণত কতের কম?","a":["ভর ÷ আয়তন।","ভোল্টমিটার।","৭-এর কম।","আলোকরশ্মিকে অপসারী করে।"],"c":2},{"q":"ক্ষারের pH মান সাধারণত কতের বেশি?","a":["৭-এর বেশি।","Fe।","৪ নভেম্বর ১৯৭২।","সাভারে।"],"c":0},{"q":"সাধারণ লবণের রাসায়নিক নাম কী?","a":["১৯৬৬ সালে।","সোডিয়াম ক্লোরাইড।","আলোকরশ্মিকে অভিসারী করে।","সৈয়দ নজরুল ইসলাম।"],"c":1},{"q":"লোহার রাসায়নিক প্রতীক কী?","a":["ওহম।","V = IR।","নারায়ণগঞ্জ।","Fe।"],"c":3},{"q":"সোনার রাসায়নিক প্রতীক কী?","a":["Au।","Ag।","ভোল্টমিটার।","প্রত্যেক ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে।"],"c":0},{"q":"রূপার রাসায়নিক প্রতীক কী?","a":["সোডিয়াম ক্লোরাইড।","নারায়ণগঞ্জ।","আলোকরশ্মিকে অভিসারী করে।","Ag।"],"c":3},{"q":"বাংলাদেশের সংবিধান প্রণীত হয় কবে?","a":["V = IR।","আলোকরশ্মিকে অভিসারী করে।","২টি।","৪ নভেম্বর ১৯৭২।"],"c":3},{"q":"বাংলাদেশের সংবিধান কার্যকর হয় কবে?","a":["আলোকরশ্মিকে অপসারী করে।","১৬ ডিসেম্বর ১৯৭২।","৭-এর কম।","তাজউদ্দীন আহমদ।"],"c":1},{"q":"বাংলাদেশের মুক্তিযুদ্ধের সর্বাধিনায়ক কে ছিলেন?","a":["১১টি।","জেনারেল এম. এ. জি. ওসমানী।","ইউরো।","Au।"],"c":1},{"q":"মুক্তিযুদ্ধের সময় বাংলাদেশকে কয়টি সেক্টরে ভাগ করা হয়েছিল?","a":["সৈয়দ নজরুল ইসলাম।","সোডিয়াম ক্লোরাইড।","১১টি।","আলোকরশ্মিকে অপসারী করে।"],"c":2},{"q":"মুজিবনগর সরকার শপথ গ্রহণ করে কবে?","a":["১৭ এপ্রিল ১৯৭১।","হাকালুকি হাওর।","২১ ফেব্রুয়ারি ১৯৫২।","১১টি।"],"c":0},{"q":"বাংলাদেশের প্রথম অস্থায়ী রাষ্ট্রপতি কে ছিলেন?","a":["জুল।","সৈয়দ নজরুল ইসলাম।","১৯৬৯ সালে।","জড়তার সূত্র।"],"c":1},{"q":"বাংলাদেশের প্রথম প্রধানমন্ত্রী কে ছিলেন?","a":["ভোলা।","ভারত।","তাজউদ্দীন আহমদ।","সোডিয়াম ক্লোরাইড।"],"c":2},{"q":"ভাষা আন্দোলনের ঐতিহাসিক দিন কোনটি?","a":["ঢাকা বিশ্ববিদ্যালয় এলাকায়।","জেনারেল এম. এ. জি. ওসমানী।","২১ ফেব্রুয়ারি ১৯৫২।","নারায়ণগঞ্জ।"],"c":2},{"q":"ছয় দফা দাবি উত্থাপিত হয় কত সালে?","a":["Ag।","১৯৬৬ সালে।","সোডিয়াম ক্লোরাইড।","ভোল্টমিটার।"],"c":1},{"q":"গণ-অভ্যুত্থান সংঘটিত হয় কত সালে?","a":["নারায়ণগঞ্জ।","ভোল্টমিটার।","১৯৬৯ সালে।","Au।"],"c":2},{"q":"বাংলাদেশের বৃহত্তম দ্বীপ কোনটি?","a":["ইউরো।","ভোলা।","নারায়ণগঞ্জ।","পদ্মা নদী।"],"c":1},{"q":"বাংলাদেশের বৃহত্তম হাওর কোনটি?","a":["ভর ÷ আয়তন।","১৯৮৫ সালে।","হাকালুকি হাওর।","Au।"],"c":2},{"q":"বাংলাদেশের প্রধান নদীবন্দরগুলোর একটি কোনটি?","a":["৭-এর বেশি।","১৯৬৯ সালে।","অ্যামিটার।","নারায়ণগঞ্জ।"],"c":3},{"q":"পদ্মা সেতু কোন নদীর ওপর নির্মিত?","a":["ভারত।","পদ্মা নদী।","ডেসিবেল।","F = ma।"],"c":1},{"q":"বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায় অবস্থিত?","a":["ডেসিবেল।","সাভারে।","২টি।","V = IR।"],"c":1},{"q":"বাংলাদেশের কেন্দ্রীয় শহীদ মিনার কোথায়?","a":["নারায়ণগঞ্জ।","সাভারে।","ঢাকা বিশ্ববিদ্যালয় এলাকায়।","১৭ এপ্রিল ১৯৭১।"],"c":2},{"q":"সার্ক প্রতিষ্ঠিত হয় কত সালে?","a":["১৯৮৫ সালে।","সোডিয়াম ক্লোরাইড।","তাজউদ্দীন আহমদ।","৭-এর বেশি।"],"c":0},{"q":"সার্কের সদর দপ্তর কোথায়?","a":["নারায়ণগঞ্জ।","২১ ফেব্রুয়ারি ১৯৫২।","কাঠমান্ডু, নেপাল।","১৬ ডিসেম্বর ১৯৭২।"],"c":2},{"q":"ইউরোপীয় ইউনিয়নের মুদ্রার নাম কী?","a":["V = IR।","ভোলা।","ইউরো।","Ag।"],"c":2},{"q":"বিশ্বের বৃহত্তম গণতান্ত্রিক দেশ কোনটি?","a":["১৯৮৫ সালে।","ভারত।","কাঠমান্ডু, নেপাল।","জেনারেল এম. এ. জি. ওসমানী।"],"c":1},{"q":"আয়তনে বিশ্বের বৃহত্তম দেশ কোনটি?","a":["স্টেপিস।","কম্পিউটারকে নির্দেশ দেওয়ার ভাষা।","রাশিয়া।","ভ্যাটিকান সিটি।"],"c":2},{"q":"বিশ্বের ক্ষুদ্রতম স্বাধীন রাষ্ট্র কোনটি?","a":["ভ্যাটিকান সিটি।","১০২৪ বাইট।","অ্যাওর্টা।","সমস্যা সমাধানের ধাপে ধাপে নির্দেশনা।"],"c":0},{"q":"আফ্রিকার দীর্ঘতম নদী কোনটি?","a":["নীলনদ।","Uniform Resource Locator।","কম্পিউটারের হার্ডওয়্যার ও সফটওয়্যার পরিচালনা করা।","৮।"],"c":0},{"q":"পৃথিবীর গভীরতম মহাসাগর কোনটি?","a":["ক্ষতিকর প্রোগ্রাম, যা কম্পিউটারের কাজে বিঘ্ন ঘটাতে পারে।","শুক্র।","প্রশান্ত মহাসাগর।","গ্রেট ব্যারিয়ার রিফ।"],"c":2},{"q":"পৃথিবীর সর্বোচ্চ মালভূমি কোনটি?","a":["অ্যাওর্টা।","রাশিয়া।","Uniform Resource Locator।","তিব্বত মালভূমি।"],"c":3},{"q":"জাতিসংঘের নিরাপত্তা পরিষদের স্থায়ী সদস্য কয়টি?","a":["একটি অপারেটিং সিস্টেম।","৮ মার্চ।","কম্পিউটারকে নির্দেশ দেওয়ার ভাষা।","৫টি।"],"c":3},{"q":"আন্তর্জাতিক বিচার আদালত কোথায় অবস্থিত?","a":["৮।","দ্য হেগ, নেদারল্যান্ডস।","সূর্য।","রাশিয়া।"],"c":1},{"q":"বিশ্ব পরিবেশ দিবস কবে?","a":["তিব্বত মালভূমি।","শনি।","সূর্য।","৫ জুন।"],"c":3},{"q":"বিশ্ব মানবাধিকার দিবস কবে?","a":["Local Area Network।","৫ জুন।","১০ ডিসেম্বর।","নীলনদ।"],"c":2},{"q":"আন্তর্জাতিক নারী দিবস কবে?","a":["ক্ষতিকর প্রোগ্রাম, যা কম্পিউটারের কাজে বিঘ্ন ঘটাতে পারে।","৮ মার্চ।","দ্য হেগ, নেদারল্যান্ডস।","১৬।"],"c":1},{"q":"কম্পিউটারের প্রধান প্রসেসিং অংশ কোনটি?","a":["CPU।","কম্পিউটারকে নির্দেশ দেওয়ার ভাষা।","বড় ও ছোট হাতের অক্ষর, সংখ্যা এবং বিশেষ চিহ্নের সমন্বয়।","১০২৪ বাইট।"],"c":0},{"q":"অপারেটিং সিস্টেমের কাজ কী?","a":["গ্রেট ব্যারিয়ার রিফ।","২।","কম্পিউটারের হার্ডওয়্যার ও সফটওয়্যার পরিচালনা করা।","অ্যাওর্টা।"],"c":2},{"q":"Linux কী?","a":["ক্ষতিকর প্রোগ্রাম, যা কম্পিউটারের কাজে বিঘ্ন ঘটাতে পারে।","একটি অপারেটিং সিস্টেম।","১০ ডিসেম্বর।","হিসাব ও তথ্য বিশ্লেষণে।"],"c":1},{"q":"Microsoft Word কী ধরনের সফটওয়্যার?","a":["প্রতারণার মাধ্যমে গোপন তথ্য হাতিয়ে নেওয়ার চেষ্টা।","স্পুটনিক-১।","ওয়ার্ড প্রসেসিং সফটওয়্যার।","২।"],"c":2},{"q":"Microsoft Excel কী কাজে ব্যবহৃত হয়?","a":["ভ্যাটিকান সিটি।","তিব্বত মালভূমি।","১০ ডিসেম্বর।","হিসাব ও তথ্য বিশ্লেষণে।"],"c":3},{"q":"URL-এর পূর্ণরূপ কী?","a":["রাশিয়া।","Uniform Resource Locator।","স্বাভাবিক বায়ুচাপে ১০০° সেলসিয়াস।","অ্যাওর্টা।"],"c":1},{"q":"IP-এর পূর্ণরূপ কী?","a":["২।","Internet Protocol।","স্পুটনিক-১।","ভ্যাটিকান সিটি।"],"c":1},{"q":"LAN-এর পূর্ণরূপ কী?","a":["সমস্যা সমাধানের ধাপে ধাপে নির্দেশনা।","শনি।","Local Area Network।","৫টি।"],"c":2},{"q":"WAN-এর পূর্ণরূপ কী?","a":["একটি অপারেটিং সিস্টেম।","Wide Area Network।","গ্রেট ব্যারিয়ার রিফ।","স্বাভাবিক বায়ুচাপে ১০০° সেলসিয়াস।"],"c":1},{"q":"HTML কী?","a":["সমস্যা সমাধানের ধাপে ধাপে নির্দেশনা।","প্রতারণার মাধ্যমে গোপন তথ্য হাতিয়ে নেওয়ার চেষ্টা।","ওয়েব পেজ তৈরির মার্কআপ ভাষা।","১০ ডিসেম্বর।"],"c":2},{"q":"অ্যালগরিদম কী?","a":["৮।","দ্য হেগ, নেদারল্যান্ডস।","সমস্যা সমাধানের ধাপে ধাপে নির্দেশনা।","৫টি।"],"c":2},{"q":"প্রোগ্রামিং ভাষা কী?","a":["কম্পিউটারকে নির্দেশ দেওয়ার ভাষা।","ইন্টারনেটের মাধ্যমে কম্পিউটিং সেবা ব্যবহার করা।","ওয়ার্ড প্রসেসিং সফটওয়্যার।","প্রশান্ত মহাসাগর।"],"c":0},{"q":"বাইনারি সংখ্যা পদ্ধতির ভিত্তি কত?","a":["২।","শুক্র।","তিব্বত মালভূমি।","Internet Protocol।"],"c":0},{"q":"অক্টাল সংখ্যা পদ্ধতির ভিত্তি কত?","a":["ওয়েব পেজ তৈরির মার্কআপ ভাষা।","৮।","নিল আর্মস্ট্রং।","৮ মার্চ।"],"c":1},{"q":"হেক্সাডেসিমাল সংখ্যা পদ্ধতির ভিত্তি কত?","a":["২।","বড় ও ছোট হাতের অক্ষর, সংখ্যা এবং বিশেষ চিহ্নের সমন্বয়।","শনি।","১৬।"],"c":3},{"q":"১ কিলোবাইটে প্রচলিত বাইনারি হিসাবে কত বাইট?","a":["৫টি।","স্বাভাবিক বায়ুচাপে ১০০° সেলসিয়াস।","হিসাব ও তথ্য বিশ্লেষণে।","১০২৪ বাইট।"],"c":3},{"q":"ফিশিং কী?","a":["প্রতারণার মাধ্যমে গোপন তথ্য হাতিয়ে নেওয়ার চেষ্টা।","CPU।","স্টেপিস।","হিসাব ও তথ্য বিশ্লেষণে।"],"c":0},{"q":"কম্পিউটার ভাইরাস কী?","a":["ওয়ার্ড প্রসেসিং সফটওয়্যার।","ক্ষতিকর প্রোগ্রাম, যা কম্পিউটারের কাজে বিঘ্ন ঘটাতে পারে।","Local Area Network।","ওয়েব পেজ তৈরির মার্কআপ ভাষা।"],"c":1},{"q":"শক্তিশালী পাসওয়ার্ডের বৈশিষ্ট্য কী?","a":["Wide Area Network।","কম্পিউটারের হার্ডওয়্যার ও সফটওয়্যার পরিচালনা করা।","বড় ও ছোট হাতের অক্ষর, সংখ্যা এবং বিশেষ চিহ্নের সমন্বয়।","স্পুটনিক-১।"],"c":2},{"q":"ক্লাউড কম্পিউটিং কী?","a":["ইন্টারনেটের মাধ্যমে কম্পিউটিং সেবা ব্যবহার করা।","ওয়েব পেজ তৈরির মার্কআপ ভাষা।","দ্য হেগ, নেদারল্যান্ডস।","সূর্য।"],"c":0},{"q":"পৃথিবীর সবচেয়ে বড় প্রবালপ্রাচীর কোনটি?","a":["ওয়েব পেজ তৈরির মার্কআপ ভাষা।","গ্রেট ব্যারিয়ার রিফ।","একটি অপারেটিং সিস্টেম।","স্টেপিস।"],"c":1},{"q":"কোন গ্রহের বলয় সবচেয়ে বিখ্যাত?","a":["শনি।","প্রতারণার মাধ্যমে গোপন তথ্য হাতিয়ে নেওয়ার চেষ্টা।","গ্রেট ব্যারিয়ার রিফ।","Local Area Network।"],"c":0},{"q":"সৌরজগতের সবচেয়ে উষ্ণ গ্রহ কোনটি?","a":["ওয়ার্ড প্রসেসিং সফটওয়্যার।","শুক্র।","হিসাব ও তথ্য বিশ্লেষণে।","রাশিয়া।"],"c":1},{"q":"পৃথিবীর নিকটতম নক্ষত্র কোনটি?","a":["ভ্যাটিকান সিটি।","২।","নিল আর্মস্ট্রং।","সূর্য।"],"c":3},{"q":"চাঁদে প্রথম পা রাখা মানুষ কে?","a":["তিব্বত মালভূমি।","সূর্য।","নিল আর্মস্ট্রং।","ক্ষতিকর প্রোগ্রাম, যা কম্পিউটারের কাজে বিঘ্ন ঘটাতে পারে।"],"c":2},{"q":"প্রথম কৃত্রিম উপগ্রহের নাম কী?","a":["ক্ষতিকর প্রোগ্রাম, যা কম্পিউটারের কাজে বিঘ্ন ঘটাতে পারে।","শুক্র।","গ্রেট ব্যারিয়ার রিফ।","স্পুটনিক-১।"],"c":3},{"q":"মানবদেহের সবচেয়ে ছোট হাড় কোনটি?","a":["৮।","স্টেপিস।","ট্রপোস্ফিয়ার।","বড় ও ছোট হাতের অক্ষর, সংখ্যা এবং বিশেষ চিহ্নের সমন্বয়।"],"c":1},{"q":"মানবদেহের সবচেয়ে বড় ধমনি কোনটি?","a":["হিসাব ও তথ্য বিশ্লেষণে।","অ্যাওর্টা।","কম্পিউটারের হার্ডওয়্যার ও সফটওয়্যার পরিচালনা করা।","Internet Protocol।"],"c":1},{"q":"পানির স্ফুটনাঙ্ক কত?","a":["ইন্টারনেটের মাধ্যমে কম্পিউটিং সেবা ব্যবহার করা।","ট্রপোস্ফিয়ার।","গ্রেট ব্যারিয়ার রিফ।","স্বাভাবিক বায়ুচাপে ১০০° সেলসিয়াস।"],"c":3},{"q":"পৃথিবীর বায়ুমণ্ডলের সবচেয়ে নিচের স্তর কোনটি?","a":["হিসাব ও তথ্য বিশ্লেষণে।","স্বাভাবিক বায়ুচাপে ১০০° সেলসিয়াস।","ট্রপোস্ফিয়ার।","কম্পিউটারকে নির্দেশ দেওয়ার ভাষা।"],"c":2}]};
+let selectedClass = Math.min(8, Math.max(1, Number(data.selectedClass || 1)));
+let questions = questionBank[selectedClass];
+
+let currentQuestion = null;
+let answeredCurrent = false;
+let questionIndex = 0;
+let shuffled = [];
+
+function shuffleQuestions() {
+    questions = questionBank[selectedClass] || [];
+    shuffled = [...questions].sort(() => Math.random() - 0.5);
+    questionIndex = 0;
+}
+
+function changeClass(value) {
+    const nextClass = Number(value);
+    if (!Number.isInteger(nextClass) || nextClass < 1 || nextClass > 8) return;
+    // বর্তমান শ্রেণির সব অগ্রগতি আগে সংরক্ষণ করো।
+    save();
+    selectedClass = nextClass;
+    data = cleanProfile(allProfiles[String(selectedClass)], selectedClass);
+    document.getElementById("classSelect").value = String(selectedClass);
+    document.getElementById("startClassSelect").value = String(selectedClass);
+    shuffleQuestions();
+    loadQuestion();
+    updateUI();
+    renderHistory();
+    renderShop();
+    save();
+    toast(["","প্রথম","দ্বিতীয়","তৃতীয়","চতুর্থ","পঞ্চম","ষষ্ঠ","সপ্তম","অষ্টম"][selectedClass] + " শ্রেণির আলাদা প্রোফাইল খোলা হয়েছে!");
+}
+
+function startQuiz() {
+    changeClass(document.getElementById("startClassSelect").value);
+    document.getElementById("classGate").style.display = "none";
+    openTab("quiz");
+}
+
+function loadQuestion() {
+    if (!shuffled.length) {
+        currentQuestion = null;
+        answeredCurrent = false;
+        document.getElementById("qNumber").textContent = "প্রশ্ন নেই";
+        document.getElementById("question").textContent = "এই শ্রেণির প্রশ্ন এখনো যোগ করা হয়নি।";
+        document.getElementById("answers").innerHTML = "";
+        document.getElementById("feedback").textContent = "এই শ্রেণিতে এখনো প্রশ্ন যোগ করা হয়নি।";
+        document.getElementById("nextBtn").disabled = true;
+        return;
+    }
+    if (questionIndex >= shuffled.length) shuffleQuestions();
+
+    currentQuestion = shuffled[questionIndex];
+    answeredCurrent = false;
+    document.getElementById("classSelect").value = String(selectedClass);
+
+    document.getElementById("qNumber").textContent =
+        "প্রশ্ন " + (questionIndex + 1);
+
+    document.getElementById("question").textContent =
+        currentQuestion.q;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("nextBtn").disabled = true;
+
+    const area = document.getElementById("answers");
+    area.innerHTML = "";
+
+    currentQuestion.a.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.className = "answer";
+        btn.textContent = answer;
+        btn.onclick = () => checkAnswer(index, btn);
+        area.appendChild(btn);
+    });
+}
+
+function checkAnswer(index, selected) {
+    if (answeredCurrent) return;
+
+    answeredCurrent = true;
+    data.answered++;
+
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach((btn, i) => {
+        btn.disabled = true;
+
+        if (i === currentQuestion.c) {
+            btn.classList.add("correct");
+        }
+    });
+
+    if (index === currentQuestion.c) {
+        selected.classList.add("correct");
+
+        let reward = isVIP() ? 20 : 10;
+        let xpReward = isDouble() ? 20 : 10;
+
+        if (isVIP()) reward += 5;
+
+        addCoins(reward, "কুইজে সঠিক উত্তর");
+        addXP(xpReward);
+
+        data.correct++;
+
+        document.getElementById("feedback").textContent =
+            "🎉 সঠিক! +" + reward + " কয়েন এবং +" +
+            xpReward + " এক্সপি!";
+    } else {
+        selected.classList.add("wrong");
+
+        document.getElementById("feedback").textContent =
+            "❌ ভুল উত্তর! কোনো কয়েন কাটা হয়নি। সঠিক উত্তর: " +
+            currentQuestion.a[currentQuestion.c];
+    }
+
+    save();
+    document.getElementById("nextBtn").disabled = false;
+}
+
+function nextQuestion() {
+    if (!answeredCurrent || !shuffled.length) return;
+
+    questionIndex++;
+    loadQuestion();
+}
+
+// ===========================
+// COIN SHOP
+// ===========================
+
+const shopItems = [
+    {
+        id:"starter",
+        name:"স্টার্টার বক্স",
+        icon:"📦",
+        price:40,
+        cashback:0,
+        description:"কেনার পর কোনো কয়েন ফেরত পাবেন না। ৫০ এক্সপি পাবেন।"
+    },
+    {
+        id:"gold",
+        name:"গোল্ড বক্স",
+        icon:"🥇",
+        price:100,
+        cashback:0,
+        description:"কেনার পর কোনো কয়েন ফেরত পাবেন না। ১৫০ এক্সপি পাবেন।"
+    },
+];
+
+function renderShop() {
+    const area = document.getElementById("shopItems");
+    area.innerHTML = "";
+
+    shopItems.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "item";
+
+        const icon = document.createElement("div");
+        icon.className = "item-icon";
+        icon.textContent = item.icon;
+
+        const title = document.createElement("h3");
+        title.textContent = item.name;
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = "🪙 " + item.price + " কয়েন";
+
+        const limit = document.createElement("p");
+        limit.textContent = "প্রতিদিন সর্বোচ্চ ৩ বার";
+        limit.style.color = "var(--muted)";
+        const button = document.createElement("button");
+        button.className = "main-btn";
+        button.textContent = "কিনুন";
+        button.onclick = () => purchase(item.id);
+
+        div.append(icon,title,description,limit,price,button);
+        area.appendChild(div);
+    });
+}
+
+function purchase(id) {
+    let item = shopItems.find(x => x.id === id);
+
+    let price = 0;
+    let cashback = 0;
+    let rewardXP = 0;
+    let label = "";
+
+    if (item) {
+        price = item.price;
+        cashback = item.cashback;
+        rewardXP = id === "starter" ? 50 :
+                   id === "gold" ? 150 : 300;
+        label = item.name;
+    }
+
+    if (id === "vip") { price = 300; cashback = 0; label = "ভিআইপি সদস্যতা"; }
+    if (id === "double") { price = 500; cashback = 0; label = "দ্বিগুণ এক্সপি"; }
+
+    if (item) {
+        const today = new Date().toDateString();
+        if (data.shopDate !== today) { data.shopDate = today; data.shopPurchases = {starter: 0, gold: 0}; }
+        data.shopPurchases = data.shopPurchases || {starter: 0, gold: 0};
+        if ((data.shopPurchases[id] || 0) >= 3) { toast("এই বক্সটি আজ ৩ বার কেনা হয়ে গেছে!"); return; }
+    }
+
+    if (id === "vip" && isVIP()) {
+        toast("ভিআইপি সদস্যতা ইতিমধ্যে চালু আছে!");
+        return;
+    }
+
+    if (id === "double" && isDouble()) {
+        toast("দ্বিগুণ এক্সপি ইতিমধ্যে চালু আছে!");
+        return;
+    }
+
+    if (data.coins < price) {
+        toast("Not enough কয়েন! Earn more by playing Quiz.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Confirm কিনুন?\n\n" +
+        label + "\n" +
+        "দাম: " + price + " কয়েন\n" +
+        (cashback ? "নিশ্চিত কয়েন পুরস্কার: " + cashback + " কয়েন\n\n" : "") +
+        "কিনতে চাও?"
+    );
+
+    if (!confirmed) return;
+
+    // Deduct purchase price
+    data.coins -= price;
+    data.spent += price;
+    addHistory("কেনা হয়েছে: " + label, -price);
+
+    if (cashback) addCoins(cashback, label + " পুরস্কার");
+    if (item) data.shopPurchases[id] = (data.shopPurchases[id] || 0) + 1;
+
+    if (id === "vip") {
+        data.vipUntil = Date.now() + 7 * 24 * 60 * 60 * 1000;
+    }
+
+    if (id === "double") {
+        data.doubleUntil = Date.now() + 24 * 60 * 60 * 1000;
+    }
+
+    if (rewardXP) addXP(rewardXP);
+
+    save();
+    updateUI();
+    renderHistory();
+
+    toast("🎉 কেনাকাটা সম্পন্ন হয়েছে!");
+}
+
+// ===========================
+// SPECIAL GIFTS
+// ===========================
+
+function claimDaily() {
+    const today = new Date().toDateString();
+
+    if (data.dailyDate === today) {
+        toast("আজকের উপহার ইতিমধ্যে নেওয়া হয়েছে!");
+        return;
+    }
+
+    data.dailyDate = today;
+
+    addCoins(50, "দৈনিক উপহার");
+    addXP(30);
+
+    save();
+    updateUI();
+
+    toast("🎁 50 কয়েন + 30 XP received!");
+}
+
+function claimLevelGift() {
+    if (data.level < 5 || data.levelGift) return;
+
+    data.levelGift = true;
+
+    addCoins(100, "লেভেল ৫-এর বিশেষ উপহার");
+
+    save();
+    updateUI();
+
+    toast("💎 Level Gift: ১০০ কয়েন received!");
+}
+
+function openMysteryBox() {
+    const today = new Date().toDateString();
+    if (data.mysteryDate !== today) { data.mysteryDate = today; data.mysteryCount = 0; }
+    if (data.mysteryCount >= 2) { toast("আজকের ২টি মিস্ট্রি বক্স কেনা হয়ে গেছে!"); updateUI(); return; }
+    if (data.coins < 100) { toast("মিস্ট্রি বক্স কিনতে ১০০ কয়েন লাগবে!"); return; }
+    if (!confirm("মিস্ট্রি বক্স কিনতে ১০০ কয়েন খরচ হবে। কিনবে?")) return;
+    data.coins -= 100; data.spent += 100; addHistory("মিস্ট্রি বক্স কেনা", -100);
+    data.mysteryCount++;
+    const prize = Math.floor(Math.random() * 61) + 90;
+    addCoins(prize, "মিস্ট্রি বক্স পুরস্কার");
+    save(); updateUI(); renderHistory();
+    toast("🎁 মিস্ট্রি বক্সে পেয়েছ " + prize + " কয়েন!");
+}
+
+// ===========================
+// HISTORY
+// ===========================
+
+function renderHistory() {
+    const area = document.getElementById("historyList");
+
+    if (!data.history.length) {
+        area.innerHTML =
+            '<div class="empty">📜 এখনো কোনো লেনদেন হয়নি।</div>';
+        return;
+    }
+
+    area.innerHTML = "";
+
+    data.history.forEach(entry => {
+        const row = document.createElement("div");
+        row.className = "history";
+
+        const left = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = entry.name;
+
+        const date = document.createElement("div");
+        date.style.color = "var(--muted)";
+        date.style.fontSize = "11px";
+        date.style.marginTop = "5px";
+        date.textContent = entry.date;
+
+        left.append(title,date);
+
+        const amount = document.createElement("div");
+        amount.className =
+            entry.amount >= 0 ? "positive" : "negative";
+
+        amount.textContent =
+            (entry.amount > 0 ? "+" : "") +
+            entry.amount + " 🪙";
+
+        row.append(left,amount);
+        area.appendChild(row);
+    });
+}
+
+// ===========================
+// INITIALIZE GAME
+// ===========================
+
+document.getElementById("classSelect").value = String(selectedClass);
+document.getElementById("startClassSelect").value = String(selectedClass);
+document.getElementById("profileClassName").textContent = "📚 " + ["","প্রথম","দ্বিতীয়","তৃতীয়","চতুর্থ","পঞ্চম","ষষ্ঠ","সপ্তম","অষ্টম"][selectedClass] + " শ্রেণির প্রোফাইল";
+shuffleQuestions();
+loadQuestion();
+renderShop();
+updateUI();
+
+</script>
+
+</body>
+</html>
